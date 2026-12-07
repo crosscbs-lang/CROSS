@@ -193,11 +193,14 @@ def check_manual(st: dict):
 def process_telegram(st: dict):
     my_chat = str(tg.chat_id())
     updates = tg.get_updates(st["tg_offset"])
+    if updates:
+        log(f"텔레그램 업데이트 {len(updates)}건 처리")
     for u in updates:
         st["tg_offset"] = u["update_id"] + 1
         cb = u.get("callback_query")
         if cb:
             if str(cb["message"]["chat"]["id"]) != my_chat:
+                log("다른 채팅방의 버튼 입력 무시:", cb["message"]["chat"]["id"])
                 continue
             data = cb.get("data", "")
             parts = data.split(":")

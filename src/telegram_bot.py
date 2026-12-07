@@ -19,7 +19,8 @@ def _call(method, data=None, files=None):
 
 
 def chat_id():
-    return env("TELEGRAM_CHAT_ID", required=True)
+    # Secrets 에 붙여넣을 때 섞인 공백·줄바꿈 제거 (그대로 두면 승인 버튼/답장을 다른 방으로 보고 무시함)
+    return env("TELEGRAM_CHAT_ID", required=True).strip()
 
 
 def send_text(text, reply_markup=None, reply_to=None):
