@@ -52,6 +52,8 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
         run: |
           if [ -n "${{ github.event.inputs.article_id }}" ]; then
             python main.py article "${{ github.event.inputs.article_id }}"

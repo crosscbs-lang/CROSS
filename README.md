@@ -107,6 +107,13 @@ https://console.anthropic.com → API Keys → 발급 → `ANTHROPIC_API_KEY`
 - 한 번 처리한 폴더는 다시 처리하지 않습니다. 같은 카드를 다시 올리려면 폴더 이름을 바꾸세요.
 - 문제가 있으면(장수 부족, caption.txt 없음 등) 텔레그램으로 실패 사유가 옵니다.
 
+## 3-2. 페이스북 페이지 동시 게시 (선택)
+
+Secrets 에 `FB_PAGE_TOKEN`(페이지 액세스 토큰, 권한 `pages_manage_posts`·`pages_read_engagement`)을 넣으면
+텔레그램 **[카드뉴스 게시]** 한 번으로 인스타 캐러셀과 페이스북 페이지 다장 사진 게시물이 함께 올라갑니다.
+- 게시 대상별로 완료 여부를 기록하므로, 한 곳만 실패하면 실패한 곳만 다시 시도합니다 (중복 게시 없음).
+- 페이지 ID 는 토큰에서 자동 확인합니다. 필요하면 저장소 Variables 에 `FB_PAGE_ID` 지정.
+
 ## 4. 운영 메모
 
 - **인스타 게시 한도**: API 게시는 24시간 50건(캐러셀 1건 = 1건). 실행당 새 기사 최대 3건(`max_new_per_run`).
@@ -129,6 +136,7 @@ src/render_cards.py         카드 이미지 렌더링 (Pillow)
 src/render_reels.py         릴스 영상 렌더링 (ffmpeg)
 src/telegram_bot.py         미리보기·승인 버튼
 src/instagram.py            Instagram Graph API 게시
+src/facebook.py             Facebook 페이지 게시
 src/media_host.py           공개 URL (GitHub Pages)
 .github/workflows/news2insta.yml   10분 주기 실행
 state/state.json            (자동 생성) 처리 이력

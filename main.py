@@ -25,7 +25,7 @@ from pathlib import Path
 import requests
 from PIL import Image
 
-from src import instagram, telegram_bot as tg
+from src import facebook, instagram, telegram_bot as tg
 from src.common import MEDIA_DIR, ROOT, env, load_config, load_state, log, save_state
 from src.media_host import public_url
 from src.render_cards import render_all
@@ -241,6 +241,7 @@ def _url_ready(url) -> bool:
 
 
 def publish_queued(st: dict):
+    """게시 대상별로 완료 여부를 기록해, 일부만 실패해도 이미 올라간 곳에 중복 게시하지 않는다."""
     for item in st["items"].values():
         if item["status"] != "queued":
             continue
@@ -252,26 +253,49 @@ def publish_queued(st: dict):
             log(f"{item['id']}: 미디어가 아직 공개 URL 에 반영되지 않음 → Pages 재배포 후 다음 실행에서 재시도")
             (ROOT / ".need_pages").touch()  # 워크플로가 이 표시를 보고 Pages 를 다시 배포
             continue
-        results = []
-        try:
-            if what in ("cards", "both"):
-                _, link = instagram.publish_carousel(card_urls, item["caption"])
-                results.append(f"카드뉴스: {link}")
-            if what in ("reel", "both") and reel_url:
-                _, link = instagram.publish_reel(reel_url, item["caption"], cover_url=card_urls[0])
-                results.append(f"릴스: {link}")
+
+        targets = []
+        if what in ("cards", "both"):
+            targets.append("cards")
+        if what in ("reel", "both") and reel_url:
+            targets.append("reel")
+        if what in ("cards", "both") and facebook.enabled():
+            targets.append("facebook")
+        done = item.setdefault("done", {})
+        labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북"}
+        errors = []
+        for t in targets:
+            if t in done:
+                continue
+            try:
+                if t == "cards":
+                    _, link = instagram.publish_carousel(card_urls, item["caption"])
+                elif t == "reel":
+                    _, link = instagram.publish_reel(reel_url, item["caption"], cover_url=card_urls[0])
+                else:
+                    _, link = facebook.publish_photos(card_urls, item["caption"])
+                done[t] = link
+                save_state(st)
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                errors.append(f"{labels[t]}: {e}")
+
+        results = [f"{labels[t]}: {done[t]}" for t in targets if t in done]
+        if not errors:
             item["status"] = "published"
             item["published_at"] = NOW()
             item["links"] = results
             tg.edit_markup_done(item["tg_msg_id"], "✅ 게시 완료")
-            tg.send_text("✅ 인스타그램 게시 완료\n" + item["article"]["title"] + "\n\n" + "\n".join(results),
+            tg.send_text("✅ 게시 완료\n" + item["article"]["title"] + "\n\n" + "\n".join(results),
                          reply_to=item["tg_msg_id"])
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
+        else:
             item["fail_count"] = item.get("fail_count", 0) + 1
             if item["fail_count"] >= 3:
                 item["status"] = "failed"
-            tg.send_text(f"⚠️ 게시 실패({item['fail_count']}/3): {e}", reply_to=item["tg_msg_id"])
+            msg = f"⚠️ 게시 실패({item['fail_count']}/3)\n" + "\n".join(errors)
+            if results:
+                msg += "\n\n이미 게시된 곳(다시 올리지 않음):\n" + "\n".join(results)
+            tg.send_text(msg, reply_to=item["tg_msg_id"])
         save_state(st)
 
 
