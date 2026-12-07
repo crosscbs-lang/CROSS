@@ -1,0 +1,32 @@
+{
+  "seen_ids": [
+    "6617481",
+    "6617447",
+    "6617437",
+    "6616811",
+    "6616171",
+    "6616155",
+    "6616106",
+    "6615891",
+    "6615807",
+    "6617547"
+  ],
+  "items": {
+    "m1ca2282797": {
+      "id": "m1ca2282797",
+      "source": "manual",
+      "manual_folder": "2026-12-07_glion",
+      "status": "failed",
+      "created_at": "2026-12-07T07:48:23+00:00",
+      "error": "환경변수 TELEGRAM_CHAT_ID 가 설정되지 않았습니다 (GitHub Secrets 확인).",
+      "article": {
+        "title": "2026-12-07_glion",
+        "url": ""
+      },
+      "cards": []
+    }
+  },
+  "tg_offset": 0,
+  "bootstrapped": true,
+  "ig_token_refreshed_at": "2026-12-07T07:48:27+00:00"
+}
