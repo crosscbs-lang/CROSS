@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       article_id:
-        description: "특정 기사 ID로 초안 만들기 (비우면 일반 실행)"
+        description: "특정 기사 ID로 초안 만들기 (비우면 일반 실행, check 입력 시 연결 점검만)"
         required: false
 
 concurrency:
@@ -55,7 +55,9 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
         run: |
-          if [ -n "${{ github.event.inputs.article_id }}" ]; then
+          if [ "${{ github.event.inputs.article_id }}" = "check" ]; then
+            python main.py check
+          elif [ -n "${{ github.event.inputs.article_id }}" ]; then
             python main.py article "${{ github.event.inputs.article_id }}"
           else
             python main.py run

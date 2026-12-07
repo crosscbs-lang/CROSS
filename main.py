@@ -4,6 +4,7 @@
   python main.py run                # (GitHub Actions 가 10분마다 실행) 승인 처리 → 게시 → 새 기사 확인 → 초안 전송
   python main.py article 6578013    # 특정 기사로 초안을 만들어 텔레그램에 전송 (수동 테스트)
   python main.py local 6578013      # 텔레그램/인스타 없이 media/ 에 결과물만 생성
+  python main.py check              # 게시 없이 인스타·페이스북 연결 점검 (Run workflow 에 check 입력)
   python main.py manual             # manual/ 폴더의 직접 만든 카드 묶음만 확인해 텔레그램 승인 요청
 
 직접 만든 카드 게시 (manual/)
@@ -361,6 +362,23 @@ def main(argv):
         if aid not in st["seen_ids"]:
             st["seen_ids"].append(aid)
         save_state(st)
+    elif cmd == "check":
+        # 게시 없이 연결 상태만 확인해 텔레그램으로 알림
+        lines = ["🔎 연결 점검"]
+        try:
+            lines.append(f"✅ 인스타 계정 ID: {instagram._ig_id()}")
+        except Exception as e:  # noqa: BLE001
+            lines.append(f"❌ 인스타: {e}")
+        if facebook.enabled():
+            try:
+                js = facebook._req("GET", "me", {"fields": "id,name"})
+                lines.append(f"✅ 페이스북 페이지: {js.get('name')} ({js['id']})")
+            except Exception as e:  # noqa: BLE001
+                lines.append(f"❌ 페이스북: {e}")
+        else:
+            lines.append("➖ 페이스북: FB_PAGE_TOKEN 없음 (인스타만 게시)")
+        log(" / ".join(lines))
+        tg.send_text("\n".join(lines))
     elif cmd == "manual":
         process_telegram(st)
         publish_queued(st)
