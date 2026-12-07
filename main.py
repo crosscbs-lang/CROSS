@@ -171,7 +171,7 @@ def check_manual(st: dict):
             item["tg_msg_id"] = tg.send_preview(item, [ROOT / p for p in item["cards"]], None)
             st["items"][mid] = item
             log(f"직접 만든 카드 승인 요청: {folder.name} ({len(item['cards'])}장)")
-        except Exception as e:  # noqa: BLE001
+        except ValueError as e:  # 내용 문제(장수·캡션 길이) → 실패로 기록하고 알림
             traceback.print_exc()
             st["items"][mid] = {"id": mid, "source": "manual", "manual_folder": folder.name,
                                 "status": "failed", "created_at": NOW(), "error": str(e),
@@ -181,6 +181,10 @@ def check_manual(st: dict):
                              f"폴더 이름을 바꿔 다시 올리면 새로 처리합니다.")
             except Exception:  # noqa: BLE001
                 pass
+        except Exception as e:  # noqa: BLE001  텔레그램 미설정·일시 오류 → 기록하지 않고 다음 실행에서 재시도
+            traceback.print_exc()
+            log(f"manual/{folder.name} 승인 요청 실패(다음 실행에서 재시도): {e}")
+            shutil.rmtree(MEDIA_DIR / mid, ignore_errors=True)
         save_state(st)
 
 
