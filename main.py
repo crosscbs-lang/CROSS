@@ -1,0 +1,252 @@
+"""CBS 크리스천노컷뉴스 → 인스타그램 카드뉴스/릴스 자동화
+
+사용법
+  python main.py run                # (GitHub Actions 가 10분마다 실행) 승인 처리 → 게시 → 새 기사 확인 → 초안 전송
+  python main.py article 6578013    # 특정 기사로 초안을 만들어 텔레그램에 전송 (수동 테스트)
+  python main.py local 6578013      # 텔레그램/인스타 없이 media/ 에 결과물만 생성
+"""
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+from src import instagram, telegram_bot as tg
+from src.common import MEDIA_DIR, ROOT, env, load_config, load_state, log, save_state
+from src.media_host import public_url
+from src.render_cards import render_all
+from src.render_reels import build_reel
+from src.scraper import download_image, fetch_article, list_latest_ids
+from src.summarizer import build_caption, summarize
+
+NOW = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")  # noqa: E731
+
+
+# ------------------------------------------------------------------ 생성
+
+def generate(aid: str, cfg: dict) -> dict:
+    art = fetch_article(aid, cfg["source"]["article_url_template"])
+    out = MEDIA_DIR / aid
+    out.mkdir(parents=True, exist_ok=True)
+    photo = out / "photo.jpg"
+    if not download_image(art.image_url, photo):
+        photo = None
+    summary = summarize(art, cfg)
+    cards = render_all(summary, art, cfg["brand"], photo, out)
+    reel = None
+    try:
+        reel = build_reel(summary, art, cfg["brand"], photo, out, cfg)
+    except Exception as e:  # noqa: BLE001
+        log("릴스 생성 실패(카드뉴스만 진행):", e)
+    shutil.rmtree(out / "_reel_frames", ignore_errors=True)
+    return {
+        "id": aid,
+        "status": "pending",
+        "created_at": NOW(),
+        "article": art.to_dict(),
+        "summary": summary,
+        "caption": build_caption(summary, art, cfg),
+        "cards": [str(p.relative_to(ROOT)) for p in cards],
+        "reel": str(reel.relative_to(ROOT)) if reel else None,
+    }
+
+
+def check_new_articles(st: dict, cfg: dict):
+    src = cfg["source"]
+    latest = list_latest_ids(src["list_urls"])
+    if not latest:
+        log("목록에서 기사를 찾지 못했습니다 (사이트 구조 변경 여부 확인 필요).")
+        return
+    seen = set(st["seen_ids"])
+
+    if not st["bootstrapped"]:
+        # 첫 실행: 과거 기사로 도배되지 않도록 모두 '본 것'으로 처리하고 가장 최신 1건만 시연용으로 생성
+        st["seen_ids"].extend(a for a, _ in latest[1:] if a not in seen)
+        st["bootstrapped"] = True
+        seen = set(st["seen_ids"])
+        log(f"초기화: 기존 기사 {len(latest) - 1}건을 건너뜀")
+
+    new = [(a, t) for a, t in latest if a not in seen]
+    new.reverse()  # 오래된 것부터
+    made = 0
+    for aid, title in new:
+        st["seen_ids"].append(aid)
+        if any(k in title for k in src["exclude_title_keywords"]):
+            log("제외 키워드로 건너뜀:", title)
+            continue
+        if made >= src["max_new_per_run"]:
+            st["seen_ids"].remove(aid)  # 다음 실행에서 처리
+            continue
+        try:
+            item = generate(aid, cfg)
+            item["tg_msg_id"] = tg.send_preview(
+                item, [ROOT / p for p in item["cards"]], ROOT / item["reel"] if item["reel"] else None)
+            st["items"][aid] = item
+            made += 1
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            try:
+                tg.send_text(f"⚠️ 기사 {aid} 초안 생성 실패: {e}")
+            except Exception:  # noqa: BLE001
+                pass
+        save_state(st)
+
+
+# ------------------------------------------------------------------ 승인 처리
+
+def process_telegram(st: dict):
+    my_chat = str(tg.chat_id())
+    updates = tg.get_updates(st["tg_offset"])
+    for u in updates:
+        st["tg_offset"] = u["update_id"] + 1
+        cb = u.get("callback_query")
+        if cb:
+            if str(cb["message"]["chat"]["id"]) != my_chat:
+                continue
+            data = cb.get("data", "")
+            parts = data.split(":")
+            item = st["items"].get(parts[1]) if len(parts) > 1 else None
+            if not item:
+                tg.answer_callback(cb["id"], "이미 처리되었거나 찾을 수 없는 항목입니다.")
+                continue
+            if item["status"] in ("published", "skipped"):
+                tg.answer_callback(cb["id"], f"이미 처리됨: {item['status']}")
+                continue
+            if parts[0] == "skip":
+                item["status"] = "skipped"
+                tg.answer_callback(cb["id"], "건너뜀 처리했습니다.")
+                tg.edit_markup_done(cb["message"]["message_id"], "🗑 건너뜀")
+            elif parts[0] == "pub":
+                item["requested"] = parts[2]
+                item["status"] = "queued"
+                item["approved_by"] = cb["from"].get("username") or cb["from"].get("first_name")
+                tg.answer_callback(cb["id"], "승인! 곧 인스타그램에 게시합니다.")
+                tg.edit_markup_done(cb["message"]["message_id"], "⏳ 게시 대기 중")
+            continue
+
+        msg = u.get("message")
+        if msg and str(msg["chat"]["id"]) == my_chat and msg.get("reply_to_message") and msg.get("text"):
+            rid = msg["reply_to_message"]["message_id"]
+            for item in st["items"].values():
+                if item.get("tg_msg_id") == rid and item["status"] in ("pending", "queued"):
+                    item["caption"] = msg["text"]
+                    tg.send_text("✏️ 캡션을 수정했습니다. 위 버튼으로 게시하세요.", reply_to=msg["message_id"])
+    save_state(st)
+
+
+def _url_ready(url) -> bool:
+    try:
+        return requests.head(url, timeout=15, allow_redirects=True).status_code == 200
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def publish_queued(st: dict):
+    for item in st["items"].values():
+        if item["status"] != "queued":
+            continue
+        what = item.get("requested", "cards")
+        card_urls = [public_url(ROOT / p) for p in item["cards"]]
+        reel_url = public_url(ROOT / item["reel"]) if item.get("reel") else None
+        need = card_urls[:1] + ([reel_url] if what in ("reel", "both") and reel_url else [])
+        if not all(_url_ready(u) for u in need):
+            log(f"{item['id']}: 미디어가 아직 공개 URL 에 반영되지 않음 → 다음 실행에서 재시도")
+            continue
+        results = []
+        try:
+            if what in ("cards", "both"):
+                _, link = instagram.publish_carousel(card_urls, item["caption"])
+                results.append(f"카드뉴스: {link}")
+            if what in ("reel", "both") and reel_url:
+                _, link = instagram.publish_reel(reel_url, item["caption"], cover_url=card_urls[0])
+                results.append(f"릴스: {link}")
+            item["status"] = "published"
+            item["published_at"] = NOW()
+            item["links"] = results
+            tg.edit_markup_done(item["tg_msg_id"], "✅ 게시 완료")
+            tg.send_text("✅ 인스타그램 게시 완료\n" + item["article"]["title"] + "\n\n" + "\n".join(results),
+                         reply_to=item["tg_msg_id"])
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            item["fail_count"] = item.get("fail_count", 0) + 1
+            if item["fail_count"] >= 3:
+                item["status"] = "failed"
+            tg.send_text(f"⚠️ 게시 실패({item['fail_count']}/3): {e}", reply_to=item["tg_msg_id"])
+        save_state(st)
+
+
+# ------------------------------------------------------------------ 유지보수
+
+def maintain(st: dict, cfg: dict):
+    # 1) 오래된 미디어 정리
+    keep = cfg["media"]["keep_days"] * 86400
+    for d in MEDIA_DIR.glob("*"):
+        if d.is_dir() and d.name.isdigit() and time.time() - d.stat().st_mtime > keep:
+            item = st["items"].get(d.name)
+            if not item or item["status"] in ("published", "skipped", "failed"):
+                shutil.rmtree(d, ignore_errors=True)
+                st["items"].pop(d.name, None)
+
+    # 2) 인스타 토큰 갱신 (30일마다). GH_PAT 가 있으면 Secrets 를 자동 갱신, 없으면 텔레그램으로 알림
+    last = st.get("ig_token_refreshed_at")
+    age_days = (time.time() - datetime.fromisoformat(last).timestamp()) / 86400 if last else None
+    if age_days is None:
+        st["ig_token_refreshed_at"] = NOW()
+    elif age_days > 30:
+        try:
+            new_token = instagram.refresh_token()
+            if env("GH_PAT"):
+                subprocess.run(["gh", "secret", "set", "IG_ACCESS_TOKEN", "--body", new_token,
+                                "--repo", env("GITHUB_REPOSITORY")],
+                               check=True, env={**os.environ, "GH_TOKEN": env("GH_PAT")})
+                log("IG 토큰 갱신 및 Secret 업데이트 완료")
+                st["ig_token_refreshed_at"] = NOW()
+            elif age_days > 50:
+                tg.send_text("🔑 인스타그램 토큰 만료가 가까워졌습니다(60일). README 의 '토큰 갱신' 절차로 "
+                             "IG_ACCESS_TOKEN 을 새로 넣어 주세요. (GH_PAT 를 등록하면 자동 갱신됩니다)")
+        except Exception as e:  # noqa: BLE001
+            log("토큰 갱신 실패:", e)
+    save_state(st)
+
+
+# ------------------------------------------------------------------ 진입점
+
+def main(argv):
+    cfg = load_config()
+    cmd = argv[1] if len(argv) > 1 else "run"
+    st = load_state()
+
+    if cmd == "run":
+        for step in (lambda: process_telegram(st), lambda: publish_queued(st),
+                     lambda: check_new_articles(st, cfg), lambda: maintain(st, cfg)):
+            try:
+                step()
+            except Exception:  # noqa: BLE001  한 단계가 실패해도 나머지는 진행
+                traceback.print_exc()
+        save_state(st)
+    elif cmd == "article":
+        aid = argv[2]
+        item = generate(aid, cfg)
+        item["tg_msg_id"] = tg.send_preview(
+            item, [ROOT / p for p in item["cards"]], ROOT / item["reel"] if item["reel"] else None)
+        st["items"][aid] = item
+        if aid not in st["seen_ids"]:
+            st["seen_ids"].append(aid)
+        save_state(st)
+    elif cmd == "local":
+        item = generate(argv[2], cfg)
+        print(item["caption"])
+        print("결과물:", item["cards"], item["reel"])
+    else:
+        print(__doc__)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

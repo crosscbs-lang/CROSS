@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+media/*/_reel_frames/
+media/sample/
+state/*.tmp

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "list_urls": [
+      "https://christian.nocutnews.co.kr/news/latest"
+    ],
+    "article_url_template": "https://christian.nocutnews.co.kr/news/{id}",
+    "exclude_title_keywords": ["[새로 나온 책]", "[포토]", "[부고]", "[인사]"],
+    "max_new_per_run": 3
+  },
+  "brand": {
+    "name": "CBS 크리스천노컷뉴스",
+    "handle": "@cbs_christian",
+    "primary": "#0B2A5B",
+    "accent": "#F2B705",
+    "text": "#FFFFFF",
+    "body_bg": "#F5F3EE",
+    "body_text": "#1A1A1A",
+    "logo_path": "assets/logo.png"
+  },
+  "content": {
+    "body_slides": 4,
+    "reels_seconds_per_slide": 3.5,
+    "bgm_path": "assets/bgm.mp3",
+    "default_hashtags": ["#CBS", "#크리스천노컷뉴스", "#교계뉴스", "#기독교", "#카드뉴스"]
+  },
+  "llm": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 2000
+  },
+  "media": {
+    "keep_days": 14
+  }
+}

@@ -1,0 +1,87 @@
+name: CBS 크리스천노컷뉴스 → 인스타그램
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # 10분마다 (GitHub 사정으로 몇 분 지연될 수 있음)
+  workflow_dispatch:
+    inputs:
+      article_id:
+        description: "특정 기사 ID로 초안 만들기 (비우면 일반 실행)"
+        required: false
+
+concurrency:
+  group: news2insta
+  cancel-in-progress: false
+
+permissions:
+  contents: write     # state/·media/ 커밋
+  pages: write        # 생성 이미지·영상을 GitHub Pages 로 공개 (Instagram 이 가져갈 URL)
+  id-token: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 한글 폰트 · ffmpeg 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg > /dev/null
+
+      - run: pip install -r requirements.txt
+
+      - name: 실행
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+        run: |
+          if [ -n "${{ github.event.inputs.article_id }}" ]; then
+            python main.py article "${{ github.event.inputs.article_id }}"
+          else
+            python main.py run
+          fi
+
+      - name: 상태·미디어 저장
+        id: save
+        if: always()
+        run: |
+          git config user.name  "news2insta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A state media
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            MEDIA_CHANGED=$(git diff --cached --name-only -- media | head -1)
+            git commit -m "bot: state/media update" -q
+            git pull --rebase -q || true
+            git push -q
+            if [ -n "$MEDIA_CHANGED" ]; then echo "media_changed=true" >> "$GITHUB_OUTPUT"; fi
+          fi
+
+      - name: Pages 용 사이트 구성
+        if: always() && steps.save.outputs.media_changed == 'true'
+        run: |
+          mkdir -p _site && cp -r media _site/media && touch _site/.nojekyll
+          echo "CBS news2insta media" > _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        if: always() && steps.save.outputs.media_changed == 'true'
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
+        if: always() && steps.save.outputs.media_changed == 'true'
