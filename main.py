@@ -249,7 +249,8 @@ def publish_queued(st: dict):
         reel_url = public_url(ROOT / item["reel"]) if item.get("reel") else None
         need = card_urls[:1] + ([reel_url] if what in ("reel", "both") and reel_url else [])
         if not all(_url_ready(u) for u in need):
-            log(f"{item['id']}: 미디어가 아직 공개 URL 에 반영되지 않음 → 다음 실행에서 재시도")
+            log(f"{item['id']}: 미디어가 아직 공개 URL 에 반영되지 않음 → Pages 재배포 후 다음 실행에서 재시도")
+            (ROOT / ".need_pages").touch()  # 워크플로가 이 표시를 보고 Pages 를 다시 배포
             continue
         results = []
         try:

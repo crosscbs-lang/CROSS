@@ -4,3 +4,4 @@ __pycache__/
 media/*/_reel_frames/
 media/sample/
 state/*.tmp
+.need_pages

@@ -75,6 +75,10 @@ jobs:
             git push -q
             if [ -n "$MEDIA_CHANGED" ]; then echo "media_changed=true" >> "$GITHUB_OUTPUT"; fi
           fi
+          # 게시 대기 중인데 이미지가 공개 주소에 없거나, 수동 실행이면 Pages 다시 배포
+          if [ -f .need_pages ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "media_changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Pages 용 사이트 구성
         if: always() && steps.save.outputs.media_changed == 'true'
