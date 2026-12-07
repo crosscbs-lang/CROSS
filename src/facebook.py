@@ -17,7 +17,8 @@ def enabled() -> bool:
 
 
 def _token():
-    return env("FB_PAGE_TOKEN", required=True).strip()
+    # 복사할 때 따라붙기 쉬운 따옴표·쉼표·공백 제거
+    return env("FB_PAGE_TOKEN", required=True).strip().strip(",").strip().strip('"').strip("'").strip()
 
 
 def _req(method, path, data=None):
