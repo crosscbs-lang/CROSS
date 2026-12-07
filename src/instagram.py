@@ -25,8 +25,26 @@ def _token():
     return env("IG_ACCESS_TOKEN", required=True)
 
 
+_IG_ID_CACHE = {}
+
+
 def _ig_id():
-    return env("IG_USER_ID", required=True)
+    """IG_USER_ID 가 없으면 토큰에 연결된 인스타 계정 ID 를 자동으로 찾는다."""
+    val = env("IG_USER_ID")
+    if val:
+        return val
+    if "id" not in _IG_ID_CACHE:
+        if GRAPH_HOST == "graph.instagram.com":
+            js = _get("me", {"fields": "user_id,username"})
+            _IG_ID_CACHE["id"] = str(js.get("user_id") or js["id"])
+        else:
+            js = _get("me/assigned_instagram_accounts")
+            accounts = js.get("data", [])
+            if not accounts:
+                raise RuntimeError(f"토큰에 연결된 인스타 계정을 찾지 못했습니다: {js}")
+            _IG_ID_CACHE["id"] = str(accounts[0].get("id") or accounts[0].get("instagram_account_id"))
+        log("인스타 계정 ID 자동 확인:", _IG_ID_CACHE["id"])
+    return _IG_ID_CACHE["id"]
 
 
 def _post(path, data):
