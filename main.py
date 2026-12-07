@@ -4,8 +4,16 @@
   python main.py run                # (GitHub Actions 가 10분마다 실행) 승인 처리 → 게시 → 새 기사 확인 → 초안 전송
   python main.py article 6578013    # 특정 기사로 초안을 만들어 텔레그램에 전송 (수동 테스트)
   python main.py local 6578013      # 텔레그램/인스타 없이 media/ 에 결과물만 생성
+  python main.py manual             # manual/ 폴더의 직접 만든 카드 묶음만 확인해 텔레그램 승인 요청
+
+직접 만든 카드 게시 (manual/)
+  manual/<폴더이름>/ 에 카드 이미지(png/jpg, 2~10장, 파일 이름 순서대로)와 caption.txt 를 넣으면
+  다음 실행 때 텔레그램 승인 요청이 가고, [카드뉴스 게시] 를 누르면 그대로 캐러셀로 게시된다.
+  caption.txt 내용은 수정 없이 그대로 캡션으로 쓰인다. (선택) title.txt 첫 줄 = 텔레그램 미리보기 제목
 """
 import os
+import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from PIL import Image
 
 from src import instagram, telegram_bot as tg
 from src.common import MEDIA_DIR, ROOT, env, load_config, load_state, log, save_state
@@ -92,6 +101,84 @@ def check_new_articles(st: dict, cfg: dict):
             traceback.print_exc()
             try:
                 tg.send_text(f"⚠️ 기사 {aid} 초안 생성 실패: {e}")
+            except Exception:  # noqa: BLE001
+                pass
+        save_state(st)
+
+
+# ------------------------------------------------------------------ 직접 만든 카드 (manual/)
+
+MANUAL_DIR = ROOT / "manual"
+IMG_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def manual_id(folder_name: str) -> str:
+    # 텔레그램 버튼 데이터(64바이트 제한)에 안전한 짧은 ASCII ID
+    return "m" + hashlib.sha1(folder_name.encode("utf-8")).hexdigest()[:10]
+
+
+def prepare_manual(folder: Path) -> dict | None:
+    imgs = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMG_EXT)
+    cap_file = folder / "caption.txt"
+    if not imgs or not cap_file.exists():
+        return None
+    if not 2 <= len(imgs) <= 10:
+        raise ValueError(f"카드는 2~10장이어야 합니다 (현재 {len(imgs)}장)")
+    caption = cap_file.read_text(encoding="utf-8-sig").strip()
+    if len(caption) > 2200:
+        raise ValueError(f"캡션이 너무 깁니다 ({len(caption)}자, 인스타 한도 2200자)")
+    title_file = folder / "title.txt"
+    title = (title_file.read_text(encoding="utf-8-sig").strip().splitlines() or [""])[0] if title_file.exists() else ""
+    mid = manual_id(folder.name)
+    out = MEDIA_DIR / mid
+    out.mkdir(parents=True, exist_ok=True)
+    cards = []
+    for i, src in enumerate(imgs, 1):
+        dst = out / f"card_{i:02d}.jpg"
+        # Instagram API 는 JPEG 만 받으므로 변환 (투명 영역은 흰 배경)
+        im = Image.open(src)
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            bg = Image.new("RGB", im.size, (255, 255, 255))
+            bg.paste(im, mask=im.split()[3])
+            im = bg
+        im.convert("RGB").save(dst, "JPEG", quality=92, optimize=True)
+        cards.append(str(dst.relative_to(ROOT)))
+    return {
+        "id": mid,
+        "source": "manual",
+        "manual_folder": folder.name,
+        "status": "pending",
+        "created_at": NOW(),
+        "article": {"title": title or folder.name, "url": ""},
+        "caption": caption,
+        "cards": cards,
+        "reel": None,
+    }
+
+
+def check_manual(st: dict):
+    if not MANUAL_DIR.is_dir():
+        return
+    for folder in sorted(p for p in MANUAL_DIR.iterdir() if p.is_dir() and not p.name.startswith((".", "_"))):
+        mid = manual_id(folder.name)
+        if mid in st["items"]:
+            continue  # 이미 승인 요청을 보낸 묶음
+        try:
+            item = prepare_manual(folder)
+            if not item:
+                continue
+            item["tg_msg_id"] = tg.send_preview(item, [ROOT / p for p in item["cards"]], None)
+            st["items"][mid] = item
+            log(f"직접 만든 카드 승인 요청: {folder.name} ({len(item['cards'])}장)")
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            st["items"][mid] = {"id": mid, "source": "manual", "manual_folder": folder.name,
+                                "status": "failed", "created_at": NOW(), "error": str(e),
+                                "article": {"title": folder.name, "url": ""}, "cards": []}
+            try:
+                tg.send_text(f"⚠️ manual/{folder.name} 처리 실패: {e}\n"
+                             f"폴더 이름을 바꿔 다시 올리면 새로 처리합니다.")
             except Exception:  # noqa: BLE001
                 pass
         save_state(st)
@@ -186,7 +273,7 @@ def maintain(st: dict, cfg: dict):
     # 1) 오래된 미디어 정리
     keep = cfg["media"]["keep_days"] * 86400
     for d in MEDIA_DIR.glob("*"):
-        if d.is_dir() and d.name.isdigit() and time.time() - d.stat().st_mtime > keep:
+        if d.is_dir() and (d.name.isdigit() or re.fullmatch(r"m[0-9a-f]{10}", d.name)) and time.time() - d.stat().st_mtime > keep:
             item = st["items"].get(d.name)
             if not item or item["status"] in ("published", "skipped", "failed"):
                 shutil.rmtree(d, ignore_errors=True)
@@ -223,6 +310,7 @@ def main(argv):
 
     if cmd == "run":
         for step in (lambda: process_telegram(st), lambda: publish_queued(st),
+                     lambda: check_manual(st),
                      lambda: check_new_articles(st, cfg), lambda: maintain(st, cfg)):
             try:
                 step()
@@ -237,6 +325,11 @@ def main(argv):
         st["items"][aid] = item
         if aid not in st["seen_ids"]:
             st["seen_ids"].append(aid)
+        save_state(st)
+    elif cmd == "manual":
+        process_telegram(st)
+        publish_queued(st)
+        check_manual(st)
         save_state(st)
     elif cmd == "local":
         item = generate(argv[2], cfg)

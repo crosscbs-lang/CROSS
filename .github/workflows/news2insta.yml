@@ -1,6 +1,9 @@
 name: CBS 크리스천노컷뉴스 → 인스타그램
 
 on:
+  push:
+    branches: [main]
+    paths: ["manual/**"]          # manual/ 에 카드를 올리면 바로 승인 요청
   schedule:
     - cron: "*/10 * * * *"      # 10분마다 (GitHub 사정으로 몇 분 지연될 수 있음)
   workflow_dispatch:

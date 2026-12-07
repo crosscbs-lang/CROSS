@@ -64,7 +64,10 @@ def approval_keyboard(aid: str, has_reel: bool):
 
 def send_preview(item: dict, card_paths, reel_path):
     art = item["article"]
-    head = f"🆕 새 기사 카드뉴스 초안\n\n{art['title']}\n{art['url']}"
+    if item.get("source") == "manual":
+        head = f"🖼 직접 만든 카드뉴스 ({len(card_paths)}장)\n\n{art['title']}"
+    else:
+        head = f"🆕 새 기사 카드뉴스 초안\n\n{art['title']}\n{art['url']}"
     send_album(card_paths, caption=head)
     if reel_path:
         send_video(reel_path, caption="릴스 초안")

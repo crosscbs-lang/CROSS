@@ -91,6 +91,22 @@ https://console.anthropic.com → API Keys → 발급 → `ANTHROPIC_API_KEY`
 - **문구 스타일**: `src/summarizer.py` 의 `SYSTEM` 프롬프트
 - 로컬에서 디자인만 확인: `pip install -r requirements.txt` 후 `python -m tests.sample_render` → `media/sample/`
 
+## 3-1. 직접 만든 카드 게시하기 (manual/)
+
+자동 생성 카드 대신, 따로 디자인한 카드를 같은 승인 절차로 올릴 때 씁니다.
+
+1. 저장소의 `manual/` 아래에 새 폴더를 만듭니다 (예: `manual/2026-12-07_glion/`).
+2. 그 폴더에 넣을 것
+   - 카드 이미지 2~10장 (png/jpg). **파일 이름 순서대로** 게시됩니다 → `card_01`, `card_02` … 처럼 번호를 붙이세요.
+   - `caption.txt` : 캡션과 해시태그 전체. 내용 그대로 게시됩니다 (자동 문구·출처 추가 없음).
+   - `title.txt` *(선택)* : 텔레그램 미리보기에 표시할 제목 한 줄.
+3. GitHub 웹에서 **Add file → Upload files** 로 끌어다 놓고 Commit 하면 바로 실행되어 텔레그램으로 미리보기가 옵니다.
+4. **[카드뉴스 게시]** 를 누르면 다음 실행 때 캐러셀로 게시됩니다. 캡션은 기존과 같이 '답장'으로 고칠 수 있습니다.
+
+- 이미지는 자동으로 JPEG 로 변환됩니다 (Instagram API 는 JPEG 만 지원).
+- 한 번 처리한 폴더는 다시 처리하지 않습니다. 같은 카드를 다시 올리려면 폴더 이름을 바꾸세요.
+- 문제가 있으면(장수 부족, caption.txt 없음 등) 텔레그램으로 실패 사유가 옵니다.
+
 ## 4. 운영 메모
 
 - **인스타 게시 한도**: API 게시는 24시간 50건(캐러셀 1건 = 1건). 실행당 새 기사 최대 3건(`max_new_per_run`).
@@ -104,7 +120,8 @@ https://console.anthropic.com → API Keys → 발급 → `ANTHROPIC_API_KEY`
 ## 5. 파일 구조
 
 ```
-main.py                     실행 진입점 (run / article <id> / local <id>)
+main.py                     실행 진입점 (run / article <id> / local <id> / manual)
+manual/<폴더>/               직접 만든 카드 묶음 (이미지 + caption.txt)
 config.json                 소스·브랜드·콘텐츠 설정
 src/scraper.py              새 기사 감지·본문 파싱
 src/summarizer.py           Claude 로 카드 문구·캡션 생성
