@@ -51,6 +51,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_PAT: ${{ secrets.GH_PAT }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
         run: |
           if [ -n "${{ github.event.inputs.article_id }}" ]; then
             python main.py article "${{ github.event.inputs.article_id }}"

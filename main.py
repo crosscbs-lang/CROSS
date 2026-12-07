@@ -284,6 +284,9 @@ def maintain(st: dict, cfg: dict):
                 st["items"].pop(d.name, None)
 
     # 2) 인스타 토큰 갱신 (30일마다). GH_PAT 가 있으면 Secrets 를 자동 갱신, 없으면 텔레그램으로 알림
+    if not instagram.needs_refresh():
+        save_state(st)
+        return  # 통합 로그인 시스템 사용자 토큰은 만료되지 않음
     last = st.get("ig_token_refreshed_at")
     age_days = (time.time() - datetime.fromisoformat(last).timestamp()) / 86400 if last else None
     if age_days is None:

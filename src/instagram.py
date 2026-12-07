@@ -10,7 +10,15 @@ import requests
 
 from .common import env, log
 
-GRAPH = "https://graph.instagram.com/" + (env("IG_API_VERSION") or "v25.0")
+# 새 Meta 앱은 'Instagram API (통합 로그인)' → graph.facebook.com + 시스템 사용자 토큰(만료 없음).
+# 예전 'Instagram 로그인' 방식 토큰(IG..., 60일)을 쓰면 IG_GRAPH_HOST=graph.instagram.com 으로 지정.
+GRAPH_HOST = env("IG_GRAPH_HOST") or "graph.facebook.com"
+GRAPH = f"https://{GRAPH_HOST}/" + (env("IG_API_VERSION") or "v25.0")
+
+
+def needs_refresh() -> bool:
+    """60일 만료 토큰(Instagram 로그인 방식)만 주기적 연장이 필요하다."""
+    return GRAPH_HOST == "graph.instagram.com"
 
 
 def _token():
