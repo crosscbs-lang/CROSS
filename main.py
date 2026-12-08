@@ -499,6 +499,13 @@ def main(argv):
         lines = ["🔎 연결 점검"]
         try:
             lines.append(f"✅ 인스타 계정 ID: {instagram._ig_id()}")
+            # 게시 권한 확인: 게시하지 않는 임시 컨테이너만 만들어 본다 (24시간 뒤 자동 삭제)
+            pub = [it for it in st["items"].values() if it.get("status") == "published" and it.get("cards")]
+            if pub:
+                from src.media_host import public_url as _pu
+                c = instagram._post(f"{instagram._ig_id()}/media",
+                                    {"image_url": _pu(ROOT / pub[-1]["cards"][0]), "is_carousel_item": "true"})
+                lines.append(f"✅ 인스타 게시 권한 OK (임시 컨테이너 {c.get('id')}, 게시 안 함)")
         except Exception as e:  # noqa: BLE001
             lines.append(f"❌ 인스타: {e}")
         if facebook.enabled():

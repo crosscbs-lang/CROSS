@@ -21,8 +21,14 @@ def needs_refresh() -> bool:
     return GRAPH_HOST == "graph.instagram.com"
 
 
+def _page_token():
+    v = (env("FB_PAGE_TOKEN") or "").strip().strip(",").strip().strip('"').strip("'").strip()
+    return v if GRAPH_HOST == "graph.facebook.com" else ""
+
+
 def _token():
-    return env("IG_ACCESS_TOKEN", required=True)
+    # 페이지 토큰(시스템 사용자, 만료 없음)이 있으면 인스타 게시에도 그대로 쓴다
+    return _page_token() or env("IG_ACCESS_TOKEN", required=True)
 
 
 _IG_ID_CACHE = {}
@@ -37,6 +43,11 @@ def _ig_id():
         if GRAPH_HOST == "graph.instagram.com":
             js = _get("me", {"fields": "user_id,username"})
             _IG_ID_CACHE["id"] = str(js.get("user_id") or js["id"])
+        elif _page_token():
+            js = _get("me", {"fields": "instagram_business_account"})
+            if not js.get("instagram_business_account"):
+                raise RuntimeError(f"페이스북 페이지에 연결된 인스타 계정이 없습니다: {js}")
+            _IG_ID_CACHE["id"] = str(js["instagram_business_account"]["id"])
         else:
             js = _get("me/assigned_instagram_accounts")
             accounts = js.get("data", [])
