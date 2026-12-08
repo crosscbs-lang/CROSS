@@ -100,7 +100,7 @@ jobs:
         if: always() && steps.save.outputs.media_changed == 'true'
         run: |
           mkdir -p _site && cp -r media _site/media && touch _site/.nojekyll
-          echo "CBS news2insta media" > _site/index.html
+          python -m src.linkpage _site/index.html   # 인스타 프로필 링크용 기사 모음 페이지
 
       - uses: actions/upload-pages-artifact@v3
         if: always() && steps.save.outputs.media_changed == 'true'

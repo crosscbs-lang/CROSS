@@ -353,6 +353,12 @@ def _url_ready(url) -> bool:
         return False
 
 
+def ig_caption(caption: str) -> str:
+    """인스타는 캡션 링크가 눌리지 않으므로 주소 줄을 빼고 프로필 링크로 안내한다."""
+    lines = [ln for ln in caption.splitlines() if not re.search(r"https?://", ln)]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
 def fb_video_message(caption: str, title: str = "") -> str:
     """페이스북 영상 공유 글 (언론사 페이지에서 흔한 형식): 기사 제목 + 해시태그 + 팔로우 안내.
     링크는 게시글에 미리보기로 붙는다."""
@@ -396,7 +402,7 @@ def publish_queued(st: dict):
                 continue
             try:
                 if t == "cards":
-                    _, link = instagram.publish_carousel(card_urls, item["caption"])
+                    _, link = instagram.publish_carousel(card_urls, ig_caption(item["caption"]))
                 elif t == "reel":
                     _, link = instagram.publish_reel(reel_url, item["caption"], cover_url=card_urls[0])
                 elif t == "facebook":
@@ -411,6 +417,7 @@ def publish_queued(st: dict):
 
         results = [f"{labels[t]}: {done[t]}" for t in targets if t in done]
         if not errors:
+            (ROOT / ".need_pages").touch()  # 프로필 링크 페이지에 새 게시글 반영
             item["status"] = "published"
             item["published_at"] = NOW()
             item["links"] = results
