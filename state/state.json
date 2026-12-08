@@ -370,7 +370,7 @@
       "id": "m7552b6821a",
       "source": "manual",
       "manual_folder": "2026-12-08_6617547_v5",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-08T06:29:16+00:00",
       "article": {
         "title": "성탄절을 기다리며…여의도순복음교회, 2년 연속 '한부모 가족' 손 잡아",
@@ -389,7 +389,18 @@
       "reel": null,
       "tg_msg_id": 143,
       "requested": "cards",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "cards": "https://www.instagram.com/p/Dgra_HLDPcZ/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1595665119249693",
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1595665325916339"
+      },
+      "published_at": "2026-12-08T07:03:01+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/Dgra_HLDPcZ/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1595665119249693",
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1595665325916339"
+      ]
     }
   },
   "tg_offset": 296542040,
