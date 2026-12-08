@@ -379,11 +379,10 @@ def publish_queued(st: dict):
             targets.append("cards")
         if what in ("reel", "both") and reel_url:
             targets.append("reel")
-        if what in ("cards", "both") and facebook.enabled():
-            targets.append("facebook")
+        # 페이스북: 유튜브 영상이 있으면 영상 공유 게시글만, 없으면 카드뉴스 (같은 기사가 두 번 올라가지 않게)
         yt = re.search(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", item.get("caption", ""))
-        if facebook.enabled() and yt and item.get("fb_video", True):
-            targets.append("fb_video")
+        if what in ("cards", "both") and facebook.enabled():
+            targets.append("fb_video" if yt and item.get("fb_video", True) else "facebook")
         done = item.setdefault("done", {})
         labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북",
                   "fb_video": "페이스북 영상 공유"}
