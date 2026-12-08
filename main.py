@@ -353,10 +353,13 @@ def _url_ready(url) -> bool:
         return False
 
 
-def fb_video_message(caption: str) -> str:
-    """영상 공유 글은 카드뉴스 캡션과 겹치지 않게 짧게: 도입 한 줄 + 풀영상 안내."""
+def fb_video_message(caption: str, title: str = "") -> str:
+    """페이스북 영상 공유 글 (언론사 페이지에서 흔한 형식): 기사 제목 + 해시태그 + 팔로우 안내.
+    링크는 게시글에 미리보기로 붙는다."""
     first = next((ln.strip() for ln in caption.strip().splitlines() if ln.strip()), "")
-    return f"{first}\n\n🎬 풀영상으로 보세요"
+    tags = [ln.strip() for ln in caption.strip().splitlines() if ln.strip().startswith("#")]
+    head = title.strip() or first
+    return f"{head}\n\n" + (tags[-1] + "\n\n" if tags else "") + "👉 팔로우하고 더 많은 교계 소식 받아보세요!"
 
 
 def publish_queued(st: dict):
@@ -399,7 +402,7 @@ def publish_queued(st: dict):
                 elif t == "facebook":
                     _, link = facebook.publish_photos(card_urls, item["caption"])
                 else:
-                    _, link = facebook.share_link(yt.group(0), fb_video_message(item["caption"]))
+                    _, link = facebook.share_link(yt.group(0), fb_video_message(item["caption"], item["article"].get("title", "")))
                 done[t] = link
                 save_state(st)
             except Exception as e:  # noqa: BLE001
