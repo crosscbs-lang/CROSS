@@ -354,10 +354,9 @@ def _url_ready(url) -> bool:
 
 
 def fb_video_message(caption: str) -> str:
-    """영상 공유 글: 캡션 본문(링크 안내 앞까지) + 해시태그."""
-    body = re.split(r"\n\s*(?:👉|▶|🎬|🔗)", caption, maxsplit=1)[0].strip()
-    tags = [ln for ln in caption.strip().splitlines() if ln.strip().startswith("#")]
-    return "🎬 풀영상으로 보기\n\n" + body + ("\n\n" + tags[-1] if tags else "")
+    """영상 공유 글은 카드뉴스 캡션과 겹치지 않게 짧게: 도입 한 줄 + 풀영상 안내."""
+    first = next((ln.strip() for ln in caption.strip().splitlines() if ln.strip()), "")
+    return f"{first}\n\n🎬 풀영상으로 보세요"
 
 
 def publish_queued(st: dict):
@@ -379,10 +378,12 @@ def publish_queued(st: dict):
             targets.append("cards")
         if what in ("reel", "both") and reel_url:
             targets.append("reel")
-        # 페이스북: 유튜브 영상이 있으면 영상 공유 게시글만, 없으면 카드뉴스 (같은 기사가 두 번 올라가지 않게)
+        # 페이스북: 카드뉴스 + (유튜브 영상이 있으면) 짧은 문구의 영상 공유 게시글
         yt = re.search(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", item.get("caption", ""))
         if what in ("cards", "both") and facebook.enabled():
-            targets.append("fb_video" if yt and item.get("fb_video", True) else "facebook")
+            targets.append("facebook")
+            if yt and item.get("fb_video", True):
+                targets.append("fb_video")  # 영상 공유는 짧은 문구로 따로
         done = item.setdefault("done", {})
         labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북",
                   "fb_video": "페이스북 영상 공유"}
