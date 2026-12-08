@@ -6,7 +6,7 @@ on:
     paths: ["manual/**"]          # manual/ 에 카드를 올리면 바로 승인 요청
   schedule:
     - cron: "*/10 * * * *"      # 10분마다 (GitHub 사정으로 몇 분 지연될 수 있음)
-    - cron: "0 23 * * *"        # 매일 오전 8시(KST) 아침 카드뉴스 초안 2~3건 (GitHub 지연으로 8~9시 사이 실행)
+    - cron: "0 22 * * *"        # 매일 오전 7시(KST) 기사 2~3건 선정·수집 (GitHub 지연으로 7~8시 사이 실행)
   workflow_dispatch:
     inputs:
       article_id:
@@ -56,7 +56,7 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
         run: |
-          if [ "${{ github.event.schedule }}" = "0 23 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "digest" ]; then
+          if [ "${{ github.event.schedule }}" = "0 22 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "digest" ]; then
             python main.py digest
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
@@ -72,7 +72,7 @@ jobs:
         run: |
           git config user.name  "news2insta-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A state media
+          git add -A state media inbox
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

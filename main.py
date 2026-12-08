@@ -108,6 +108,22 @@ def check_new_articles(st: dict, cfg: dict):
         save_state(st)
 
 
+INBOX_DIR = ROOT / "inbox"
+
+
+def collect(aid: str, cfg: dict) -> dict:
+    """AI 키 없이 기사 원문·대표사진만 inbox/<id>/ 에 저장 (카드 문구·디자인은 Claude 가 manual/ 로 만든다)."""
+    art = fetch_article(aid, cfg["source"]["article_url_template"])
+    out = INBOX_DIR / aid
+    out.mkdir(parents=True, exist_ok=True)
+    photo = out / "photo.jpg"
+    if not download_image(art.image_url, photo):
+        photo.unlink(missing_ok=True)
+    import json as _json
+    (out / "article.json").write_text(_json.dumps(art.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"id": aid, "status": "collected", "created_at": NOW(), "article": art.to_dict(), "cards": []}
+
+
 # ------------------------------------------------------------------ 매일 아침 묶음 생성 (digest)
 
 def daily_digest(st: dict, cfg: dict):
@@ -121,6 +137,8 @@ def daily_digest(st: dict, cfg: dict):
         log("목록에서 기사를 찾지 못했습니다 (사이트 구조 변경 여부 확인 필요).")
         tg.send_text("⚠️ 아침 카드뉴스: 최신기사 목록을 읽지 못했습니다. 사이트 구조를 확인해 주세요.")
         return
+    # Anthropic API 키가 없으면 기사만 수집해 두고, 카드 제작은 Claude(예약 작업)가 manual/ 로 올린다
+    collect_only = not env("ANTHROPIC_API_KEY")
     fails = st.setdefault("gen_fail", {})
     candidates = []
     for aid, title in latest:  # 최신순
@@ -137,9 +155,12 @@ def daily_digest(st: dict, cfg: dict):
         if len(made) >= dmax:
             break
         try:
-            item = generate(aid, cfg)
-            item["tg_msg_id"] = tg.send_preview(
-                item, [ROOT / p for p in item["cards"]], ROOT / item["reel"] if item["reel"] else None)
+            if collect_only:
+                item = collect(aid, cfg)
+            else:
+                item = generate(aid, cfg)
+                item["tg_msg_id"] = tg.send_preview(
+                    item, [ROOT / p for p in item["cards"]], ROOT / item["reel"] if item["reel"] else None)
             st["items"][aid] = item
             if aid not in st["seen_ids"]:
                 st["seen_ids"].append(aid)
@@ -153,6 +174,14 @@ def daily_digest(st: dict, cfg: dict):
                 pass
         save_state(st)
 
+    if collect_only:
+        summary = f"📥 오늘 카드뉴스로 만들 기사 {len(made)}건을 골랐어요. 곧 카드 초안이 도착합니다." + (
+            "".join(f"\n· {t[:40]}" for t in made) if made else "")
+        if len(made) < dmin:
+            summary += f"\n(목표 {dmin}건보다 적습니다. 새로 올라온 기사가 부족했어요.)"
+        tg.send_text(summary)
+        log(summary.replace("\n", " / "))
+        return
     summary = f"☀️ 오늘 아침 카드뉴스 초안 {len(made)}건" + ("".join(f"\n· {t[:40]}" for t in made) if made else "")
     if len(made) < dmin:
         summary += f"\n(목표 {dmin}건보다 적습니다. 새로 올라온 기사가 부족했어요.)"
@@ -262,8 +291,9 @@ def process_telegram(st: dict):
             if not item:
                 tg.answer_callback(cb["id"], "이미 처리되었거나 찾을 수 없는 항목입니다.")
                 continue
-            if item["status"] in ("published", "skipped"):
-                tg.answer_callback(cb["id"], f"이미 처리됨: {item['status']}")
+            if item["status"] in ("published", "skipped", "collected", "done"):
+                tg.answer_callback(cb["id"], "이 초안은 더 이상 사용하지 않아요. 새 카드 초안을 기다려 주세요."
+                                   if item["status"] in ("collected", "done") else f"이미 처리됨: {item['status']}")
                 continue
             if parts[0] == "skip":
                 item["status"] = "skipped"
@@ -403,6 +433,19 @@ def main(argv):
             try:
                 step()
             except Exception:  # noqa: BLE001  한 단계가 실패해도 나머지는 진행
+                traceback.print_exc()
+        save_state(st)
+    elif cmd == "article" and not env("ANTHROPIC_API_KEY"):
+        # 키 없이: 기사(쉼표로 여러 개)를 inbox/ 로 수집만 한다
+        for aid in argv[2].replace(" ", "").split(","):
+            if not aid:
+                continue
+            try:
+                st["items"][aid] = collect(aid, cfg)
+                if aid not in st["seen_ids"]:
+                    st["seen_ids"].append(aid)
+                log(f"수집 완료: {aid}")
+            except Exception:  # noqa: BLE001
                 traceback.print_exc()
         save_state(st)
     elif cmd == "article":

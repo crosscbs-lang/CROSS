@@ -1,0 +1,212 @@
+"""글리온 스타일 카드뉴스 렌더러 (HTML → headless Chrome → 1080x1350 PNG/JPG).
+
+사용법:
+  python tools/cardgen/render.py <spec.json> <출력폴더>
+
+spec.json 예시:
+{
+  "slides": [
+    {"type": "cover", "kicker": "교계", "title": "신앙 확신은 높지만<br>시민 의식은 <y>낮았다</y>",
+     "sub": "개신교인 영적 성숙도 조사 결과", "photo": "photo.jpg"},
+    {"type": "text", "heading": "조사, <hl>어떻게</hl> 했나요?",
+     "body": ["첫 문단 <b>강조</b>", "둘째 문단"],
+     "stats": [["71.5점", "신앙의 확신"], ["63.1점", "시민의식"]]},
+    {"type": "quote", "quote": "인용문 <y>강조</y>…", "name": "홍길동 교수", "role": "○○대학교"},
+    {"type": "end", "title": "자세한 내용은<br><y>기사 원문</y>에서", "cta": "프로필 링크에서 기사 보기",
+     "photo": "photo.jpg"}
+  ]
+}
+태그: <y>노란 글자</y>, <hl>노란 밑줄 강조</hl>, <b>굵게</b>, <br> 줄바꿈.
+본문이 넘치면 글자 크기를 자동으로 줄인다. photo 경로는 spec.json 기준 상대경로.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+FONT_DIR = ROOT / "assets" / "fonts"
+
+CHROME_CANDIDATES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
+
+
+def _fontface():
+    css = []
+    for w, n in (("Regular", 400), ("Medium", 500), ("Bold", 700), ("Black", 900)):
+        f = FONT_DIR / f"Pretendard-{w}.otf"
+        if f.exists():
+            css.append(f"@font-face{{font-family:'Pretendard';font-weight:{n};src:url('{f.as_uri()}')}}")
+    # SemiBold/ExtraBold 는 가까운 굵기로 대체
+    return "\n".join(css)
+
+
+CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:'Pretendard',sans-serif;letter-spacing:-0.02em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden}
+.dark{background:radial-gradient(120% 80% at 85% 0%,#2a3680 0%,#18215a 40%,#111842 100%);color:#fff}
+.light{background:#f5f3ee;color:#141c48}
+.hdr{position:absolute;top:80px;left:96px;right:96px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;font-weight:900;font-size:30px;letter-spacing:-0.01em}
+.brand i{width:34px;height:34px;border-radius:50%;background:#ffd23f;display:block}
+.prog{display:flex;align-items:center;gap:16px;font-weight:700;font-size:24px;opacity:.9}
+.bars{display:flex;gap:6px}
+.bars b{width:22px;height:6px;border-radius:3px;background:currentColor;opacity:.2}
+.bars b.on{background:#ffd23f;opacity:1}
+.light .bars b.on{background:#141c48}
+.num{font-weight:900;font-size:30px;color:#c9a100;letter-spacing:.04em;display:flex;align-items:center;gap:18px;margin-bottom:36px}
+.dark .num{color:#ffd23f}
+.num:after{content:"";width:80px;height:3px;background:currentColor}
+h2{font-weight:900;font-size:76px;line-height:1.22;letter-spacing:-0.035em}
+hl{background:linear-gradient(transparent 58%,#ffd23f 58%,#ffd23f 92%,transparent 92%);padding:0 4px;margin:0 -4px}
+y{color:#ffd23f}
+.light y{color:#b88f00}
+.body p{font-size:var(--fs,40px);line-height:1.68;font-weight:500;color:#2c3460;margin-top:28px}
+.body p:first-child{margin-top:52px}
+.body b{font-weight:900;color:#141c48}
+.dark .body p{color:rgba(255,255,255,.85)}
+.dark .body b{color:#fff}
+.content{position:absolute;left:96px;right:96px;top:220px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+.foot{position:absolute;left:96px;right:96px;bottom:80px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:500;opacity:.55}
+.stats{display:flex;gap:20px;margin-top:44px}
+.stat{flex:1;background:#141c48;color:#fff;border-radius:20px;padding:26px 28px}
+.stat .v{font-size:48px;font-weight:900;color:#ffd23f;letter-spacing:-0.02em}
+.stat .l{font-size:26px;font-weight:700;opacity:.75;margin-top:4px}
+"""
+
+
+def bars(n, total):
+    return "".join(f'<b class="{"on" if i < n else ""}"></b>' for i in range(total))
+
+
+def page(n, total, theme, inner, foot=True):
+    swipe = "<span>넘겨서 보기 →</span>" if n < total else ""
+    f = f'<div class="foot"><span>christian.nocutnews.co.kr</span>{swipe}</div>' if foot else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fontface()}{CSS}</style></head>
+<body><div class="card {theme}">
+<div class="hdr"><div class="brand"><i></i>CBS 크리스천노컷뉴스</div>
+<div class="prog"><div class="bars">{bars(n, total)}</div><span>{n}/{total}</span></div></div>
+{inner}{f}</div>
+<script>
+// 본문이 영역을 넘치면 글자 크기를 줄인다
+(function(){{const c=document.querySelector('.content');if(!c)return;let fs=40;
+ const over=()=>c.scrollHeight>c.clientHeight+2;
+ while(over()&&fs>30){{fs-=2;c.style.setProperty('--fs',fs+'px');}}
+ let h=document.querySelector('.content h2');let hs=76;
+ while(over()&&h&&hs>56){{hs-=4;h.style.fontSize=hs+'px';}}
+}})();
+</script></body></html>"""
+
+
+def esc_path(p: Path) -> str:
+    return p.resolve().as_uri()
+
+
+def slide_html(sl, n, total, base: Path):
+    t = sl["type"]
+    if t == "cover":
+        photo = sl.get("photo")
+        bg = ""
+        if photo and (base / photo).exists():
+            bg = f"""<div style="position:absolute;inset:0;background:url('{esc_path(base / photo)}') {sl.get('photo_pos', 'center 30%')}/cover"></div>
+<div style="position:absolute;inset:0;background:#1a2a8a;mix-blend-mode:color;opacity:.35"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,24,66,.85) 0%,rgba(17,24,66,.3) 18%,rgba(17,24,66,.5) 45%,#141c48 70%,#141c48 100%)"></div>"""
+        else:
+            bg = """<svg style="position:absolute;left:0;top:190px" width="1080" height="560" viewBox="0 0 1080 560">
+  <circle cx="420" cy="280" r="210" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/>
+  <circle cx="660" cy="280" r="210" fill="none" stroke="rgba(255,210,63,.55)" stroke-width="2"/>
+  <line x1="0" y1="280" x2="1080" y2="280" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-dasharray="14 12"/>
+  <circle cx="540" cy="280" r="10" fill="#ffd23f"/></svg>"""
+        sub = f'<p style="margin-top:36px;font-size:38px;font-weight:500;color:rgba(255,255,255,.82);line-height:1.45">{sl["sub"]}</p>' if sl.get("sub") else ""
+        kicker = f'<div style="display:inline-block;background:#ffd23f;color:#141c48;font-weight:900;font-size:30px;padding:10px 22px;border-radius:8px;margin-bottom:36px">{sl["kicker"]}</div>' if sl.get("kicker") else ""
+        size = sl.get("title_size", 96)
+        inner = f"""{bg}
+<div style="position:absolute;left:96px;right:96px;bottom:170px">{kicker}
+  <h1 style="font-weight:900;font-size:{size}px;line-height:1.17;letter-spacing:-0.045em;text-shadow:0 4px 30px rgba(0,0,0,.3)">{sl["title"]}</h1>{sub}
+</div>
+<div class="foot" style="opacity:.7"><span></span><span>넘겨서 보기 →</span></div>"""
+        return page(n, total, "dark", inner, foot=False)
+
+    if t == "text":
+        theme = sl.get("theme", "light")
+        kicker = f'<div style="font-size:38px;font-weight:700;color:#7a7f9e;margin-bottom:14px">{sl["kicker"]}</div>' if sl.get("kicker") else ""
+        paras = "".join(f"<p>{x}</p>" for x in sl.get("body", []))
+        stats = ""
+        if sl.get("stats"):
+            stats = '<div class="stats">' + "".join(
+                f'<div class="stat"><div class="v">{v}</div><div class="l">{lbl}</div></div>' for v, lbl in sl["stats"]) + "</div>"
+        inner = f"""<div class="content"><div>
+  <div class="num">{n:02d}</div>{kicker}
+  <h2>{sl["heading"]}</h2>{stats}
+  <div class="body">{paras}</div></div>
+</div>"""
+        return page(n, total, theme, inner)
+
+    if t == "quote":
+        role = f'<div style="font-size:30px;font-weight:500;opacity:.7;margin-top:6px">{sl["role"]}</div>' if sl.get("role") else ""
+        inner = f"""<div class="content" style="justify-content:flex-start;top:210px;bottom:330px"><div>
+  <svg width="100" height="80" viewBox="0 0 120 96"><path fill="#ffd23f" d="M0 96V58C0 24 16 6 48 0l6 14C36 20 28 32 27 46h25v50H0zm66 0V58c0-34 16-52 48-58l6 14c-18 6-26 18-27 32h25v50H66z"/></svg>
+  <div class="body"><p style="font-size:calc(var(--fs,40px) + 6px);line-height:1.6;font-weight:700;color:#fff;margin-top:36px">{sl["quote"]}</p></div></div>
+</div>
+<div style="position:absolute;left:96px;right:96px;bottom:150px;display:flex;align-items:center;gap:24px;border-top:1px solid rgba(255,255,255,.16);padding-top:40px">
+  <div style="width:8px;height:84px;background:#ffd23f;border-radius:4px"></div>
+  <div><div style="font-size:42px;font-weight:900">{sl["name"]}</div>{role}</div>
+</div>"""
+        return page(n, total, "dark", inner, foot=False)
+
+    if t == "end":
+        photo = sl.get("photo")
+        thumb = ""
+        if photo and (base / photo).exists():
+            thumb = f"""<div style="margin-top:56px;height:460px;border-radius:28px;overflow:hidden;background:url('{esc_path(base / photo)}') center/cover;box-shadow:0 30px 60px rgba(0,0,0,.35)"></div>"""
+        inner = f"""<div style="position:absolute;left:96px;right:96px;top:250px">
+  <h2 style="font-size:86px;line-height:1.18">{sl.get("title", "자세한 내용은<br><y>기사 원문</y>에서")}</h2>{thumb}
+  <div style="margin-top:48px;display:inline-flex;align-items:center;gap:18px;background:#ffd23f;color:#141c48;border-radius:999px;padding:24px 44px;font-size:40px;font-weight:900">
+    {sl.get("cta", "프로필 링크에서 기사 보기")} →</div>
+</div>"""
+        return page(n, total, "dark", inner)
+
+    raise ValueError(f"알 수 없는 슬라이드 type: {t}")
+
+
+def chrome():
+    for c in CHROME_CANDIDATES:
+        if shutil.which(c):
+            return c
+    raise RuntimeError("Chrome/Chromium 을 찾지 못했습니다.")
+
+
+def render(spec_path: Path, out_dir: Path):
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    base = spec_path.parent
+    slides = spec["slides"]
+    total = len(slides)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp())
+    outs = []
+    for i, sl in enumerate(slides, 1):
+        html = slide_html(sl, i, total, base)
+        hp = tmp / f"s{i:02d}.html"
+        hp.write_text(html, encoding="utf-8")
+        png = out_dir / f"card_{i:02d}.png"
+        subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                        "--allow-file-access-from-files", "--force-device-scale-factor=1",
+                        "--virtual-time-budget=3000", "--window-size=1080,1350",
+                        f"--screenshot={png}", hp.as_uri()],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        outs.append(png)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return outs
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print(__doc__)
+        sys.exit(1)
+    for p in render(Path(sys.argv[1]), Path(sys.argv[2])):
+        print(p)
