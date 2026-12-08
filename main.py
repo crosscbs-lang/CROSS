@@ -328,6 +328,9 @@ def process_telegram(st: dict):
                 item["status"] = "skipped"
                 tg.answer_callback(cb["id"], "건너뜀 처리했습니다.")
                 tg.edit_markup_done(cb["message"]["message_id"], "🗑 건너뜀")
+            elif parts[0] == "pub" and item.get("source") == "short" and not item.get("reel"):
+                tg.answer_callback(cb["id"], "먼저 쇼츠 영상 파일을 답장으로 보내 주세요.")
+                continue
             elif parts[0] == "pub":
                 item["requested"] = parts[2]
                 item["status"] = "queued"
@@ -337,6 +340,17 @@ def process_telegram(st: dict):
             continue
 
         msg = u.get("message")
+        if msg and str(msg["chat"]["id"]) == my_chat and msg.get("reply_to_message") and not msg.get("text"):
+            rid = msg["reply_to_message"]["message_id"]
+            for item in list(st["items"].values()):
+                if item.get("source") == "short" and rid in (item.get("ask_msg_id"), item.get("tg_msg_id")) \
+                        and item["status"] in ("awaiting_video", "pending"):
+                    try:
+                        shorts_receive_video(st, item, msg)
+                    except Exception as e:  # noqa: BLE001
+                        traceback.print_exc()
+                        tg.send_text(f"⚠️ 영상 처리 실패: {e}", reply_to=msg["message_id"])
+            continue
         if msg and str(msg["chat"]["id"]) == my_chat and msg.get("reply_to_message") and msg.get("text"):
             rid = msg["reply_to_message"]["message_id"]
             for item in st["items"].values():
@@ -400,6 +414,90 @@ def publish_delayed(st: dict):
 KST = timezone(__import__("datetime").timedelta(hours=9))
 FB_VIDEO_HOUR = 21  # 밤 9시(KST)
 FB_TAGS = "#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회"
+
+
+SHORTS_TAGS = "#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회 #쇼츠"
+SHORTS_LINE = "▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요"
+
+
+def shorts_caption(sh: dict) -> str:
+    title = re.sub(r"^\s*\[CBS ?뉴스\]\s*", "", sh["title"]).strip()
+    desc = "\n".join(ln for ln in (sh.get("description") or "").splitlines()
+                     if ln.strip() and not re.search(r"https?://|^#", ln.strip()))[:900]
+    parts = [title] + ([desc] if desc else []) + [SHORTS_LINE, SHORTS_TAGS]
+    return "\n\n".join(parts)
+
+
+def shorts_watch(st: dict, cfg: dict):
+    """유튜브 채널에 새 쇼츠가 올라오면 텔레그램으로 알리고 영상 파일(답장)을 요청한다."""
+    from src import shorts
+    cid = cfg.get("youtube_channel_id")
+    if not cid:
+        return
+    try:
+        feed = shorts.feed(cid)
+    except Exception as e:  # noqa: BLE001
+        log("쇼츠 피드 확인 실패:", e)
+        return
+    seen = st.setdefault("shorts_seen", None)
+    if seen is None:  # 처음 켤 때는 기존 쇼츠를 모두 '본 것'으로 처리
+        st["shorts_seen"] = [s["id"] for s in feed]
+        save_state(st)
+        log(f"쇼츠 연동 시작: 기존 {len(feed)}건은 건너뜀")
+        return
+    for sh in reversed(feed):
+        if sh["id"] in seen:
+            continue
+        sid = "s" + sh["id"]
+        caption = shorts_caption(sh)
+        sent = tg.send_text(
+            f"📱 새 유튜브 쇼츠가 올라왔어요\n\n{sh['title']}\nhttps://youtube.com/shorts/{sh['id']}\n\n"
+            "인스타 릴스로 올리려면 이 메시지에 '답장'으로 쇼츠 영상 파일을 보내 주세요 (20MB 이하, 동영상으로 보내면 자동으로 줄어들어요).\n"
+            "올리지 않으려면 건너뛰기를 누르세요.",
+            reply_markup={"inline_keyboard": [[{"text": "🗑 건너뛰기", "callback_data": f"skip:{sid}"}]]})
+        st["items"][sid] = {"id": sid, "source": "short", "status": "awaiting_video", "created_at": NOW(),
+                            "article": {"title": re.sub(r"^\s*\[CBS ?뉴스\]\s*", "", sh["title"]).strip(),
+                                        "url": f"https://youtube.com/shorts/{sh['id']}"},
+                            "caption": caption, "cards": [], "reel": None, "requested": "reel",
+                            "ask_msg_id": sent["message_id"], "tg_msg_id": sent["message_id"]}
+        seen.append(sh["id"])
+        save_state(st)
+        log("새 쇼츠 알림:", sh["id"], sh["title"])
+    st["shorts_seen"] = seen[-200:]
+
+
+def shorts_receive_video(st: dict, item: dict, msg: dict):
+    """답장으로 받은 영상을 릴스 규격(H.264/AAC mp4)으로 저장하고 승인 요청을 보낸다."""
+    media = msg.get("video") or msg.get("document")
+    if not media or (msg.get("document") and not str(media.get("mime_type", "")).startswith("video")):
+        tg.send_text("영상 파일을 찾지 못했어요. 쇼츠 영상을 동영상(또는 파일)으로 보내 주세요.", reply_to=msg["message_id"])
+        return
+    raw = MEDIA_DIR / item["id"] / "src.mp4"
+    try:
+        tg.download_file(media["file_id"], raw)
+    except ValueError:
+        tg.send_text("⚠️ 20MB가 넘어서 받을 수 없어요. 텔레그램에서 '동영상'으로(압축해서) 다시 보내 주세요.",
+                     reply_to=msg["message_id"])
+        return
+    out = MEDIA_DIR / item["id"] / "reel.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+                        "-movflags", "+faststart", str(out)], capture_output=True, text=True)
+    raw.unlink(missing_ok=True)
+    if r.returncode != 0 or not out.exists():
+        tg.send_text("⚠️ 영상 변환에 실패했어요: " + r.stderr[-300:], reply_to=msg["message_id"])
+        return
+    item["reel"] = str(out.relative_to(ROOT))
+    item["status"] = "pending"
+    sent = tg.send_text(
+        f"🎬 릴스 게시 (승인 필요)\n\n{ig_caption(item['caption'])}"
+        "\n\n───\n✏️ 캡션을 고치려면 이 메시지에 '답장'으로 새 캡션 전체를 보내세요.",
+        reply_markup={"inline_keyboard": [[{"text": "✅ 인스타 릴스 게시", "callback_data": f"pub:{item['id']}:reel"}],
+                                          [{"text": "🗑 건너뛰기", "callback_data": f"skip:{item['id']}"}]]},
+        reply_to=msg["message_id"])
+    item["tg_msg_id"] = sent["message_id"]
+    (ROOT / ".need_pages").touch()
+    log("쇼츠 영상 받음 → 릴스 승인 요청:", item["id"])
 
 
 def fbvideo_evening(st: dict, cfg: dict):
@@ -488,6 +586,8 @@ def publish_queued(st: dict):
         card_urls = [public_url(ROOT / p) for p in item["cards"]]
         reel_url = public_url(ROOT / item["reel"]) if item.get("reel") else None
         need = card_urls[:1] + ([reel_url] if what in ("reel", "both") and reel_url else [])
+        if not need:
+            continue
         if not all(_url_ready(u) for u in need):
             log(f"{item['id']}: 미디어가 아직 공개 URL 에 반영되지 않음 → Pages 재배포 후 다음 실행에서 재시도")
             (ROOT / ".need_pages").touch()  # 워크플로가 이 표시를 보고 Pages 를 다시 배포
@@ -514,7 +614,8 @@ def publish_queued(st: dict):
                 if t == "cards":
                     _, link = instagram.publish_carousel(card_urls, ig_caption(item["caption"]))
                 elif t == "reel":
-                    _, link = instagram.publish_reel(reel_url, item["caption"], cover_url=card_urls[0])
+                    _, link = instagram.publish_reel(reel_url, ig_caption(item["caption"]),
+                                                    cover_url=card_urls[0] if card_urls else None)
                 elif t == "facebook":
                     _, link = facebook.publish_photos(card_urls, item["caption"])
                 else:
@@ -551,7 +652,7 @@ def maintain(st: dict, cfg: dict):
     # 1) 오래된 미디어 정리
     keep = cfg["media"]["keep_days"] * 86400
     for d in MEDIA_DIR.glob("*"):
-        if d.is_dir() and (d.name.isdigit() or re.fullmatch(r"m[0-9a-f]{10}", d.name)) and time.time() - d.stat().st_mtime > keep:
+        if d.is_dir() and (d.name.isdigit() or re.fullmatch(r"m[0-9a-f]{10}|s[\w-]{11}", d.name)) and time.time() - d.stat().st_mtime > keep:
             item = st["items"].get(d.name)
             if not item or item["status"] in ("published", "skipped", "failed"):
                 shutil.rmtree(d, ignore_errors=True)
@@ -591,7 +692,7 @@ def main(argv):
 
     if cmd == "run":
         for step in (lambda: process_telegram(st), lambda: publish_queued(st), lambda: publish_delayed(st),
-                     lambda: check_manual(st), lambda: maintain(st, cfg)):
+                     lambda: check_manual(st), lambda: shorts_watch(st, cfg), lambda: maintain(st, cfg)):
             try:
                 step()
             except Exception:  # noqa: BLE001  한 단계가 실패해도 나머지는 진행

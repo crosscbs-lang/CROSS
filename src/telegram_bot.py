@@ -101,3 +101,19 @@ def edit_markup_done(message_id, label):
         })
     except Exception as e:  # noqa: BLE001
         log("버튼 갱신 실패:", e)
+
+
+def download_file(file_id: str, dest: Path, max_bytes: int = 20 * 1024 * 1024) -> Path:
+    """사용자가 보낸 영상/파일을 내려받는다 (Bot API 한도 20MB)."""
+    info = _call("getFile", {"file_id": file_id})
+    if info.get("file_size", 0) > max_bytes:
+        raise ValueError("too_big")
+    token = env("TELEGRAM_BOT_TOKEN", required=True)
+    url = f"https://api.telegram.org/file/bot{token}/{info['file_path']}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with requests.get(url, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(dest, "wb") as f:
+            for chunk in r.iter_content(1 << 16):
+                f.write(chunk)
+    return dest
