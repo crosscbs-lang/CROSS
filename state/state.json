@@ -370,7 +370,7 @@
       "id": "m7552b6821a",
       "source": "manual",
       "manual_folder": "2026-12-08_6617547_v5",
-      "status": "pending",
+      "status": "skipped",
       "created_at": "2026-12-08T06:29:16+00:00",
       "article": {
         "title": "성탄절을 기다리며…여의도순복음교회, 2년 연속 '한부모 가족' 손 잡아",
@@ -390,7 +390,7 @@
       "tg_msg_id": 143
     }
   },
-  "tg_offset": 296542039,
+  "tg_offset": 296542040,
   "bootstrapped": true,
   "ig_token_refreshed_at": "2026-12-07T07:48:27+00:00",
   "gen_fail": {}
