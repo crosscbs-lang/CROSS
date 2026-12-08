@@ -8,7 +8,7 @@ spec.json 예시:
   "slides": [
     {"type": "cover", "kicker": "교계", "title": "신앙 확신은 높지만<br>시민 의식은 <y>낮았다</y>",
      "sub": "개신교인 영적 성숙도 조사 결과", "photo": "photo.jpg"},
-    {"type": "text", "heading": "조사, <hl>어떻게</hl> 했나요?",
+    {"type": "text", "heading": "조사, <hl>어떻게</hl> 했나요?", "photo": "(선택) 본문 위 사진",
      "body": ["첫 문단 <b>강조</b>", "둘째 문단"],
      "stats": [["71.5점", "신앙의 확신"], ["63.1점", "시민의식"]]},
     {"type": "quote", "quote": "인용문 <y>강조</y>…", "name": "홍길동 교수", "role": "○○대학교"},
@@ -140,7 +140,10 @@ def slide_html(sl, n, total, base: Path):
         if sl.get("stats"):
             stats = '<div class="stats">' + "".join(
                 f'<div class="stat"><div class="v">{v}</div><div class="l">{lbl}</div></div>' for v, lbl in sl["stats"]) + "</div>"
-        inner = f"""<div class="content"><div>
+        img = ""
+        if sl.get("photo") and (base / sl["photo"]).exists():
+            img = f"""<div style="height:{sl.get('photo_h', 400)}px;border-radius:24px;margin-bottom:48px;background:url('{esc_path(base / sl['photo'])}') {sl.get('photo_pos', 'center')}/cover;box-shadow:0 20px 40px rgba(20,28,72,.18)"></div>"""
+        inner = f"""<div class="content"><div>{img}
   <div class="num">{n:02d}</div>{kicker}
   <h2>{sl["heading"]}</h2>{stats}
   <div class="body">{paras}</div></div>
