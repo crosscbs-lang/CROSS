@@ -84,6 +84,14 @@ def bars(n, total):
     return "".join(f'<b class="{"on" if i < n else ""}"></b>' for i in range(total))
 
 
+def deco_html(sl, base):
+    """누끼(투명 PNG) 등 장식 이미지: {"deco": "cut.png", "deco_style": "right:0;bottom:0;height:560px"}"""
+    if not sl.get("deco") or not (base / sl["deco"]).exists():
+        return ""
+    style = sl.get("deco_style", "right:40px;bottom:0;height:560px")
+    return f'<img src="{esc_path(base / sl["deco"])}" style="position:absolute;{style};z-index:2;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))">'
+
+
 def page(n, total, theme, inner, foot=True):
     swipe = "<span>넘겨서 보기 →</span>" if n < total else ""
     f = f'<div class="foot"><span>christian.nocutnews.co.kr</span>{swipe}</div>' if foot else ""
@@ -91,7 +99,7 @@ def page(n, total, theme, inner, foot=True):
 <body><div class="card {theme}">
 <div class="hdr"><div class="brand"><i></i>CBS 크리스천노컷뉴스</div>
 <div class="prog"><div class="bars">{bars(n, total)}</div><span>{n}/{total}</span></div></div>
-{inner}{f}</div>
+{inner}{f}<!--DECO--></div>
 <script>
 // 본문이 영역을 넘치면 글자 크기를 줄인다
 (function(){{const c=document.querySelector('.content');if(!c)return;let fs=40;
@@ -108,6 +116,10 @@ def esc_path(p: Path) -> str:
 
 
 def slide_html(sl, n, total, base: Path):
+    return _slide_html(sl, n, total, base).replace("<!--DECO-->", deco_html(sl, base))
+
+
+def _slide_html(sl, n, total, base: Path):
     t = sl["type"]
     if t == "cover":
         photo = sl.get("photo")
@@ -154,7 +166,8 @@ def slide_html(sl, n, total, base: Path):
         role = f'<div style="font-size:30px;font-weight:500;opacity:.7;margin-top:6px">{sl["role"]}</div>' if sl.get("role") else ""
         inner = f"""<div class="content" style="justify-content:flex-start;top:210px;bottom:330px"><div>
   <svg width="100" height="80" viewBox="0 0 120 96"><path fill="#ffd23f" d="M0 96V58C0 24 16 6 48 0l6 14C36 20 28 32 27 46h25v50H0zm66 0V58c0-34 16-52 48-58l6 14c-18 6-26 18-27 32h25v50H66z"/></svg>
-  <div class="body"><p style="font-size:calc(var(--fs,40px) + 6px);line-height:1.6;font-weight:700;color:#fff;margin-top:36px">{sl["quote"]}</p></div></div>
+  <div class="body"><p style="font-size:calc(var(--fs,40px) + 6px);line-height:1.6;font-weight:700;color:#fff;margin-top:36px">{sl["quote"]}</p></div>
+  <div style="text-align:right;margin-top:20px"><svg width="70" height="56" viewBox="0 0 120 96" style="transform:rotate(180deg)"><path fill="#ffd23f" d="M0 96V58C0 24 16 6 48 0l6 14C36 20 28 32 27 46h25v50H0zm66 0V58c0-34 16-52 48-58l6 14c-18 6-26 18-27 32h25v50H66z"/></svg></div></div>
 </div>
 <div style="position:absolute;left:96px;right:96px;bottom:150px;display:flex;align-items:center;gap:24px;border-top:1px solid rgba(255,255,255,.16);padding-top:40px">
   <div style="width:8px;height:84px;background:#ffd23f;border-radius:4px"></div>
