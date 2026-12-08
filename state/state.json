@@ -267,7 +267,7 @@
       "id": "m5a81f7d98c",
       "source": "manual",
       "manual_folder": "2026-12-08_6617447_v3",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-08T04:50:53+00:00",
       "article": {
         "title": "[새로 나온 책] 정치 때문에 갈라지는 교회, 어떻게 해야 할까요? 외",
@@ -286,7 +286,16 @@
       "reel": null,
       "tg_msg_id": 108,
       "requested": "cards",
-      "approved_by": "Shane"
+      "approved_by": "Shane",
+      "done": {
+        "cards": "https://www.instagram.com/p/DgrMjYjl48n/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1595571425925729"
+      },
+      "published_at": "2026-12-08T04:56:53+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/DgrMjYjl48n/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1595571425925729"
+      ]
     }
   },
   "tg_offset": 296542039,
