@@ -5,7 +5,6 @@
     ],
     "article_url_template": "https://christian.nocutnews.co.kr/news/{id}",
     "exclude_title_keywords": [
-      "[새로 나온 책]",
       "[포토]",
       "[부고]",
       "[인사]"

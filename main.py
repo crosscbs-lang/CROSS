@@ -111,9 +111,18 @@ def check_new_articles(st: dict, cfg: dict):
 INBOX_DIR = ROOT / "inbox"
 
 
-def collect(aid: str, cfg: dict) -> dict:
+REPORT_SIGNOFF = re.compile(r"CBS\s*뉴스\s*[가-힣]{2,4}\s*(?:입니다|기자입니다)")
+
+
+def is_report(art) -> bool:
+    """기자가 'CBS뉴스 OOO입니다' 로 마무리하는 긴 영상 리포트인지 (단신 제외)."""
+    return bool(REPORT_SIGNOFF.search(art.body[-300:])) or (
+        art.description.startswith("[앵커]") and len(art.body) > 900)
+
+
+def collect(aid: str, cfg: dict, art=None) -> dict:
     """AI 키 없이 기사 원문·대표사진만 inbox/<id>/ 에 저장 (카드 문구·디자인은 Claude 가 manual/ 로 만든다)."""
-    art = fetch_article(aid, cfg["source"]["article_url_template"])
+    art = art or fetch_article(aid, cfg["source"]["article_url_template"])
     out = INBOX_DIR / aid
     out.mkdir(parents=True, exist_ok=True)
     photo = out / "photo.jpg"
@@ -153,13 +162,30 @@ def daily_digest(st: dict, cfg: dict):
             continue  # 두 번 실패한 기사는 건너뜀
         candidates.append((aid, title))
 
+    # 무료 모드: 기자 리포트(CBS뉴스 OOO입니다)를 우선 고르고, 모자랄 때만 단신으로 채운다
+    prefetched = {}
+    if collect_only:
+        reports, briefs = [], []
+        for aid, title in candidates[:15]:
+            try:
+                art = fetch_article(aid, src["article_url_template"])
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+                continue
+            prefetched[aid] = art
+            (reports if is_report(art) else briefs).append((aid, title))
+            if len(reports) >= dmax:
+                break
+        log(f"리포트 {len(reports)}건, 단신 {len(briefs)}건")
+        candidates = reports + briefs[:max(0, dmin - len(reports))]
+
     made = []
     for aid, title in candidates:
         if len(made) >= dmax:
             break
         try:
             if collect_only:
-                item = collect(aid, cfg)
+                item = collect(aid, cfg, prefetched.get(aid))
             else:
                 item = generate(aid, cfg)
                 item["tg_msg_id"] = tg.send_preview(
