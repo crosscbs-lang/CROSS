@@ -65,3 +65,16 @@ def publish_photos(image_urls: list[str], message: str):
     link = link or f"https://www.facebook.com/{post_id}"
     log("페이스북 게시 완료:", link)
     return post_id, link
+
+
+def share_link(link: str, message: str):
+    """유튜브 영상 등 링크 공유 게시물 (페이스북이 영상 미리보기를 붙여 준다)."""
+    post_id = _req("POST", f"{page_id()}/feed", {"link": link, "message": message})["id"]
+    url = ""
+    try:
+        url = _req("GET", post_id, {"fields": "permalink_url"}).get("permalink_url", "")
+    except Exception:  # noqa: BLE001
+        pass
+    url = url or f"https://www.facebook.com/{post_id}"
+    log("페이스북 영상 공유 완료:", url)
+    return post_id, url

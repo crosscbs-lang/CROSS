@@ -353,6 +353,13 @@ def _url_ready(url) -> bool:
         return False
 
 
+def fb_video_message(caption: str) -> str:
+    """영상 공유 글: 캡션 본문(링크 안내 앞까지) + 해시태그."""
+    body = re.split(r"\n\s*(?:👉|▶|🎬|🔗)", caption, maxsplit=1)[0].strip()
+    tags = [ln for ln in caption.strip().splitlines() if ln.strip().startswith("#")]
+    return "🎬 풀영상으로 보기\n\n" + body + ("\n\n" + tags[-1] if tags else "")
+
+
 def publish_queued(st: dict):
     """게시 대상별로 완료 여부를 기록해, 일부만 실패해도 이미 올라간 곳에 중복 게시하지 않는다."""
     for item in st["items"].values():
@@ -374,8 +381,12 @@ def publish_queued(st: dict):
             targets.append("reel")
         if what in ("cards", "both") and facebook.enabled():
             targets.append("facebook")
+        yt = re.search(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", item.get("caption", ""))
+        if facebook.enabled() and yt and item.get("fb_video", True):
+            targets.append("fb_video")
         done = item.setdefault("done", {})
-        labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북"}
+        labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북",
+                  "fb_video": "페이스북 영상 공유"}
         errors = []
         for t in targets:
             if t in done:
@@ -385,8 +396,10 @@ def publish_queued(st: dict):
                     _, link = instagram.publish_carousel(card_urls, item["caption"])
                 elif t == "reel":
                     _, link = instagram.publish_reel(reel_url, item["caption"], cover_url=card_urls[0])
-                else:
+                elif t == "facebook":
                     _, link = facebook.publish_photos(card_urls, item["caption"])
+                else:
+                    _, link = facebook.share_link(yt.group(0), fb_video_message(item["caption"]))
                 done[t] = link
                 save_state(st)
             except Exception as e:  # noqa: BLE001
