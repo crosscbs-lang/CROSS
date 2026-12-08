@@ -23,8 +23,10 @@ def resolve_channel_id(sample_video: str) -> str:
     return m.group(1)
 
 
-def feed(channel_id: str) -> list[dict]:
-    r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", headers=UA, timeout=30)
+def feed(channel_id: str, shorts_only: bool = True) -> list[dict]:
+    """shorts_only: 채널의 쇼츠 전용 재생목록(UUSH...)만 본다."""
+    q = f"playlist_id=UUSH{channel_id[2:]}" if shorts_only else f"channel_id={channel_id}"
+    r = requests.get(f"https://www.youtube.com/feeds/videos.xml?{q}", headers=UA, timeout=30)
     r.raise_for_status()
     root = ET.fromstring(r.content)
     out = []

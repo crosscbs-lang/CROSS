@@ -662,13 +662,15 @@ def main(argv):
         from src import shorts
         cid = cfg.get("youtube_channel_id") or shorts.resolve_channel_id("lkIV6tvvceg")
         print("channel_id:", cid)
-        items = shorts.feed(cid)
-        found = []
-        for it in items:
-            sh = shorts.is_short(it["id"], it["link"])
-            print("short" if sh else "video", it["published"][:16], it["id"], it["title"][:50])
-            if sh:
-                found.append(it)
+        try:
+            found = shorts.feed(cid)
+        except Exception as e:
+            print("shorts feed FAILED:", repr(e)[:200]); found = []
+        for it in found:
+            print("short", it["published"][:16], it["id"], it["title"][:50])
+        if not found:
+            found = shorts.feed(cid, shorts_only=False)[:1]
+            print("쇼츠 없음 → 일반 영상으로 다운로드 시험:", found[0]["id"])
         if found:
             try:
                 p = shorts.download(found[0]["id"], ROOT / "_probe")
