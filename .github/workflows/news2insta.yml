@@ -30,6 +30,8 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 예약 실행이 밀려도 항상 최신 상태(state)에서 시작 → 중복 게시 방지
 
       - uses: actions/setup-python@v5
         with:
@@ -60,6 +62,8 @@ jobs:
             python main.py digest
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
+          elif [[ "${{ github.event.inputs.article_id }}" == delete:* ]]; then
+            python main.py delete "${{ github.event.inputs.article_id }}"
           elif [ -n "${{ github.event.inputs.article_id }}" ]; then
             python main.py article "${{ github.event.inputs.article_id }}"
           else

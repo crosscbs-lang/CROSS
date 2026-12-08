@@ -525,6 +525,36 @@ def main(argv):
             lines.append("➖ 페이스북: FB_PAGE_TOKEN 없음 (인스타만 게시)")
         log(" / ".join(lines))
         tg.send_text("\n".join(lines))
+    elif cmd == "delete":
+        # 사람이 요청한 게시글 삭제: delete:<인스타 또는 페이스북 게시글 주소>,<...>
+        out = []
+        for url in argv[2].split(":", 1)[1].split(","):
+            url = url.strip()
+            if not url:
+                continue
+            try:
+                m = re.search(r"instagram\.com/(?:p|reel)/([\w-]+)", url)
+                if m:
+                    js = instagram._get(f"{instagram._ig_id()}/media", {"fields": "id,permalink", "limit": "50"})
+                    hit = [x["id"] for x in js.get("data", []) if m.group(1) in x.get("permalink", "")]
+                    if not hit:
+                        raise RuntimeError("최근 게시물에서 찾지 못함")
+                    r = requests.delete(f"{instagram.GRAPH}/{hit[0]}", params={"access_token": instagram._token()}, timeout=60).json()
+                    if "error" in r:
+                        raise RuntimeError(r["error"])
+                else:
+                    m = re.search(r"/posts/(\d+)", url) or re.search(r"(\d+_\d+)", url)
+                    pid = m.group(1)
+                    try:
+                        facebook._req("DELETE", f"{facebook.page_id()}_{pid}" if "_" not in pid else pid)
+                    except Exception:  # noqa: BLE001
+                        facebook._req("DELETE", pid)
+                out.append(f"🗑 삭제 완료: {url}")
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                out.append(f"⚠️ 삭제 실패: {url}\n{e}")
+        log(" / ".join(out))
+        tg.send_text("\n".join(out))
     elif cmd == "manual":
         process_telegram(st)
         publish_queued(st)

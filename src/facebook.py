@@ -25,6 +25,8 @@ def _req(method, path, data=None):
     payload = {**(data or {}), "access_token": _token()}
     if method == "GET":
         r = requests.get(f"{GRAPH}/{path}", params=payload, timeout=60)
+    elif method == "DELETE":
+        r = requests.delete(f"{GRAPH}/{path}", params=payload, timeout=60)
     else:
         r = requests.post(f"{GRAPH}/{path}", data=payload, timeout=120)
     js = r.json()
