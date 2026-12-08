@@ -353,6 +353,50 @@ def _url_ready(url) -> bool:
         return False
 
 
+def fb_video_due_time() -> str:
+    """오늘 저녁 7시(KST). 이미 지났으면 3시간 뒤."""
+    from datetime import timedelta
+    kst = timezone(timedelta(hours=9))
+    now = datetime.now(kst)
+    due = now.replace(hour=19, minute=0, second=0, microsecond=0)
+    if due <= now:
+        due = now + timedelta(hours=3)
+    return due.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def publish_delayed(st: dict):
+    """예약해 둔 페이스북 영상 공유 글을 시간이 되면 올린다."""
+    if not facebook.enabled():
+        return
+    now = datetime.now(timezone.utc)
+    for item in st["items"].values():
+        due = item.get("fb_video_due")
+        if not due or item.get("status") != "published" or datetime.fromisoformat(due) > now:
+            continue
+        done = item.setdefault("done", {})
+        if "fb_video" in done:
+            item.pop("fb_video_due", None)
+            continue
+        yt = re.search(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", item.get("caption", ""))
+        if not yt:
+            item.pop("fb_video_due", None)
+            continue
+        try:
+            _, link = facebook.share_link(yt.group(0), fb_video_message(item["caption"], item["article"].get("title", "")))
+            done["fb_video"] = link
+            item.pop("fb_video_due", None)
+            item.setdefault("links", []).append(f"페이스북 영상 공유: {link}")
+            save_state(st)
+            tg.send_text(f"🎬 페이스북 영상 공유 게시 완료\n{item['article']['title']}\n{link}", reply_to=item.get("tg_msg_id"))
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            item["fb_video_fail"] = item.get("fb_video_fail", 0) + 1
+            if item["fb_video_fail"] >= 3:
+                item.pop("fb_video_due", None)
+                tg.send_text(f"⚠️ 페이스북 영상 공유 실패: {e}")
+        save_state(st)
+
+
 def ig_caption(caption: str) -> str:
     """인스타는 캡션 링크가 눌리지 않으므로 주소 줄을 빼고 프로필 링크로 안내한다."""
     lines = [ln for ln in caption.splitlines() if not re.search(r"https?://", ln)]
@@ -391,8 +435,9 @@ def publish_queued(st: dict):
         yt = re.search(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", item.get("caption", ""))
         if what in ("cards", "both") and facebook.enabled():
             targets.append("facebook")
-            if yt and item.get("fb_video", True):
-                targets.append("fb_video")  # 영상 공유는 짧은 문구로 따로
+            if yt and item.get("fb_video", True) and "fb_video" not in item.get("done", {}):
+                # 영상 공유 글은 카드뉴스와 연달아 보이지 않게 저녁 7시(KST)쯤 따로 올린다 → publish_delayed
+                item["fb_video_due"] = fb_video_due_time()
         done = item.setdefault("done", {})
         labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북",
                   "fb_video": "페이스북 영상 공유"}
@@ -480,7 +525,7 @@ def main(argv):
     st = load_state()
 
     if cmd == "run":
-        for step in (lambda: process_telegram(st), lambda: publish_queued(st),
+        for step in (lambda: process_telegram(st), lambda: publish_queued(st), lambda: publish_delayed(st),
                      lambda: check_manual(st), lambda: maintain(st, cfg)):
             try:
                 step()
