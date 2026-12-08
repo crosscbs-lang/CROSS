@@ -17,7 +17,7 @@
       "id": "m1ca2282797",
       "source": "manual",
       "manual_folder": "2026-12-07_glion",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-07T08:41:34+00:00",
       "article": {
         "title": "'새 글리온 선언' 추진 제안… 우린 다시 만나야 한다",
@@ -38,12 +38,14 @@
       "tg_msg_id": 11,
       "requested": "cards",
       "approved_by": "Shane",
-      "published_at": "2026-12-07T09:06:25+00:00",
+      "published_at": "2026-12-08T02:11:26+00:00",
       "links": [
-        "카드뉴스: https://www.instagram.com/p/DgpEW_qDUyW/"
+        "인스타 카드뉴스: https://www.instagram.com/p/DgpEW_qDUyW/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1595432469272958"
       ],
       "done": {
-        "cards": "https://www.instagram.com/p/DgpEW_qDUyW/"
+        "cards": "https://www.instagram.com/p/DgpEW_qDUyW/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1595432469272958"
       }
     },
     "6618327": {
