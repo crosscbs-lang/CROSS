@@ -1,9 +1,10 @@
 """CBS 크리스천노컷뉴스 → 인스타그램 카드뉴스/릴스 자동화
 
 사용법
-  python main.py run                # (GitHub Actions 가 10분마다 실행) 승인 처리 → 게시 → 새 기사 확인 → 초안 전송
+  python main.py run                # (GitHub Actions 가 10분마다 실행) 승인 처리 → 게시 → manual/ 확인
   python main.py article 6578013    # 특정 기사로 초안을 만들어 텔레그램에 전송 (수동 테스트)
   python main.py local 6578013      # 텔레그램/인스타 없이 media/ 에 결과물만 생성
+  python main.py digest             # 매일 아침: 아직 안 만든 최신 기사 2~3건 카드뉴스 초안 생성
   python main.py check              # 게시 없이 인스타·페이스북 연결 점검 (Run workflow 에 check 입력)
   python main.py manual             # manual/ 폴더의 직접 만든 카드 묶음만 확인해 텔레그램 승인 요청
 
@@ -105,6 +106,58 @@ def check_new_articles(st: dict, cfg: dict):
             except Exception:  # noqa: BLE001
                 pass
         save_state(st)
+
+
+# ------------------------------------------------------------------ 매일 아침 묶음 생성 (digest)
+
+def daily_digest(st: dict, cfg: dict):
+    """매일 정해진 시각(기본 오전 8시대 KST)에 최신기사 목록에서 아직 초안을 만들지 않은 기사를
+    최신순으로 골라 카드뉴스 초안을 만든다. 최소 digest_min 건(기본 2), 최대 digest_max 건(기본 3)."""
+    src = cfg["source"]
+    dmin = int(src.get("digest_min", 2))
+    dmax = int(src.get("digest_max", 3))
+    latest = list_latest_ids(src["list_urls"])
+    if not latest:
+        log("목록에서 기사를 찾지 못했습니다 (사이트 구조 변경 여부 확인 필요).")
+        tg.send_text("⚠️ 아침 카드뉴스: 최신기사 목록을 읽지 못했습니다. 사이트 구조를 확인해 주세요.")
+        return
+    fails = st.setdefault("gen_fail", {})
+    candidates = []
+    for aid, title in latest:  # 최신순
+        if aid in st["items"]:
+            continue  # 이미 초안을 만든 기사
+        if any(k in title for k in src["exclude_title_keywords"]):
+            continue
+        if fails.get(aid, 0) >= 2:
+            continue  # 두 번 실패한 기사는 건너뜀
+        candidates.append((aid, title))
+
+    made = []
+    for aid, title in candidates:
+        if len(made) >= dmax:
+            break
+        try:
+            item = generate(aid, cfg)
+            item["tg_msg_id"] = tg.send_preview(
+                item, [ROOT / p for p in item["cards"]], ROOT / item["reel"] if item["reel"] else None)
+            st["items"][aid] = item
+            if aid not in st["seen_ids"]:
+                st["seen_ids"].append(aid)
+            made.append(title)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            fails[aid] = fails.get(aid, 0) + 1
+            try:
+                tg.send_text(f"⚠️ 기사 {aid} 초안 생성 실패: {e}")
+            except Exception:  # noqa: BLE001
+                pass
+        save_state(st)
+
+    summary = f"☀️ 오늘 아침 카드뉴스 초안 {len(made)}건" + ("".join(f"\n· {t[:40]}" for t in made) if made else "")
+    if len(made) < dmin:
+        summary += f"\n(목표 {dmin}건보다 적습니다. 새로 올라온 기사가 부족했어요.)"
+    tg.send_text(summary)
+    log(summary.replace("\n", " / "))
 
 
 # ------------------------------------------------------------------ 직접 만든 카드 (manual/)
@@ -346,8 +399,7 @@ def main(argv):
 
     if cmd == "run":
         for step in (lambda: process_telegram(st), lambda: publish_queued(st),
-                     lambda: check_manual(st),
-                     lambda: check_new_articles(st, cfg), lambda: maintain(st, cfg)):
+                     lambda: check_manual(st), lambda: maintain(st, cfg)):
             try:
                 step()
             except Exception:  # noqa: BLE001  한 단계가 실패해도 나머지는 진행
@@ -361,6 +413,14 @@ def main(argv):
         st["items"][aid] = item
         if aid not in st["seen_ids"]:
             st["seen_ids"].append(aid)
+        save_state(st)
+    elif cmd == "digest":
+        for step in (lambda: process_telegram(st), lambda: publish_queued(st),
+                     lambda: daily_digest(st, cfg)):
+            try:
+                step()
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
         save_state(st)
     elif cmd == "check":
         # 게시 없이 연결 상태만 확인해 텔레그램으로 알림
