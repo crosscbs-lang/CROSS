@@ -759,6 +759,37 @@ def main(argv):
             lines.append("➖ 페이스북: FB_PAGE_TOKEN 없음 (인스타만 게시)")
         log(" / ".join(lines))
         tg.send_text("\n".join(lines))
+    elif cmd == "thumbs":  # thumbs:<유튜브ID>:<기사ID> → inbox/<기사ID>/yt_*.jpg (영상 장면 썸네일·스토리보드)
+        _, vid, aid = argv[2].split(":", 2)
+        out = ROOT / "inbox" / aid
+        out.mkdir(parents=True, exist_ok=True)
+        ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+        for name in ("maxresdefault", "maxres1", "maxres2", "maxres3", "hq1", "hq2", "hq3", "sddefault"):
+            r = requests.get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg", headers=ua, timeout=30)
+            print(name, r.status_code, len(r.content))
+            if r.status_code == 200 and len(r.content) > 3000:
+                (out / f"yt_{name}.jpg").write_bytes(r.content)
+        # 스토리보드(영상 전체 장면 격자): 플레이어 응답의 storyboard spec 에서 가장 큰 해상도
+        try:
+            html = requests.get(f"https://www.youtube.com/watch?v={vid}", headers=ua, timeout=30).text
+            m = re.search(r'"playerStoryboardSpecRenderer":\{"spec":"([^"]+)"', html)
+            if m:
+                spec = m.group(1).replace("\\u0026", "&").split("|")
+                base = spec[0]
+                lv = len(spec) - 2
+                w, h, cnt, cols, rows, _, nm, sig = spec[-1].split("#")
+                for i in range(0, 60):
+                    url = base.replace("$L", str(lv)).replace("$N", nm).replace("$M", str(i)) + "&sigh=" + sig
+                    r = requests.get(url, headers=ua, timeout=30)
+                    if r.status_code != 200:
+                        break
+                    (out / f"yt_sb{i:02d}.jpg").write_bytes(r.content)
+                print("storyboard", w, h, cnt, cols, rows, "sheets", i)
+            else:
+                print("storyboard spec 없음")
+        except Exception as e:  # noqa: BLE001
+            print("storyboard 실패:", e)
+        return 0
     elif cmd == "shortsprobe":
         from src import shorts
         cid = cfg.get("youtube_channel_id") or shorts.resolve_channel_id("lkIV6tvvceg")
