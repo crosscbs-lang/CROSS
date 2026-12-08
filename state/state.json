@@ -452,7 +452,7 @@
       "id": "m1ab4228f66",
       "source": "manual",
       "manual_folder": "2026-12-08_6618327_v4",
-      "status": "pending",
+      "status": "skipped",
       "created_at": "2026-12-08T09:20:57+00:00",
       "article": {
         "title": "신앙 확신은 높지만 시민 의식은 낮았다…개신교인 영적 성숙도 조사",
@@ -472,7 +472,7 @@
       "tg_msg_id": 168
     }
   },
-  "tg_offset": 296542040,
+  "tg_offset": 296542041,
   "bootstrapped": true,
   "ig_token_refreshed_at": "2026-12-07T07:48:27+00:00",
   "gen_fail": {}
