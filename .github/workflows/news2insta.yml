@@ -64,6 +64,8 @@ jobs:
             python main.py fbstats
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
+          elif [[ "${{ github.event.inputs.article_id }}" == fbpage:* ]]; then
+            python main.py fbpage "${{ github.event.inputs.article_id }}"
           elif [[ "${{ github.event.inputs.article_id }}" == delete:* ]]; then
             python main.py delete "${{ github.event.inputs.article_id }}"
           elif [ -n "${{ github.event.inputs.article_id }}" ]; then

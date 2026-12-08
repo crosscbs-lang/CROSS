@@ -556,6 +556,17 @@ def main(argv):
                 "share": (p_.get("shares") or {}).get("count", 0),
                 "msg": (p_.get("message") or "")[:60].replace("\n", " "),
                 "url": p_.get("permalink_url")}, ensure_ascii=False))
+    elif cmd == "fbpage":
+        # 다른 공개 페이지 조회 (읽기 전용): fbpage:<페이지 아이디>
+        import json as _json
+        name = argv[2].split(":", 1)[1]
+        for fields in ("name,fan_count,followers_count,category,about,link",
+                       "posts.limit(50){created_time,message,status_type,permalink_url,shares,"
+                       "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)}"):
+            try:
+                print("FBPAGE", _json.dumps(facebook._req("GET", name, {"fields": fields}), ensure_ascii=False))
+            except Exception as e:  # noqa: BLE001
+                print("FBPAGE_ERR", e)
     elif cmd == "delete":
         # 사람이 요청한 게시글 삭제: delete:<인스타 또는 페이스북 게시글 주소>,<...>
         out = []
