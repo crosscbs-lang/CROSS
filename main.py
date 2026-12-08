@@ -397,6 +397,70 @@ def publish_delayed(st: dict):
         save_state(st)
 
 
+KST = timezone(__import__("datetime").timedelta(hours=9))
+FB_VIDEO_HOUR = 21  # 밤 9시(KST)
+FB_TAGS = "#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회"
+
+
+def fbvideo_evening(st: dict, cfg: dict):
+    """오늘 올라온 리포트 기사(유튜브 영상 있는 것)를 골라 '밤 9시 페이스북 영상 공유' 승인 요청을 보낸다."""
+    if not facebook.enabled():
+        return
+    src = cfg["source"]
+    today = datetime.now(KST).date().isoformat()
+    due = datetime.now(KST).replace(hour=FB_VIDEO_HOUR, minute=0, second=0, microsecond=0)
+    made = 0
+    for aid, title in list_latest_ids(src["list_urls"])[:15]:
+        vid = "v" + aid
+        if vid in st["items"] or any(k in title for k in src["exclude_title_keywords"]):
+            continue
+        try:
+            art = fetch_article(aid, src["article_url_template"])
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            continue
+        if not (art.published or "").startswith(today):
+            continue
+        yt = (art.extra or {}).get("youtube") or []
+        if not yt or not is_report(art):
+            continue
+        msg = f"{art.title}\n\n{FB_TAGS}\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!"
+        item = {"id": vid, "source": "fbvideo", "status": "pending", "created_at": NOW(),
+                "article": {"title": art.title, "url": art.url}, "caption": msg,
+                "video": f"https://youtu.be/{yt[0]}", "due": due.astimezone(timezone.utc).isoformat(timespec="seconds"),
+                "cards": [], "reel": None}
+        sent = tg.send_text(
+            f"🎬 오늘 밤 9시 페이스북 영상 공유 (승인 필요)\n\n{msg}\n\n{item['video']}"
+            "\n\n───\n✏️ 문구를 고치려면 이 메시지에 '답장'으로 새 문구 전체를 보내세요.",
+            reply_markup={"inline_keyboard": [[{"text": "✅ 밤 9시에 페이스북 게시", "callback_data": f"pub:{vid}:cards"}],
+                                              [{"text": "🗑 건너뛰기", "callback_data": f"skip:{vid}"}]]})
+        item["tg_msg_id"] = sent["message_id"]
+        st["items"][vid] = item
+        save_state(st)
+        made += 1
+    log(f"밤 9시 페이스북 영상 공유 후보 {made}건")
+
+
+def _publish_fbvideo(st: dict, item: dict):
+    if datetime.fromisoformat(item["due"]) > datetime.now(timezone.utc):
+        return  # 아직 밤 9시 전
+    try:
+        _, link = facebook.share_link(item["video"], item["caption"])
+        item["status"] = "published"
+        item["published_at"] = NOW()
+        item["done"] = {"fb_video": link}
+        item["links"] = [f"페이스북 영상 공유: {link}"]
+        tg.edit_markup_done(item["tg_msg_id"], "✅ 게시 완료")
+        tg.send_text(f"✅ 페이스북 영상 공유 게시 완료\n{item['article']['title']}\n{link}", reply_to=item["tg_msg_id"])
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        item["fail_count"] = item.get("fail_count", 0) + 1
+        if item["fail_count"] >= 3:
+            item["status"] = "failed"
+        tg.send_text(f"⚠️ 페이스북 영상 공유 실패({item['fail_count']}/3): {e}", reply_to=item["tg_msg_id"])
+    save_state(st)
+
+
 def ig_caption(caption: str) -> str:
     """인스타는 캡션 링크가 눌리지 않으므로 주소 줄을 빼고 프로필 링크로 안내한다."""
     lines = [ln for ln in caption.splitlines() if not re.search(r"https?://", ln)]
@@ -417,6 +481,9 @@ def publish_queued(st: dict):
     for item in st["items"].values():
         if item["status"] != "queued":
             continue
+        if item.get("source") == "fbvideo":
+            _publish_fbvideo(st, item)
+            continue
         what = item.get("requested", "cards")
         card_urls = [public_url(ROOT / p) for p in item["cards"]]
         reel_url = public_url(ROOT / item["reel"]) if item.get("reel") else None
@@ -435,9 +502,7 @@ def publish_queued(st: dict):
         yt = re.search(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", item.get("caption", ""))
         if what in ("cards", "both") and facebook.enabled():
             targets.append("facebook")
-            if yt and item.get("fb_video", True) and "fb_video" not in item.get("done", {}):
-                # 영상 공유 글은 카드뉴스와 연달아 보이지 않게 저녁 7시(KST)쯤 따로 올린다 → publish_delayed
-                item["fb_video_due"] = fb_video_due_time()
+            # 영상 공유 글은 카드뉴스와 분리: 그날 기사 영상을 밤 9시에 따로 (fbvideo_evening)
         done = item.setdefault("done", {})
         labels = {"cards": "인스타 카드뉴스", "reel": "인스타 릴스", "facebook": "페이스북",
                   "fb_video": "페이스북 영상 공유"}
@@ -593,6 +658,13 @@ def main(argv):
             lines.append("➖ 페이스북: FB_PAGE_TOKEN 없음 (인스타만 게시)")
         log(" / ".join(lines))
         tg.send_text("\n".join(lines))
+    elif cmd == "fbvideo":
+        for step in (lambda: process_telegram(st), lambda: publish_queued(st), lambda: fbvideo_evening(st, cfg)):
+            try:
+                step()
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+        save_state(st)
     elif cmd == "fbstats":
         # 페이스북 페이지 현황·최근 게시글 반응을 로그로 출력 (게시 없음)
         import json as _json
