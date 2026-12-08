@@ -505,6 +505,13 @@ def main(argv):
             try:
                 js = facebook._req("GET", "me", {"fields": "id,name"})
                 lines.append(f"✅ 페이스북 페이지: {js.get('name')} ({js['id']})")
+                try:
+                    ig = facebook._req("GET", "me", {"fields": "instagram_business_account{id,username}"})
+                    iba = ig.get("instagram_business_account")
+                    lines.append(f"🔗 페이지 토큰으로 본 인스타: {iba.get('username')} ({iba.get('id')})" if iba
+                                 else "🔗 페이지에 연결된 인스타 계정 없음")
+                except Exception as e:  # noqa: BLE001
+                    lines.append(f"🔗 페이지 토큰으로 인스타 확인 실패: {e}")
             except Exception as e:  # noqa: BLE001
                 lines.append(f"❌ 페이스북: {e}")
         else:
