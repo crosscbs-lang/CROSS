@@ -66,6 +66,8 @@ jobs:
             python main.py fbvideo
           elif [ "${{ github.event.inputs.article_id }}" = "fbstats" ]; then
             python main.py fbstats
+          elif [ "${{ github.event.inputs.article_id }}" = "shortsprobe" ]; then
+            python main.py shortsprobe
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
           elif [[ "${{ github.event.inputs.article_id }}" == fbpage:* ]]; then

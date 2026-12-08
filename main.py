@@ -658,6 +658,24 @@ def main(argv):
             lines.append("➖ 페이스북: FB_PAGE_TOKEN 없음 (인스타만 게시)")
         log(" / ".join(lines))
         tg.send_text("\n".join(lines))
+    elif cmd == "shortsprobe":
+        from src import shorts
+        cid = cfg.get("youtube_channel_id") or shorts.resolve_channel_id("lkIV6tvvceg")
+        print("channel_id:", cid)
+        items = shorts.feed(cid)
+        found = []
+        for it in items:
+            sh = shorts.is_short(it["id"], it["link"])
+            print("short" if sh else "video", it["published"][:16], it["id"], it["title"][:50])
+            if sh:
+                found.append(it)
+        if found:
+            try:
+                p = shorts.download(found[0]["id"], ROOT / "_probe")
+                print("download OK:", p.name, p.stat().st_size, "bytes")
+            except Exception as e:
+                print("download FAILED:", repr(e)[:500])
+        return 0
     elif cmd == "fbvideo":
         for step in (lambda: process_telegram(st), lambda: publish_queued(st), lambda: fbvideo_evening(st, cfg)):
             try:
