@@ -572,6 +572,53 @@
         }
       },
       "cards": []
+    },
+    "m300cd952a3": {
+      "id": "m300cd952a3",
+      "source": "manual",
+      "manual_folder": "2026-12-09_6616811",
+      "status": "pending",
+      "created_at": "2026-12-08T23:25:53+00:00",
+      "article": {
+        "title": "신천지·JMS가 파고든 '성경 비유풀이'…\"대응 훈련 마련해야\"",
+        "url": ""
+      },
+      "caption": "'씨'와 '밭', '해'와 '달'의 숨은 뜻을 알려주겠다는 말, 조심하세요. 🔍\n\n신천지와 JMS 등 이단이 성경 비유풀이로 신도들을 끌어들이고 교주의 권위를 세워 이탈을 막는다는 분석이 한국기독교이단연구학회 정기학술대회에서 나왔습니다.\n\n전문가들은 비유를 교리의 근거로 삼아 성경 전체를 특정 해석에 맞추는 방식에 주의해야 한다며, 교회와 신학대에서 체계적인 대응 훈련을 마련해야 한다고 강조했습니다.\n\n👉 자세한 기사와 영상은 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 풀영상: https://youtu.be/oZ4HkguNUAc\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6616811\n\n#CBS #크리스천노컷뉴스 #이단 #신천지 #JMS #비유풀이 #이단대응 #한국기독교이단연구학회 #한국교회",
+      "cards": [
+        "media/m300cd952a3/card_01.jpg",
+        "media/m300cd952a3/card_02.jpg",
+        "media/m300cd952a3/card_03.jpg",
+        "media/m300cd952a3/card_04.jpg",
+        "media/m300cd952a3/card_05.jpg",
+        "media/m300cd952a3/card_06.jpg",
+        "media/m300cd952a3/card_07.jpg",
+        "media/m300cd952a3/card_08.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 180
+    },
+    "m2f2dab7935": {
+      "id": "m2f2dab7935",
+      "source": "manual",
+      "manual_folder": "2026-12-09_6618919",
+      "status": "pending",
+      "created_at": "2026-12-08T23:25:57+00:00",
+      "article": {
+        "title": "기독교대한감리회, '생태목회' 저변 확대 속도…\"햇빛발전소 지원 확대\"",
+        "url": ""
+      },
+      "caption": "교회가 기후위기에 응답하는 방법, 햇빛발전소입니다. ☀️\n\n기독교대한감리회가 창조세계 회복을 위한 생태목회 확산에 힘을 쏟고 있습니다. 올해 생태목회 세미나에는 목회자와 평신도 100여 명이 참석해 녹색교회로의 전환을 결심했습니다.\n\n기감 중부연회는 경제적 어려움으로 전환하지 못한 교회들을 위해 모금 활동을 벌여, 2년 동안 200개 교회 정도에 햇빛발전소 건립을 지원하는 방안을 구상하고 있습니다.\n\n👉 자세한 기사와 영상은 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 풀영상: https://youtu.be/-GNq_dN4WPs\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6618919\n\n#CBS #크리스천노컷뉴스 #기독교대한감리회 #생태목회 #햇빛발전소 #기후위기 #녹색교회 #창조세계 #한국교회",
+      "cards": [
+        "media/m2f2dab7935/card_01.jpg",
+        "media/m2f2dab7935/card_02.jpg",
+        "media/m2f2dab7935/card_03.jpg",
+        "media/m2f2dab7935/card_04.jpg",
+        "media/m2f2dab7935/card_05.jpg",
+        "media/m2f2dab7935/card_06.jpg",
+        "media/m2f2dab7935/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 188
     }
   },
   "tg_offset": 296542041,
