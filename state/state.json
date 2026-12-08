@@ -262,6 +262,29 @@
       ],
       "reel": null,
       "tg_msg_id": 100
+    },
+    "m5a81f7d98c": {
+      "id": "m5a81f7d98c",
+      "source": "manual",
+      "manual_folder": "2026-12-08_6617447_v3",
+      "status": "pending",
+      "created_at": "2026-12-08T04:50:53+00:00",
+      "article": {
+        "title": "[새로 나온 책] 정치 때문에 갈라지는 교회, 어떻게 해야 할까요? 외",
+        "url": ""
+      },
+      "caption": "분열과 불신, 디지털 피로 속에서 교회는 어디로 돌아가야 할까요? 📚\n\n이번 주 '새로 나온 책'은 크리스천을 위한 기독교 신간 4권입니다. 한국교회가 안팎으로 마주한 위기를 진단하고, 분주함과 화려한 기술을 내려놓고 본질적 공동체로 돌아갈 길을 제시합니다.\n\n📖 정치 때문에 갈라지는 교회, 어떻게 해야 할까요? (김병훈 / 세움북스)\n📖 교회 밖에서 묻는 질문들 (오성민 / 복있는사람)\n📖 교회가 일하기를 멈출 때 (앤드루 루트·블레어 버트런드 / 성서유니온)\n📖 아날로그 교회가 부흥한다 (톰 레이너 / 두란노)\n\n👉 자세한 기사와 영상은 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 풀영상: https://youtu.be/J7KyXBcHf3s\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6617447\n\n#CBS #크리스천노컷뉴스 #새로나온책 #신간 #기독교도서 #책추천 #한국교회 #교회공동체 #교회뉴스",
+      "cards": [
+        "media/m5a81f7d98c/card_01.jpg",
+        "media/m5a81f7d98c/card_02.jpg",
+        "media/m5a81f7d98c/card_03.jpg",
+        "media/m5a81f7d98c/card_04.jpg",
+        "media/m5a81f7d98c/card_05.jpg",
+        "media/m5a81f7d98c/card_06.jpg",
+        "media/m5a81f7d98c/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 108
     }
   },
   "tg_offset": 296542034,
