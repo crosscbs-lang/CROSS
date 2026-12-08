@@ -72,7 +72,8 @@ jobs:
         run: |
           git config user.name  "news2insta-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A state media inbox
+          git add -A state media
+          if [ -d inbox ]; then git add -A inbox; fi
           if git diff --cached --quiet; then
             echo "변경 없음"
           else
