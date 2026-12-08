@@ -72,7 +72,7 @@ def fetch_article(aid: str, url_template: str) -> Article:
 
     title = _meta(soup, "og:title") or (soup.title.get_text(strip=True) if soup.title else "")
     title = re.sub(r"\s*[-|]\s*(노컷뉴스|크리스천노컷뉴스|CBS).*$", "", title).strip()
-    desc = _meta(soup, "og:description", "description")
+    desc = re.sub(r"^\[(앵커|기자)[^\]]*\]\s*", "", _meta(soup, "og:description", "description"))
     image = _meta(soup, "og:image")
     published = _meta(soup, "article:published_time", "meta-article:published_time")
 
@@ -94,6 +94,9 @@ def fetch_article(aid: str, url_template: str) -> Article:
         lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
         # 저작권 꼬리문구 제거
         lines = [ln for ln in lines if not re.search(r"무단\s*전재|재배포\s*금지|저작권자|copyright", ln, re.I)]
+        # 방송 원고 표시([앵커], [기자] 등) 제거
+        lines = [re.sub(r"^\[(앵커|기자|리포트|인터뷰|녹취|싱크|CG)[^\]]*\]\s*", "", ln) for ln in lines]
+        lines = [ln for ln in lines if ln]
         body = "\n".join(lines)
     if len(body) < 100:
         body = desc
