@@ -9,6 +9,8 @@
 2. 기사마다 article.json 의 **본문 사실만** 사용해 spec.json 작성 (render.py 상단 설명 참고):
    - cover(kicker·제목 2~3줄·sub, 사람이 나온 현장 사진이 있으면 photo) → text 2~4장(숫자는 stats) →
      인용이 있으면 quote 1~2장(이름·직함은 기사 표기 그대로, "소속 + 직함") → end(사진).
+   - 본문 사진이 없거나 부족하면(예: [새로 나온 책]) 내장 브라우저로 youtube.com/watch?v=<extra.youtube[0]> 를 열어
+     광고가 끝난 뒤 video 를 canvas 에 그려 스크린샷으로 장면을 캡처한다(CBS NEWS 로고·자막 영역은 잘라낸다). text 슬라이드에 photo 사용 가능.
    - 사진은 반드시 눈으로 확인: 로고·그래픽뿐이면 cover 는 사진 없이, 그래픽은 end 썸네일로만.
    - 기사에 없는 내용·과장 금지, 오탈자는 바로잡되 의미는 그대로.
 3. `python tools/cardgen/render.py spec.json out/` 로 렌더 → 결과 그리드를 직접 보고 넘침·잘림 확인.
