@@ -119,6 +119,9 @@ def collect(aid: str, cfg: dict) -> dict:
     photo = out / "photo.jpg"
     if not download_image(art.image_url, photo):
         photo.unlink(missing_ok=True)
+    for i, u in enumerate(art.extra.get("photos", [])[:4], 1):  # 본문 사진 (카드 배경 후보)
+        if not download_image(u, out / f"photo{i}.jpg"):
+            (out / f"photo{i}.jpg").unlink(missing_ok=True)
     import json as _json
     (out / "article.json").write_text(_json.dumps(art.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
     return {"id": aid, "status": "collected", "created_at": NOW(), "article": art.to_dict(), "cards": []}

@@ -84,6 +84,22 @@ def fetch_article(aid: str, url_template: str) -> Article:
             break
     body = ""
     photo_credit = ""
+    photos, youtube = [], []
+    scope = body_el or soup
+    for img in scope.select("img"):
+        src = img.get("data-src") or img.get("src") or ""
+        if src.startswith("//"):
+            src = "https:" + src
+        if re.search(r"/newsroom/image/|/news/photo/", src) and src not in photos:
+            photos.append(src)
+    for m_ in re.finditer(r"(?:youtube\.com/embed/|youtu\.be/|youtube\.com/watch\?v=)([\w-]{11})", html):
+        if m_.group(1) not in youtube:
+            youtube.append(m_.group(1))
+    # og:image 가 사이트 공통 로고면 본문 첫 사진을 대표 사진으로
+    if photos and (not image or "/common/" in image or "sns_" in image):
+        image = photos[0]
+    elif not photos and image and ("/common/" in image or "sns_" in image):
+        image = ""
     if body_el:
         # 사진 캡션 / 관련기사 / 광고 제거
         for junk in body_el.select("script, style, iframe, .fr-img-caption, figcaption, .relation, .ad, .banner"):
@@ -115,7 +131,7 @@ def fetch_article(aid: str, url_template: str) -> Article:
     art = Article(
         id=aid, url=url, title=title, subtitle=subtitle, description=desc,
         body=body, image_url=image, published=published, reporter=reporter,
-        photo_credit=photo_credit,
+        photo_credit=photo_credit, extra={"photos": photos, "youtube": youtube},
     )
     log(f"기사 수집: {aid} {title[:40]} (본문 {len(body)}자)")
     return art
