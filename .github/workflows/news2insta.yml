@@ -60,6 +60,8 @@ jobs:
         run: |
           if [ "${{ github.event.schedule }}" = "0 22 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "digest" ]; then
             python main.py digest
+          elif [ "${{ github.event.inputs.article_id }}" = "fbstats" ]; then
+            python main.py fbstats
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
           elif [[ "${{ github.event.inputs.article_id }}" == delete:* ]]; then

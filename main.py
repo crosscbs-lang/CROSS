@@ -538,6 +538,24 @@ def main(argv):
             lines.append("➖ 페이스북: FB_PAGE_TOKEN 없음 (인스타만 게시)")
         log(" / ".join(lines))
         tg.send_text("\n".join(lines))
+    elif cmd == "fbstats":
+        # 페이스북 페이지 현황·최근 게시글 반응을 로그로 출력 (게시 없음)
+        import json as _json
+        pg = facebook._req("GET", "me", {"fields": "id,name,fan_count,followers_count,category,link"})
+        print("FBSTATS_PAGE", _json.dumps(pg, ensure_ascii=False))
+        posts = facebook._req("GET", "me/posts", {
+            "fields": "id,created_time,message,permalink_url,status_type,attachments{media_type,type,title},"
+                      "shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)",
+            "limit": "100"})
+        for p_ in posts.get("data", []):
+            print("FBSTATS_POST", _json.dumps({
+                "t": p_.get("created_time"), "type": p_.get("status_type"),
+                "media": ((p_.get("attachments") or {}).get("data") or [{}])[0].get("type"),
+                "react": p_.get("reactions", {}).get("summary", {}).get("total_count"),
+                "comm": p_.get("comments", {}).get("summary", {}).get("total_count"),
+                "share": (p_.get("shares") or {}).get("count", 0),
+                "msg": (p_.get("message") or "")[:60].replace("\n", " "),
+                "url": p_.get("permalink_url")}, ensure_ascii=False))
     elif cmd == "delete":
         # 사람이 요청한 게시글 삭제: delete:<인스타 또는 페이스북 게시글 주소>,<...>
         out = []
