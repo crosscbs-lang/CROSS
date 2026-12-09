@@ -156,7 +156,7 @@ def _slide_html(sl, n, total, base: Path):
         if sl.get("photo") and (base / sl["photo"]).exists():
             img = f"""<div style="height:{sl.get('photo_h', 400)}px;border-radius:24px;margin-bottom:48px;background:url('{esc_path(base / sl['photo'])}') {sl.get('photo_pos', 'center')}/cover;box-shadow:0 20px 40px rgba(20,28,72,.18)"></div>"""
         inner = f"""<div class="content"><div>{img}
-  <div class="num">{sl.get("num", n - NUM_OFFSET):02d}</div>{kicker}
+  <div class="num">{sl.get("num", sl.get("_auto_num", n)):02d}</div>{kicker}
   <h2>{sl["heading"]}</h2>{stats}
   <div class="body">{paras}</div></div>
 </div>"""
@@ -190,8 +190,6 @@ def _slide_html(sl, n, total, base: Path):
     raise ValueError(f"알 수 없는 슬라이드 type: {t}")
 
 
-NUM_OFFSET = 0
-
 
 def chrome():
     for c in CHROME_CANDIDATES:
@@ -205,8 +203,11 @@ def render(spec_path: Path, out_dir: Path):
     base = spec_path.parent
     slides = spec["slides"]
     total = len(slides)
-    global NUM_OFFSET
-    NUM_OFFSET = 1 if slides and slides[0].get("type") == "cover" else 0
+    k = 0
+    for sl in slides:  # 번호는 text 슬라이드끼리만 01부터 (표지·발언·끝 페이지 제외)
+        if sl.get("type") == "text":
+            k += 1
+            sl["_auto_num"] = k
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
     outs = []
