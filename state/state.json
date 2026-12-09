@@ -682,7 +682,7 @@
     "sirT3Jky0i1c": {
       "id": "sirT3Jky0i1c",
       "source": "short",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-09T00:28:35+00:00",
       "article": {
         "title": "북경 가전교회 최헌봉 목사 수감 두 달...\"조속한 석방 위한 기도 요청\"",
@@ -693,12 +693,13 @@
       "reel": "media/sirT3Jky0i1c/reel.mp4",
       "requested": "reel",
       "ask_msg_id": 211,
-      "tg_msg_id": 259
+      "tg_msg_id": 259,
+      "approved_by": "thread-request"
     },
     "s_5AGL1XspnQ": {
       "id": "s_5AGL1XspnQ",
       "source": "short",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-09T00:28:35+00:00",
       "article": {
         "title": "\"박진영 '첫열매들' 교리, 구원파와 다른 교리까지 결합된 형태\"",
@@ -709,7 +710,8 @@
       "reel": "media/s_5AGL1XspnQ/reel.mp4",
       "requested": "reel",
       "ask_msg_id": 212,
-      "tg_msg_id": 260
+      "tg_msg_id": 260,
+      "approved_by": "thread-request"
     },
     "meb6e8f4c7a": {
       "id": "meb6e8f4c7a",
