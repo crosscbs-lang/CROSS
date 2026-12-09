@@ -878,6 +878,11 @@ def main(argv):
         shorts_past(st, cfg, ids)
         save_state(st)
         return 0
+    elif cmd == "tgcheck":  # 텔레그램 수신 점검 (웹훅 설정 여부, 대기 중인 업데이트)
+        print("webhook:", tg._call("getWebhookInfo"))
+        ups = tg._call("getUpdates", {"offset": st["tg_offset"], "timeout": 0})
+        print("state offset:", st["tg_offset"], "대기 업데이트:", len(ups), [u["update_id"] for u in ups][:10])
+        return 0
     elif cmd == "shortsprobe":
         from src import shorts
         cid = cfg.get("youtube_channel_id") or shorts.resolve_channel_id("lkIV6tvvceg")
