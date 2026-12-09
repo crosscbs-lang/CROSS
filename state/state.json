@@ -864,6 +864,38 @@
       "links": [
         "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1596544082495130"
       ]
+    },
+    "v6619634": {
+      "id": "v6619634",
+      "source": "fbvideo",
+      "status": "pending",
+      "created_at": "2026-12-09T11:32:30+00:00",
+      "article": {
+        "title": "가치는 선명하게, 연대는 유연하게…2027년 목회 트렌드",
+        "url": "https://christian.nocutnews.co.kr/news/6619634"
+      },
+      "caption": "가치는 선명하게, 연대는 유연하게…2027년 목회 트렌드\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/2YwPDNMp0Kc",
+      "due": "2026-12-09T11:32:27+00:00",
+      "cards": [],
+      "reel": null,
+      "tg_msg_id": 263
+    },
+    "v6619591": {
+      "id": "v6619591",
+      "source": "fbvideo",
+      "status": "pending",
+      "created_at": "2026-12-09T11:32:31+00:00",
+      "article": {
+        "title": "네팔 돌발홍수 이재민들 겨울나기 비상…\"이불 없어 동사하는 사람들 속출\"",
+        "url": "https://christian.nocutnews.co.kr/news/6619591"
+      },
+      "caption": "네팔 돌발홍수 이재민들 겨울나기 비상…\"이불 없어 동사하는 사람들 속출\"\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/pKpsRPCvM7g",
+      "due": "2026-12-09T11:32:27+00:00",
+      "cards": [],
+      "reel": null,
+      "tg_msg_id": 264
     }
   },
   "tg_offset": 296542041,
