@@ -619,14 +619,19 @@ def _publish_fbvideo(st: dict, item: dict):
         item["published_at"] = NOW()
         item["done"] = {"fb_video": link}
         item["links"] = [f"페이스북 영상 공유: {link}"]
-        tg.edit_markup_done(item["tg_msg_id"], "✅ 게시 완료")
-        tg.send_text(f"✅ 페이스북 영상 공유 게시 완료\n{item['article']['title']}\n{link}", reply_to=item["tg_msg_id"])
+        save_state(st)
+        try:
+            if item.get("tg_msg_id"):
+                tg.edit_markup_done(item["tg_msg_id"], "✅ 게시 완료")
+            tg.send_text(f"✅ 페이스북 영상 공유 게시 완료\n{item['article']['title']}\n{link}", reply_to=item.get("tg_msg_id"))
+        except Exception:  # noqa: BLE001  알림 실패는 게시 결과에 영향 없음
+            traceback.print_exc()
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         item["fail_count"] = item.get("fail_count", 0) + 1
         if item["fail_count"] >= 3:
             item["status"] = "failed"
-        tg.send_text(f"⚠️ 페이스북 영상 공유 실패({item['fail_count']}/3): {e}", reply_to=item["tg_msg_id"])
+        tg.send_text(f"⚠️ 페이스북 영상 공유 실패({item['fail_count']}/3): {e}", reply_to=item.get("tg_msg_id"))
     save_state(st)
 
 
