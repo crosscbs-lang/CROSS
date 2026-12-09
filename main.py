@@ -888,6 +888,22 @@ def main(argv):
         ups = tg._call("getUpdates", {"offset": st["tg_offset"], "timeout": 0})
         print("state offset:", st["tg_offset"], "대기 업데이트:", len(ups), [u["update_id"] for u in ups][:10])
         return 0
+    elif cmd == "ytget":  # ytget:<유튜브ID>:<폴더> → inbox/<폴더>/yt_<ID>.mp4 (릴스 배경 영상용, 720p)
+        _, vid, folder = argv[2].split(":", 2)
+        from src import shorts
+        out = ROOT / "inbox" / folder
+        ck = ROOT / ".yt_cookies.txt"
+        cookies = env("YT_COOKIES") or ""
+        try:
+            if cookies:
+                ck.write_text(cookies if cookies.endswith("\n") else cookies + "\n")
+            p = shorts.download(vid, out, cookiefile=str(ck) if cookies else None, max_height=720, full_url=True)
+        finally:
+            ck.unlink(missing_ok=True)
+        dst = out / f"yt_{vid}.mp4"
+        p.rename(dst)
+        log("ytget:", dst, dst.stat().st_size, "bytes")
+        return 0
     elif cmd == "shortsprobe":
         from src import shorts
         cid = cfg.get("youtube_channel_id") or shorts.resolve_channel_id("lkIV6tvvceg")
