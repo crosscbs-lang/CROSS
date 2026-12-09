@@ -54,7 +54,10 @@ def send_video(path: Path, caption=""):
                                    "supports_streaming": "true"}, {"video": f})
 
 
-def approval_keyboard(aid: str, has_reel: bool):
+def approval_keyboard(aid: str, has_reel: bool, has_cards: bool = True):
+    if not has_cards:
+        return {"inline_keyboard": [[{"text": "🎬 인스타 릴스 게시", "callback_data": f"pub:{aid}:reel"}],
+                                    [{"text": "🗑 건너뛰기", "callback_data": f"skip:{aid}"}]]}
     rows = [[{"text": "✅ 카드뉴스 게시", "callback_data": f"pub:{aid}:cards"}]]
     if has_reel:
         rows[0].append({"text": "🎬 릴스 게시", "callback_data": f"pub:{aid}:reel"})
@@ -65,18 +68,21 @@ def approval_keyboard(aid: str, has_reel: bool):
 
 def send_preview(item: dict, card_paths, reel_path):
     art = item["article"]
-    if item.get("source") == "manual":
+    if item.get("source") == "manual" and not card_paths:
+        head = f"🎬 직접 만든 릴스\n\n{art['title']}"
+    elif item.get("source") == "manual":
         head = f"🖼 직접 만든 카드뉴스 ({len(card_paths)}장)\n\n{art['title']}"
     else:
         head = f"🆕 새 기사 카드뉴스 초안\n\n{art['title']}\n{art['url']}"
-    send_album(card_paths, caption=head)
+    if card_paths:
+        send_album(card_paths, caption=head)
     if reel_path:
-        send_video(reel_path, caption="릴스 초안")
+        send_video(reel_path, caption="릴스 초안" if card_paths else head)
     msg = send_text(
         "📝 캡션 초안\n\n" + item["caption"]
         + "\n\n───\n✏️ 캡션을 고치려면 이 메시지에 '답장'으로 새 캡션 전체를 보내세요."
         + "\n버튼을 누르면 다음 실행 때(최대 약 10분) 인스타그램에 게시됩니다.",
-        reply_markup=approval_keyboard(item["id"], bool(reel_path)),
+        reply_markup=approval_keyboard(item["id"], bool(reel_path), bool(card_paths)),
     )
     return msg["message_id"]
 
