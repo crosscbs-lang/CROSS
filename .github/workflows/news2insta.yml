@@ -74,6 +74,8 @@ jobs:
             python main.py shortspast "${{ github.event.inputs.article_id }}"
           elif [ "${{ github.event.inputs.article_id }}" = "shortsprobe" ]; then
             python main.py shortsprobe
+          elif [ "${{ github.event.inputs.article_id }}" = "ytlist" ]; then
+            python main.py ytlist
           elif [ "${{ github.event.inputs.article_id }}" = "tgcheck" ]; then
             python main.py tgcheck
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then

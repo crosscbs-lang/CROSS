@@ -894,6 +894,11 @@ def main(argv):
         shorts_past(st, cfg, ids)
         save_state(st)
         return 0
+    elif cmd == "ytlist":  # 채널 최근 영상(쇼츠 제외) 목록
+        from src import shorts
+        for it in shorts.feed(cfg["youtube_channel_id"], shorts_only=False):
+            print("YT", it["published"][:16], it["id"], it["title"][:80])
+        return 0
     elif cmd == "tgcheck":  # 텔레그램 수신 점검 (웹훅 설정 여부, 대기 중인 업데이트)
         print("webhook:", tg._call("getWebhookInfo"))
         ups = tg._call("getUpdates", {"offset": st["tg_offset"], "timeout": 0})
