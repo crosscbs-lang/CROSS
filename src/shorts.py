@@ -66,7 +66,7 @@ def is_short(vid: str, link: str = "") -> bool:
         return False
 
 
-def download(vid: str, out_dir: Path) -> Path:
+def download(vid: str, out_dir: Path, cookiefile: str | None = None) -> Path:
     import yt_dlp
     out_dir.mkdir(parents=True, exist_ok=True)
     opts = {
@@ -75,6 +75,8 @@ def download(vid: str, out_dir: Path) -> Path:
         "merge_output_format": "mp4",
         "quiet": True, "no_warnings": True, "noplaylist": True,
     }
+    if cookiefile:
+        opts["cookiefile"] = cookiefile
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([f"https://www.youtube.com/shorts/{vid}"])
     p = out_dir / "short.mp4"
