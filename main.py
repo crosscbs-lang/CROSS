@@ -572,12 +572,12 @@ def shorts_make_reel(item: dict, raw, reply_to) -> bool:
 
 
 def fbvideo_evening(st: dict, cfg: dict):
-    """오늘 올라온 리포트 기사(유튜브 영상 있는 것)를 골라 '밤 9시 페이스북 영상 공유' 승인 요청을 보낸다."""
+    """오늘 올라온 리포트 기사(유튜브 영상 있는 것)를 골라 페이스북 영상 공유 승인 요청을 보낸다 (저녁 8시 반, 승인 즉시 게시)."""
     if not facebook.enabled():
         return
     src = cfg["source"]
     today = datetime.now(KST).date().isoformat()
-    due = datetime.now(KST).replace(hour=FB_VIDEO_HOUR, minute=0, second=0, microsecond=0)
+    due = datetime.now(KST)  # 승인하면 바로 게시
     made = 0
     for aid, title in list_latest_ids(src["list_urls"])[:15]:
         vid = "v" + aid
@@ -599,15 +599,15 @@ def fbvideo_evening(st: dict, cfg: dict):
                 "video": f"https://youtu.be/{yt[0]}", "due": due.astimezone(timezone.utc).isoformat(timespec="seconds"),
                 "cards": [], "reel": None}
         sent = tg.send_text(
-            f"🎬 오늘 밤 9시 페이스북 영상 공유 (승인 필요)\n\n{msg}\n\n{item['video']}"
+            f"🎬 오늘 리포트 페이스북 영상 공유 (승인 필요)\n\n{msg}\n\n{item['video']}"
             "\n\n───\n✏️ 문구를 고치려면 이 메시지에 '답장'으로 새 문구 전체를 보내세요.",
-            reply_markup={"inline_keyboard": [[{"text": "✅ 밤 9시에 페이스북 게시", "callback_data": f"pub:{vid}:cards"}],
+            reply_markup={"inline_keyboard": [[{"text": "✅ 페이스북에 게시", "callback_data": f"pub:{vid}:cards"}],
                                               [{"text": "🗑 건너뛰기", "callback_data": f"skip:{vid}"}]]})
         item["tg_msg_id"] = sent["message_id"]
         st["items"][vid] = item
         save_state(st)
         made += 1
-    log(f"밤 9시 페이스북 영상 공유 후보 {made}건")
+    log(f"페이스북 영상 공유 후보 {made}건")
 
 
 def _publish_fbvideo(st: dict, item: dict):

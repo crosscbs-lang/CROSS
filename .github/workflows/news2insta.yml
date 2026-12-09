@@ -6,8 +6,7 @@ on:
     paths: ["manual/**"]          # manual/ 에 카드를 올리면 바로 승인 요청
   schedule:
     - cron: "*/10 * * * *"      # 10분마다 (GitHub 사정으로 몇 분 지연될 수 있음)
-    - cron: "0 11 * * *"        # 매일 저녁 8시(KST) 오늘 리포트 영상 → 밤 9시 페이스북 공유 승인 요청
-    - cron: "5 12 * * *"        # 밤 9시(KST) 직후 승인된 영상 공유 게시
+    - cron: "30 11 * * *"       # 매일 저녁 8시 반(KST) 오늘 리포트 영상 → 페이스북 공유 승인 요청 (승인하면 바로 게시)
     - cron: "0 22 * * *"        # 매일 오전 7시(KST) 기사 2~3건 선정·수집 (GitHub 지연으로 7~8시 사이 실행)
   workflow_dispatch:
     inputs:
@@ -67,7 +66,7 @@ jobs:
         run: |
           if [ "${{ github.event.schedule }}" = "0 22 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "digest" ]; then
             python main.py digest
-          elif [ "${{ github.event.schedule }}" = "0 11 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "fbvideo" ]; then
+          elif [ "${{ github.event.schedule }}" = "30 11 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "fbvideo" ]; then
             python main.py fbvideo
           elif [ "${{ github.event.inputs.article_id }}" = "fbstats" ]; then
             python main.py fbstats
