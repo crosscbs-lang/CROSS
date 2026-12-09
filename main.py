@@ -448,22 +448,44 @@ def shorts_watch(st: dict, cfg: dict):
     for sh in reversed(feed):
         if sh["id"] in seen:
             continue
-        sid = "s" + sh["id"]
-        caption = shorts_caption(sh)
-        sent = tg.send_text(
-            f"📱 새 유튜브 쇼츠가 올라왔어요\n\n{sh['title']}\nhttps://youtube.com/shorts/{sh['id']}\n\n"
-            "인스타 릴스로 올리려면 이 메시지에 '답장'으로 쇼츠 영상 파일을 보내 주세요 (20MB 이하, 동영상으로 보내면 자동으로 줄어들어요).\n"
-            "올리지 않으려면 건너뛰기를 누르세요.",
-            reply_markup={"inline_keyboard": [[{"text": "🗑 건너뛰기", "callback_data": f"skip:{sid}"}]]})
-        st["items"][sid] = {"id": sid, "source": "short", "status": "awaiting_video", "created_at": NOW(),
-                            "article": {"title": re.sub(r"^\s*\[CBS ?뉴스\]\s*", "", sh["title"]).strip(),
-                                        "url": f"https://youtube.com/shorts/{sh['id']}"},
-                            "caption": caption, "cards": [], "reel": None, "requested": "reel",
-                            "ask_msg_id": sent["message_id"], "tg_msg_id": sent["message_id"]}
+        shorts_ask(st, sh)
         seen.append(sh["id"])
         save_state(st)
         log("새 쇼츠 알림:", sh["id"], sh["title"])
     st["shorts_seen"] = seen[-200:]
+
+
+def shorts_ask(st: dict, sh: dict, heading: str = "📱 새 유튜브 쇼츠가 올라왔어요"):
+    """쇼츠 하나에 대해 텔레그램으로 알리고 영상 파일(답장)을 요청한다."""
+    sid = "s" + sh["id"]
+    caption = shorts_caption(sh)
+    sent = tg.send_text(
+        f"{heading}\n\n{sh['title']}\nhttps://youtube.com/shorts/{sh['id']}\n\n"
+        "인스타 릴스로 올리려면 이 메시지에 '답장'으로 쇼츠 영상 파일을 보내 주세요 (20MB 이하, 동영상으로 보내면 자동으로 줄어들어요).\n"
+        "올리지 않으려면 건너뛰기를 누르세요.",
+        reply_markup={"inline_keyboard": [[{"text": "🗑 건너뛰기", "callback_data": f"skip:{sid}"}]]})
+    st["items"][sid] = {"id": sid, "source": "short", "status": "awaiting_video", "created_at": NOW(),
+                        "article": {"title": re.sub(r"^\s*\[CBS ?뉴스\]\s*", "", sh["title"]).strip(),
+                                    "url": f"https://youtube.com/shorts/{sh['id']}"},
+                        "caption": caption, "cards": [], "reel": None, "requested": "reel",
+                        "ask_msg_id": sent["message_id"], "tg_msg_id": sent["message_id"]}
+
+
+def shorts_past(st: dict, cfg: dict, ids: list[str]):
+    """이미 올라온(지난) 쇼츠를 골라 같은 텔레그램 승인 흐름에 넣는다. ids 가 비면 최근 쇼츠 2개."""
+    from src import shorts
+    feed = {s["id"]: s for s in shorts.feed(cfg["youtube_channel_id"])}
+    if not ids:
+        ids = [s for s in feed if "s" + s not in st["items"]][:2]
+    for vid in ids:
+        sid = "s" + vid
+        if sid in st["items"] and st["items"][sid]["status"] not in ("skipped",):
+            log("이미 진행 중이거나 게시된 쇼츠라 건너뜀:", vid, st["items"][sid]["status"])
+            continue
+        sh = feed.get(vid) or shorts.info(vid)
+        shorts_ask(st, sh, heading="📱 지난 유튜브 쇼츠를 릴스로 올려 볼까요?")
+        save_state(st)
+        log("지난 쇼츠 알림:", vid, sh["title"])
 
 
 def shorts_receive_video(st: dict, item: dict, msg: dict):
@@ -801,6 +823,11 @@ def main(argv):
                         (out / f"pg_{j:02d}.jpg").write_bytes(r.content); print(" ", u)
             except Exception as e:  # noqa: BLE001
                 print("페이지 실패:", page, e)
+        return 0
+    elif cmd == "shortspast":  # shortspast[:id1,id2] → 지난 쇼츠를 텔레그램 승인 흐름으로
+        ids = [x for x in (argv[2].split(":", 1)[1] if len(argv) > 2 and ":" in argv[2] else "").replace(" ", "").split(",") if x]
+        shorts_past(st, cfg, ids)
+        save_state(st)
         return 0
     elif cmd == "shortsprobe":
         from src import shorts

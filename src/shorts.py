@@ -44,6 +44,18 @@ def feed(channel_id: str, shorts_only: bool = True) -> list[dict]:
     return out
 
 
+def info(vid: str) -> dict:
+    """피드에 없는(오래된) 영상의 제목·설명을 영상 페이지에서 가져온다."""
+    html = requests.get(f"https://www.youtube.com/watch?v={vid}", headers=UA, timeout=30).text
+    import json
+    def grab(key):
+        m = re.search(r'"' + key + r'":"((?:[^"\\]|\\.)*)"', html)
+        return json.loads('"' + m.group(1) + '"') if m else ""
+    title = grab("title") or vid
+    return {"id": vid, "title": title, "published": "", "link": f"https://www.youtube.com/shorts/{vid}",
+            "description": grab("shortDescription")}
+
+
 def is_short(vid: str, link: str = "") -> bool:
     if "/shorts/" in link:
         return True
