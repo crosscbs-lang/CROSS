@@ -112,10 +112,13 @@ def publish_carousel(image_urls: list[str], caption: str):
     return mid, link
 
 
-def publish_reel(video_url: str, caption: str, cover_url: str | None = None):
+def publish_reel(video_url: str, caption: str, cover_url: str | None = None, thumb_offset_ms: int | None = None):
+    """cover_url(이미지)가 있으면 그걸 표지로, 없으면 thumb_offset_ms 시점 장면을 표지로 쓴다."""
     data = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true"}
     if cover_url:
         data["cover_url"] = cover_url
+    elif thumb_offset_ms is not None:
+        data["thumb_offset"] = str(int(thumb_offset_ms))
     cid = _post(f"{_ig_id()}/media", data)["id"]
     _wait_ready(cid, timeout=600)
     mid, link = _publish(cid)

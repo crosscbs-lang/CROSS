@@ -231,10 +231,11 @@ def manual_id(folder_name: str) -> str:
 
 def prepare_manual(folder: Path) -> dict | None:
     imgs = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMG_EXT)
+    reel_src = folder / "reel.mp4"   # (선택) 직접 만든 릴스 영상. 있으면 카드 없이 릴스만 올려도 된다
     cap_file = folder / "caption.txt"
-    if not imgs or not cap_file.exists():
+    if not (imgs or reel_src.exists()) or not cap_file.exists():
         return None
-    if not 2 <= len(imgs) <= 10:
+    if imgs and not 2 <= len(imgs) <= 10:
         raise ValueError(f"카드는 2~10장이어야 합니다 (현재 {len(imgs)}장)")
     caption = cap_file.read_text(encoding="utf-8-sig").strip()
     if len(caption) > 2200:
@@ -256,6 +257,12 @@ def prepare_manual(folder: Path) -> dict | None:
             im = bg
         im.convert("RGB").save(dst, "JPEG", quality=92, optimize=True)
         cards.append(str(dst.relative_to(ROOT)))
+    reel = None
+    if reel_src.exists():
+        shutil.copy2(reel_src, out / "reel.mp4")
+        reel = str((out / "reel.mp4").relative_to(ROOT))
+    thumb_file = folder / "reel_thumb_ms.txt"   # (선택) 릴스 표지로 쓸 장면 시점(밀리초)
+    thumb_ms = int(thumb_file.read_text().strip()) if thumb_file.exists() else None
     return {
         "id": mid,
         "source": "manual",
@@ -265,7 +272,8 @@ def prepare_manual(folder: Path) -> dict | None:
         "article": {"title": title or folder.name, "url": ""},
         "caption": caption,
         "cards": cards,
-        "reel": None,
+        "reel": reel,
+        **({"thumb_offset_ms": thumb_ms} if thumb_ms is not None else {}),
     }
 
 
@@ -280,9 +288,10 @@ def check_manual(st: dict):
             item = prepare_manual(folder)
             if not item:
                 continue
-            item["tg_msg_id"] = tg.send_preview(item, [ROOT / p for p in item["cards"]], None)
+            item["tg_msg_id"] = tg.send_preview(item, [ROOT / p for p in item["cards"]],
+                                                ROOT / item["reel"] if item.get("reel") else None)
             st["items"][mid] = item
-            log(f"직접 만든 카드 승인 요청: {folder.name} ({len(item['cards'])}장)")
+            log(f"직접 만든 카드 승인 요청: {folder.name} ({len(item['cards'])}장, 릴스 {'있음' if item.get('reel') else '없음'})")
         except ValueError as e:  # 내용 문제(장수·캡션 길이) → 실패로 기록하고 알림
             traceback.print_exc()
             st["items"][mid] = {"id": mid, "source": "manual", "manual_folder": folder.name,
@@ -690,8 +699,10 @@ def publish_queued(st: dict):
                 if t == "cards":
                     _, link = instagram.publish_carousel(card_urls, ig_caption(item["caption"]))
                 elif t == "reel":
+                    # 표지: 카드가 있으면 첫 카드, 없으면 제목이 나오는 장면(기본 2초)
                     _, link = instagram.publish_reel(reel_url, ig_caption(item["caption"]),
-                                                    cover_url=card_urls[0] if card_urls else None)
+                                                    cover_url=card_urls[0] if card_urls else None,
+                                                    thumb_offset_ms=item.get("thumb_offset_ms", 2000))
                 elif t == "facebook":
                     _, link = facebook.publish_photos(card_urls, item["caption"])
                 else:
