@@ -71,7 +71,7 @@ jobs:
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
           elif [[ "${{ github.event.inputs.article_id }}" == thumbs:* ]]; then
-            python main.py thumbs "${{ github.event.inputs.article_id }}"
+            python main.py thumbs ${{ github.event.inputs.article_id }}
           elif [[ "${{ github.event.inputs.article_id }}" == fbpage:* ]]; then
             python main.py fbpage "${{ github.event.inputs.article_id }}"
           elif [[ "${{ github.event.inputs.article_id }}" == delete:* ]]; then

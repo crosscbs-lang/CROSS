@@ -769,26 +769,38 @@ def main(argv):
             print(name, r.status_code, len(r.content))
             if r.status_code == 200 and len(r.content) > 3000:
                 (out / f"yt_{name}.jpg").write_bytes(r.content)
-        # 스토리보드(영상 전체 장면 격자): 플레이어 응답의 storyboard spec 에서 가장 큰 해상도
+        # 스토리보드(영상 전체 장면 격자)
         try:
             html = requests.get(f"https://www.youtube.com/watch?v={vid}", headers=ua, timeout=30).text
-            m = re.search(r'"playerStoryboardSpecRenderer":\{"spec":"([^"]+)"', html)
+            m = re.search(r'"spec":"(https://i\.ytimg\.com/sb/[^"]+)"', html)
+            print("storyboard spec:", (m.group(1)[:200] if m else "없음"))
             if m:
                 spec = m.group(1).replace("\\u0026", "&").split("|")
-                base = spec[0]
-                lv = len(spec) - 2
-                w, h, cnt, cols, rows, _, nm, sig = spec[-1].split("#")
-                for i in range(0, 60):
-                    url = base.replace("$L", str(lv)).replace("$N", nm).replace("$M", str(i)) + "&sigh=" + sig
+                base, levels = spec[0], spec[1:]
+                lv = len(levels) - 1
+                w, h, cnt, cols, rows, _, nm, sig = levels[-1].split("#")
+                n = 0
+                for i in range(60):
+                    url = base.replace("$L", str(lv)).replace("$N", nm.replace("$M", str(i))) + "&sigh=" + sig
                     r = requests.get(url, headers=ua, timeout=30)
                     if r.status_code != 200:
-                        break
-                    (out / f"yt_sb{i:02d}.jpg").write_bytes(r.content)
-                print("storyboard", w, h, cnt, cols, rows, "sheets", i)
-            else:
-                print("storyboard spec 없음")
+                        print("sheet", i, r.status_code); break
+                    (out / f"yt_sb{i:02d}.jpg").write_bytes(r.content); n += 1
+                print("storyboard", w, h, cnt, cols, rows, "sheets", n)
         except Exception as e:  # noqa: BLE001
             print("storyboard 실패:", e)
+        # 기사 페이지(노컷뉴스 본판 등)의 사진
+        for page in argv[3:]:
+            try:
+                html = requests.get(page, headers=ua, timeout=30).text
+                imgs = sorted(set(re.findall(r'https://(?:file\d?|image)\.nocutnews\.co\.kr/[^"\'\s]+?\.(?:jpg|jpeg|png)', html)))
+                print(page, "사진", len(imgs))
+                for j, u in enumerate(imgs[:12]):
+                    r = requests.get(u, headers=ua, timeout=30)
+                    if r.status_code == 200 and len(r.content) > 8000:
+                        (out / f"pg_{j:02d}.jpg").write_bytes(r.content); print(" ", u)
+            except Exception as e:  # noqa: BLE001
+                print("페이지 실패:", page, e)
         return 0
     elif cmd == "shortsprobe":
         from src import shorts
