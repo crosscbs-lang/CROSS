@@ -456,19 +456,33 @@ def shorts_watch(st: dict, cfg: dict):
 
 
 def shorts_ask(st: dict, sh: dict, heading: str = "📱 새 유튜브 쇼츠가 올라왔어요"):
-    """쇼츠 하나에 대해 텔레그램으로 알리고 영상 파일(답장)을 요청한다."""
+    """쇼츠 하나에 대해 텔레그램으로 알리고, 쿠키가 있으면 영상을 직접 받아 승인 요청까지 보낸다.
+    자동으로 못 받으면 영상 파일(답장)을 요청한다."""
     sid = "s" + sh["id"]
     caption = shorts_caption(sh)
+    auto = bool(env("YT_COOKIES"))
     sent = tg.send_text(
-        f"{heading}\n\n{sh['title']}\nhttps://youtube.com/shorts/{sh['id']}\n\n"
+        f"{heading}\n\n{sh['title']}\nhttps://youtube.com/shorts/{sh['id']}\n\n" + (
+        "영상을 유튜브에서 받아 오는 중이에요. 잠시 뒤 릴스 게시 승인 요청이 이어서 옵니다.\n"
+        "못 받아 오면 다시 알려 드릴게요." if auto else
         "인스타 릴스로 올리려면 이 메시지에 '답장'으로 쇼츠 영상 파일을 보내 주세요 (20MB 이하, 동영상으로 보내면 자동으로 줄어들어요).\n"
-        "올리지 않으려면 건너뛰기를 누르세요.",
+        "올리지 않으려면 건너뛰기를 누르세요."),
         reply_markup={"inline_keyboard": [[{"text": "🗑 건너뛰기", "callback_data": f"skip:{sid}"}]]})
-    st["items"][sid] = {"id": sid, "source": "short", "status": "awaiting_video", "created_at": NOW(),
+    item = st["items"][sid] = {"id": sid, "source": "short", "status": "awaiting_video", "created_at": NOW(),
                         "article": {"title": re.sub(r"^\s*\[CBS ?뉴스\]\s*", "", sh["title"]).strip(),
                                     "url": f"https://youtube.com/shorts/{sh['id']}"},
                         "caption": caption, "cards": [], "reel": None, "requested": "reel",
                         "ask_msg_id": sent["message_id"], "tg_msg_id": sent["message_id"]}
+    save_state(st)
+    if auto and not shorts_auto_download(item):
+        shorts_ask_file(item)
+
+
+def shorts_ask_file(item: dict):
+    sent = tg.send_text("⚠️ 유튜브에서 영상을 자동으로 받지 못했어요 (쿠키가 만료됐을 수 있어요).\n"
+                        "이 메시지나 위 알림에 '답장'으로 쇼츠 영상 파일을 보내 주시면 이어서 진행할게요.",
+                        reply_to=item["ask_msg_id"])
+    item["tg_msg_id"] = sent["message_id"]
 
 
 def shorts_past(st: dict, cfg: dict, ids: list[str]):
@@ -479,6 +493,13 @@ def shorts_past(st: dict, cfg: dict, ids: list[str]):
         ids = [s for s in feed if "s" + s not in st["items"]][:2]
     for vid in ids:
         sid = "s" + vid
+        it = st["items"].get(sid)
+        if it and it["status"] == "awaiting_video" and env("YT_COOKIES"):
+            log("영상 대기 중인 쇼츠 → 자동 다운로드 재시도:", vid)
+            if not shorts_auto_download(it):
+                shorts_ask_file(it)
+            save_state(st)
+            continue
         if sid in st["items"] and st["items"][sid]["status"] not in ("skipped",):
             log("이미 진행 중이거나 게시된 쇼츠라 건너뜀:", vid, st["items"][sid]["status"])
             continue
@@ -501,14 +522,41 @@ def shorts_receive_video(st: dict, item: dict, msg: dict):
         tg.send_text("⚠️ 20MB가 넘어서 받을 수 없어요. 텔레그램에서 '동영상'으로(압축해서) 다시 보내 주세요.",
                      reply_to=msg["message_id"])
         return
+    shorts_make_reel(item, raw, msg["message_id"])
+
+
+def shorts_auto_download(item: dict) -> bool:
+    """YT_COOKIES 가 있으면 유튜브에서 직접 내려받아 바로 승인 요청까지 보낸다. 실패하면 False."""
+    cookies = env("YT_COOKIES")
+    if not cookies:
+        return False
+    from src import shorts
+    vid = item["id"][1:]
+    d = MEDIA_DIR / item["id"]
+    ck = ROOT / ".yt_cookies.txt"
+    try:
+        ck.write_text(cookies if cookies.endswith("\n") else cookies + "\n")
+        raw = shorts.download(vid, d, cookiefile=str(ck))
+    except Exception as e:  # noqa: BLE001
+        log("쇼츠 자동 다운로드 실패:", vid, repr(e)[:300])
+        item["auto_fail"] = repr(e)[:200]
+        return False
+    finally:
+        ck.unlink(missing_ok=True)
+    if raw.name != "src.mp4":
+        raw = raw.rename(d / "src.mp4")
+    return shorts_make_reel(item, raw, item.get("ask_msg_id"))
+
+
+def shorts_make_reel(item: dict, raw, reply_to) -> bool:
     out = MEDIA_DIR / item["id"] / "reel.mp4"
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-c:v", "libx264", "-preset", "veryfast",
                         "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
                         "-movflags", "+faststart", str(out)], capture_output=True, text=True)
     raw.unlink(missing_ok=True)
     if r.returncode != 0 or not out.exists():
-        tg.send_text("⚠️ 영상 변환에 실패했어요: " + r.stderr[-300:], reply_to=msg["message_id"])
-        return
+        tg.send_text("⚠️ 영상 변환에 실패했어요: " + r.stderr[-300:], reply_to=reply_to)
+        return False
     item["reel"] = str(out.relative_to(ROOT))
     item["status"] = "pending"
     sent = tg.send_text(
@@ -516,10 +564,11 @@ def shorts_receive_video(st: dict, item: dict, msg: dict):
         "\n\n───\n✏️ 캡션을 고치려면 이 메시지에 '답장'으로 새 캡션 전체를 보내세요.",
         reply_markup={"inline_keyboard": [[{"text": "✅ 인스타 릴스 게시", "callback_data": f"pub:{item['id']}:reel"}],
                                           [{"text": "🗑 건너뛰기", "callback_data": f"skip:{item['id']}"}]]},
-        reply_to=msg["message_id"])
+        reply_to=reply_to)
     item["tg_msg_id"] = sent["message_id"]
     (ROOT / ".need_pages").touch()
     log("쇼츠 영상 받음 → 릴스 승인 요청:", item["id"])
+    return True
 
 
 def fbvideo_evening(st: dict, cfg: dict):

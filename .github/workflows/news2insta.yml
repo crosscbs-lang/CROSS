@@ -47,6 +47,10 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - uses: denoland/setup-deno@v2   # yt-dlp 가 유튜브 영상 주소를 풀 때 쓰는 JS 실행기
+        with:
+          deno-version: v2.x
+
       - name: 실행
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -59,6 +63,7 @@ jobs:
           IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
           if [ "${{ github.event.schedule }}" = "0 22 * * *" ] || [ "${{ github.event.inputs.article_id }}" = "digest" ]; then
             python main.py digest
