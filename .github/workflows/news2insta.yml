@@ -6,7 +6,7 @@ on:
     paths: ["manual/**"]          # manual/ 에 카드를 올리면 바로 승인 요청
   schedule:
     - cron: "*/10 * * * *"      # 10분마다 (GitHub 사정으로 몇 분 지연될 수 있음)
-    - cron: "30 11 * * *"       # 매일 저녁 8시 반(KST) 오늘 리포트 영상 → 페이스북 공유 승인 요청 (승인하면 바로 게시)
+    # 저녁 8시 반 페이스북 영상 공유 승인 요청은 Claude 예약 작업이 fbvideo 로 직접 실행 (스레드 알림과 동시에)
     - cron: "0 22 * * *"        # 매일 오전 7시(KST) 기사 2~3건 선정·수집 (GitHub 지연으로 7~8시 사이 실행)
   workflow_dispatch:
     inputs:
