@@ -66,19 +66,20 @@ def is_short(vid: str, link: str = "") -> bool:
         return False
 
 
-def download(vid: str, out_dir: Path, cookiefile: str | None = None) -> Path:
+def download(vid: str, out_dir: Path, cookiefile: str | None = None, max_height: int = 1920,
+             full_url: bool = False) -> Path:
     import yt_dlp
     out_dir.mkdir(parents=True, exist_ok=True)
     opts = {
         "outtmpl": str(out_dir / "short.%(ext)s"),
-        "format": "bv*[ext=mp4][vcodec^=avc1][height<=1920]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b",
+        "format": f"bv*[ext=mp4][vcodec^=avc1][height<={max_height}]+ba[ext=m4a]/b[ext=mp4][height<={max_height}]/bv*[height<={max_height}]+ba/b",
         "merge_output_format": "mp4",
         "quiet": True, "no_warnings": True, "noplaylist": True,
     }
     if cookiefile:
         opts["cookiefile"] = cookiefile
     with yt_dlp.YoutubeDL(opts) as ydl:
-        ydl.download([f"https://www.youtube.com/shorts/{vid}"])
+        ydl.download([f"https://www.youtube.com/watch?v={vid}" if full_url else f"https://www.youtube.com/shorts/{vid}"])
     p = out_dir / "short.mp4"
     if not p.exists():
         cands = sorted(out_dir.glob("short.*"))

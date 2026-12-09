@@ -78,6 +78,8 @@ jobs:
             python main.py tgcheck
           elif [ "${{ github.event.inputs.article_id }}" = "check" ]; then
             python main.py check
+          elif [[ "${{ github.event.inputs.article_id }}" == ytget:* ]]; then
+            python main.py ytget "${{ github.event.inputs.article_id }}"
           elif [[ "${{ github.event.inputs.article_id }}" == thumbs:* ]]; then
             python main.py thumbs ${{ github.event.inputs.article_id }}
           elif [[ "${{ github.event.inputs.article_id }}" == fbpage:* ]]; then
