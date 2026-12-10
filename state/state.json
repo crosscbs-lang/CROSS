@@ -1295,6 +1295,22 @@
       "links": [
         "인스타 릴스: https://www.instagram.com/reel/Dgw1e7poFEd/"
       ]
+    },
+    "v6620279": {
+      "id": "v6620279",
+      "source": "fbvideo",
+      "status": "pending",
+      "created_at": "2026-12-10T11:32:26+00:00",
+      "article": {
+        "title": "종교를 필요로 하지 않는 사회…무종교인은 왜 급증했을까",
+        "url": "https://christian.nocutnews.co.kr/news/6620279"
+      },
+      "caption": "종교를 필요로 하지 않는 사회…무종교인은 왜 급증했을까\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/dG57TQiqnzM",
+      "due": "2026-12-10T11:32:23+00:00",
+      "cards": [],
+      "reel": null,
+      "tg_msg_id": 361
     }
   },
   "tg_offset": 296542041,
