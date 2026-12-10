@@ -580,32 +580,52 @@ def shorts_make_reel(item: dict, raw, reply_to) -> bool:
     return True
 
 
+YT_REPORT_PREFIX = re.compile(r"^\s*\[CBS ?뉴스\]\s*")
+
+
+def _norm_title(t: str) -> str:
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", YT_REPORT_PREFIX.sub("", t or ""))
+
+
 def fbvideo_evening(st: dict, cfg: dict):
-    """오늘 올라온 리포트 기사(유튜브 영상 있는 것)를 골라 페이스북 영상 공유 승인 요청을 보낸다 (저녁 8시 반, 승인 즉시 게시)."""
+    """오늘 유튜브 채널에 올라온 리포트 영상을 골라 페이스북 영상 공유 승인 요청을 보낸다 (저녁 8시 반, 승인 즉시 게시).
+    후보는 홈페이지 기사 목록이 아니라 유튜브 채널(RSS)에서 고른다: 홈페이지에 기사가 없는 리포트도 빠지지 않게.
+    리포트 = 제목이 '[CBS 뉴스]' 로 시작하는 일반 영상 (쇼츠·'CBS뉴스 2612xx｜…외' 모음 영상 제외)."""
     if not facebook.enabled():
         return
+    from src import shorts
+    cid = cfg["youtube_channel_id"]
     src = cfg["source"]
     today = datetime.now(KST).date().isoformat()
     due = datetime.now(KST)  # 승인하면 바로 게시
+    try:
+        videos = shorts.feed(cid, shorts_only=False)
+        short_ids = {s["id"] for s in shorts.feed(cid)}
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+        return
+    used_videos = {re.sub(r".*/", "", it.get("video") or "") for it in st["items"].values()
+                   if it.get("source") == "fbvideo"}
+    used_titles = {_norm_title(it["article"].get("title", "")) for it in st["items"].values()
+                   if it.get("source") == "fbvideo"}
     made = 0
-    for aid, title in list_latest_ids(src["list_urls"])[:15]:
-        vid = "v" + aid
-        if vid in st["items"] or any(k in title for k in src["exclude_title_keywords"]):
+    for v in videos:
+        yid, raw = v["id"], v["title"]
+        vid = "v" + yid
+        if not YT_REPORT_PREFIX.match(raw) or yid in short_ids:
             continue
         try:
-            art = fetch_article(aid, src["article_url_template"])
-        except Exception:  # noqa: BLE001
-            traceback.print_exc()
+            pub_kst = datetime.fromisoformat(v["published"]).astimezone(KST).date().isoformat()
+        except ValueError:
             continue
-        if not (art.published or "").startswith(today):
+        title = YT_REPORT_PREFIX.sub("", raw).strip()
+        if (pub_kst != today or vid in st["items"] or yid in used_videos or _norm_title(title) in used_titles
+                or any(k in title for k in src["exclude_title_keywords"])):
             continue
-        yt = (art.extra or {}).get("youtube") or []
-        if not yt or not is_report(art):
-            continue
-        msg = f"{art.title}\n\n{FB_TAGS}\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!"
+        msg = f"{title}\n\n{FB_TAGS}\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!"
         item = {"id": vid, "source": "fbvideo", "status": "pending", "created_at": NOW(),
-                "article": {"title": art.title, "url": art.url}, "caption": msg,
-                "video": f"https://youtu.be/{yt[0]}", "due": due.astimezone(timezone.utc).isoformat(timespec="seconds"),
+                "article": {"title": title, "url": ""}, "caption": msg,
+                "video": f"https://youtu.be/{yid}", "due": due.astimezone(timezone.utc).isoformat(timespec="seconds"),
                 "cards": [], "reel": None}
         sent = tg.send_text(
             f"🎬 오늘 리포트 페이스북 영상 공유 (승인 필요)\n\n{msg}\n\n{item['video']}"
@@ -614,9 +634,11 @@ def fbvideo_evening(st: dict, cfg: dict):
                                               [{"text": "🗑 건너뛰기", "callback_data": f"skip:{vid}"}]]})
         item["tg_msg_id"] = sent["message_id"]
         st["items"][vid] = item
+        used_videos.add(yid)
+        used_titles.add(_norm_title(title))
         save_state(st)
         made += 1
-    log(f"페이스북 영상 공유 후보 {made}건")
+    log(f"페이스북 영상 공유 후보 {made}건 (유튜브 채널 기준)")
 
 
 def _publish_fbvideo(st: dict, item: dict):

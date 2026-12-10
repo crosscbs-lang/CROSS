@@ -1417,6 +1417,74 @@
       ],
       "reel": null,
       "tg_msg_id": 378
+    },
+    "v6qCPI3ESOAI": {
+      "id": "v6qCPI3ESOAI",
+      "source": "fbvideo",
+      "status": "queued",
+      "created_at": "2026-12-10T23:56:40+00:00",
+      "article": {
+        "title": "복음주의선교신학회, 급변하는 선교 현장 중심 대응 모색",
+        "url": ""
+      },
+      "caption": "복음주의선교신학회, 급변하는 선교 현장 중심 대응 모색\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/6qCPI3ESOAI",
+      "due": "2026-12-10T23:56:40+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "thread-request"
+    },
+    "vYamZ51oaeJE": {
+      "id": "vYamZ51oaeJE",
+      "source": "fbvideo",
+      "status": "queued",
+      "created_at": "2026-12-10T23:56:40+00:00",
+      "article": {
+        "title": "예장 통합, \"강소교회와 소그룹 목회 지속적 지원\"",
+        "url": ""
+      },
+      "caption": "예장 통합, \"강소교회와 소그룹 목회 지속적 지원\"\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/YamZ51oaeJE",
+      "due": "2026-12-10T23:56:40+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "thread-request"
+    },
+    "vyS44TLXOu2k": {
+      "id": "vyS44TLXOu2k",
+      "source": "fbvideo",
+      "status": "queued",
+      "created_at": "2026-12-10T23:56:40+00:00",
+      "article": {
+        "title": "차단봉 없는 전시관, 손끝으로 만나는 작품...장애·비장애 '서로가 서로를'",
+        "url": ""
+      },
+      "caption": "차단봉 없는 전시관, 손끝으로 만나는 작품...장애·비장애 '서로가 서로를'\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/yS44TLXOu2k",
+      "due": "2026-12-10T23:56:40+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "thread-request"
+    },
+    "vINoWVM9AjWA": {
+      "id": "vINoWVM9AjWA",
+      "source": "fbvideo",
+      "status": "queued",
+      "created_at": "2026-12-10T23:56:40+00:00",
+      "article": {
+        "title": "[백석 기획 5] 지역 사회와 함께 하는 백석학원",
+        "url": ""
+      },
+      "caption": "[백석 기획 5] 지역 사회와 함께 하는 백석학원\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/INoWVM9AjWA",
+      "due": "2026-12-10T23:56:40+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
