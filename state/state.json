@@ -1250,7 +1250,7 @@
       "id": "mcd136f4aab",
       "source": "manual",
       "manual_folder": "2026-12-10_6609109_reel",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-10T00:46:54+00:00",
       "article": {
         "title": "\"직장에선 기독교인 아니에요\"…10명 중 4명 신앙 숨겨",
@@ -1260,7 +1260,9 @@
       "cards": [],
       "reel": "media/mcd136f4aab/reel.mp4",
       "thumb_offset_ms": 2000,
-      "tg_msg_id": 356
+      "tg_msg_id": 356,
+      "requested": "reel",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
