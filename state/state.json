@@ -1162,6 +1162,30 @@
       ],
       "reel": null,
       "tg_msg_id": 325
+    },
+    "m8501d5a92b": {
+      "id": "m8501d5a92b",
+      "source": "manual",
+      "manual_folder": "2026-12-10_6619634_v4",
+      "status": "pending",
+      "created_at": "2026-12-10T00:05:29+00:00",
+      "article": {
+        "title": "가치는 선명하게, 연대는 유연하게…2027년 목회 트렌드",
+        "url": ""
+      },
+      "caption": "2027년 한국교회, 어떤 모습이 될까요? ⛪\n\n문화선교연구원과 목회데이터연구소가 내년 목회 방향을 전망하는 문화포럼을 열었습니다. 직분 중심의 사역에서 벗어나 자발적으로 섬기는 흐름, 필요할 때 유연하게 모이는 느슨한 신앙 공동체가 주요 트렌드로 꼽혔습니다.\n\nAI 콘텐츠에 피로감과 허무함을 느끼는 'AI 블루' 시대, 교회는 AI가 대신할 수 없는 현실의 경험을 제공하고, 고유한 가치는 선명하게 지키면서 교회 밖 연대는 넓혀야 한다는 제안이 나왔습니다.\n\n👉 자세한 기사와 영상은 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 풀영상: https://youtu.be/2YwPDNMp0Kc\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6619634\n\n#CBS #크리스천노컷뉴스 #목회트렌드 #2027 #문화선교연구원 #목회데이터연구소 #AI블루 #한국교회 #교회공동체",
+      "cards": [
+        "media/m8501d5a92b/card_01.jpg",
+        "media/m8501d5a92b/card_02.jpg",
+        "media/m8501d5a92b/card_03.jpg",
+        "media/m8501d5a92b/card_04.jpg",
+        "media/m8501d5a92b/card_05.jpg",
+        "media/m8501d5a92b/card_06.jpg",
+        "media/m8501d5a92b/card_07.jpg",
+        "media/m8501d5a92b/card_08.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 335
     }
   },
   "tg_offset": 296542041,
