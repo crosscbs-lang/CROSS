@@ -198,6 +198,18 @@ def chrome():
     raise RuntimeError("Chrome/Chromium 을 찾지 못했습니다.")
 
 
+def _has_blank_patch(png: Path) -> bool:
+    """headless Chrome 가 가끔 화면 일부를 흰 사각형으로 남기는 오류 감지 (카드 배경엔 순백이 없음)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    im = Image.open(png).convert("RGB")
+    w, h = im.size
+    pts = [(2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3), (w // 2, h - 3), (w - 3, h // 2)]
+    return any(im.getpixel(p) == (255, 255, 255) for p in pts)
+
+
 def render(spec_path: Path, out_dir: Path):
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     base = spec_path.parent
@@ -216,11 +228,15 @@ def render(spec_path: Path, out_dir: Path):
         hp = tmp / f"s{i:02d}.html"
         hp.write_text(html, encoding="utf-8")
         png = out_dir / f"card_{i:02d}.png"
-        subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        "--allow-file-access-from-files", "--force-device-scale-factor=1",
-                        "--virtual-time-budget=3000", "--window-size=1080,1350",
-                        f"--screenshot={png}", hp.as_uri()],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _try in range(3):
+            subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                            "--allow-file-access-from-files", "--force-device-scale-factor=1",
+                            "--virtual-time-budget=3000", "--window-size=1080,1350",
+                            f"--screenshot={png}", hp.as_uri()],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if not _has_blank_patch(png):
+                break
+            print(f"  {png.name}: 흰 사각형 렌더 오류 → 다시 렌더", file=sys.stderr)
         outs.append(png)
     shutil.rmtree(tmp, ignore_errors=True)
     return outs
