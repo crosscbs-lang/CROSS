@@ -1215,7 +1215,7 @@
       "id": "m216a72eb22",
       "source": "manual",
       "manual_folder": "2026-12-10_6619634_v6",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-10T00:10:55+00:00",
       "article": {
         "title": "가치는 선명하게, 연대는 유연하게…2027년 목회 트렌드",
@@ -1233,7 +1233,9 @@
         "media/m216a72eb22/card_08.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 353
+      "tg_msg_id": 353,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
