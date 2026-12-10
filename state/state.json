@@ -1275,7 +1275,7 @@
       "id": "m685e5e29ba",
       "source": "manual",
       "manual_folder": "2026-12-10_knosajeon_001_AIblue",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-10T09:28:42+00:00",
       "article": {
         "title": "30초 크노사전 No.1 AI 블루",
@@ -1287,7 +1287,14 @@
       "thumb_offset_ms": 2500,
       "tg_msg_id": 359,
       "requested": "reel",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "reel": "https://www.instagram.com/reel/Dgw1e7poFEd/"
+      },
+      "published_at": "2026-12-10T09:30:46+00:00",
+      "links": [
+        "인스타 릴스: https://www.instagram.com/reel/Dgw1e7poFEd/"
+      ]
     }
   },
   "tg_offset": 296542041,
