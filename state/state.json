@@ -1518,7 +1518,7 @@
       "id": "m68450481ce",
       "source": "manual",
       "manual_folder": "2026-12-11_6620226_v2",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-10T23:59:41+00:00",
       "article": {
         "title": "예장 통합, \"강소교회와 소그룹 목회 지속적 지원\"",
@@ -1533,13 +1533,15 @@
         "media/m68450481ce/card_05.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 388
+      "tg_msg_id": 388,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "m685ac49c11": {
       "id": "m685ac49c11",
       "source": "manual",
       "manual_folder": "2026-12-11_6620279_v2",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-10T23:59:45+00:00",
       "article": {
         "title": "종교를 필요로 하지 않는 사회…무종교인은 왜 급증했을까",
@@ -1557,7 +1559,9 @@
         "media/m685ac49c11/card_08.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 397
+      "tg_msg_id": 397,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
