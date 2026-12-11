@@ -1,0 +1,14 @@
+name: probe-latest
+on:
+  push:
+    branches: [claude/project-thread-41ob4q]
+    paths: [tools/probe/**]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests beautifulsoup4
+      - run: python tools/probe/latest.py
