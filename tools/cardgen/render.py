@@ -107,7 +107,14 @@ def christmas_art(width=1080, top=150):
         for _ in range(22))
     return f"""<svg style="position:absolute;left:0;top:{top}px" width="{width}" height="640" viewBox="0 0 1080 640">
 {flakes}
-<circle cx="700" cy="170" r="70" fill="#f1c75b" opacity=".10"/>
+<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c9" stop-opacity=".55"/><stop offset=".35" stop-color="#f1c75b" stop-opacity=".18"/><stop offset="1" stop-color="#f1c75b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="700" cy="170" r="150" fill="url(#glow)"/>
+<g stroke="#f1c75b" stroke-linecap="round" opacity=".45">
+ <line x1="700" y1="92" x2="700" y2="40" stroke-width="3"/><line x1="700" y1="248" x2="700" y2="300" stroke-width="3"/>
+ <line x1="622" y1="170" x2="570" y2="170" stroke-width="3"/><line x1="778" y1="170" x2="830" y2="170" stroke-width="3"/>
+ <line x1="650" y1="120" x2="625" y2="95" stroke-width="2"/><line x1="750" y1="120" x2="775" y2="95" stroke-width="2"/>
+ <line x1="650" y1="220" x2="625" y2="245" stroke-width="2"/><line x1="750" y1="220" x2="775" y2="245" stroke-width="2"/>
+</g>
 <path d="M700 128 L710 160 L742 170 L710 180 L700 212 L690 180 L658 170 L690 160 Z" fill="#f1c75b"/>
 <path d="M0 540 C220 500 380 505 560 525 C760 548 900 520 1080 500 L1080 640 L0 640 Z" fill="#0e3326"/>
 <g transform="translate(615 425)" fill="#082219">
