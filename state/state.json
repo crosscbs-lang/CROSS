@@ -2236,6 +2236,52 @@
         }
       },
       "cards": []
+    },
+    "m36acf69c51": {
+      "id": "m36acf69c51",
+      "source": "manual",
+      "manual_folder": "2026-12-15_6621496",
+      "status": "pending",
+      "created_at": "2026-12-14T23:26:15+00:00",
+      "article": {
+        "title": "[새로 나온 책] 빨대나무 일기 외",
+        "url": ""
+      },
+      "caption": "연말, 신앙과 삶을 돌아보게 하는 기독교 신간 4권 📚\n\n20대의 신앙 고민을 그린 웹툰 '빨대나무 일기', 가수 출신 이종용 목사의 삶을 담은 '바보 목사', 인생의 호랑이 앞에서 곁을 지켜 준 사람들의 이야기 '호랑이를 만나고 왔어', 비전을 다음세대를 향한 책임으로 풀어낸 '비전의 역습'을 소개합니다.\n\n👉 자세한 기사와 영상은 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 풀영상: https://youtu.be/TuokplaSPuM\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6621496\n\n#CBS #크리스천노컷뉴스 #새로나온책 #기독교신간 #빨대나무일기 #바보목사 #호랑이를만나고왔어 #비전의역습 #책추천",
+      "cards": [
+        "media/m36acf69c51/card_01.jpg",
+        "media/m36acf69c51/card_02.jpg",
+        "media/m36acf69c51/card_03.jpg",
+        "media/m36acf69c51/card_04.jpg",
+        "media/m36acf69c51/card_05.jpg",
+        "media/m36acf69c51/card_06.jpg",
+        "media/m36acf69c51/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 480
+    },
+    "m3044edd451": {
+      "id": "m3044edd451",
+      "source": "manual",
+      "manual_folder": "2026-12-15_6621596",
+      "status": "pending",
+      "created_at": "2026-12-14T23:26:18+00:00",
+      "article": {
+        "title": "[CBS 크리스천칼럼] 임마누엘, 기다림의 계절",
+        "url": ""
+      },
+      "caption": "대림절, 우리가 기다리는 아기의 이름은 '임마누엘'입니다 ✨\n\n판도라의 상자 속에 갇힌 막연한 희망이 아니라, 지금 이 고통의 순간 우리 곁에 머무시는 하나님. 박원빈 목사(약수교회, CBS 자문위원)가 불확실성의 시대에 필요한 소망을 전합니다.\n\n\"내가 너와 함께 하노라.\"\n\n👉 칼럼 전문은 프로필 링크에서\n🔗 칼럼 원문: https://christian.nocutnews.co.kr/news/6621596\n\n#CBS #크리스천노컷뉴스 #크리스천칼럼 #임마누엘 #대림절 #성탄절 #소망 #기다림 #한국교회",
+      "cards": [
+        "media/m3044edd451/card_01.jpg",
+        "media/m3044edd451/card_02.jpg",
+        "media/m3044edd451/card_03.jpg",
+        "media/m3044edd451/card_04.jpg",
+        "media/m3044edd451/card_05.jpg",
+        "media/m3044edd451/card_06.jpg",
+        "media/m3044edd451/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 488
     }
   },
   "tg_offset": 296542041,
