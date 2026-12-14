@@ -1589,7 +1589,7 @@
     "vN2I6fAWKc_o": {
       "id": "vN2I6fAWKc_o",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:56+00:00",
       "article": {
         "title": "느헤미야교회협의회, 네팔 홍수 지역 방문…생존키트·임시거처 지원",
@@ -1600,12 +1600,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 400
+      "tg_msg_id": 400,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vG0isxkPzAEE": {
       "id": "vG0isxkPzAEE",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:56+00:00",
       "article": {
         "title": "한국기독교교회협의회, \"세상 어두울수록 성탄의 빛 더욱 간절해져\"",
@@ -1616,12 +1618,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 401
+      "tg_msg_id": 401,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vmcTkgt5knU4": {
       "id": "vmcTkgt5knU4",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:57+00:00",
       "article": {
         "title": "CBS 다큐 '극우의 그늘을 넘어 복음의 빛으로', 한국기독언론대상 최우수상",
@@ -1632,12 +1636,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 402
+      "tg_msg_id": 402,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vAe1OHVPSQRA": {
       "id": "vAe1OHVPSQRA",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:57+00:00",
       "article": {
         "title": "2027 8천만 민족복음화 대성회를 위한 '충북지역 목회자 회개기도성회'",
@@ -1648,12 +1654,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 403
+      "tg_msg_id": 403,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vs4iwGUB4-ic": {
       "id": "vs4iwGUB4-ic",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:58+00:00",
       "article": {
         "title": "\"녹색교회·안전한 교회로\"…성공회 첫 여성 성직자원 의장 민숙희 사제",
@@ -1664,12 +1672,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 404
+      "tg_msg_id": 404,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "v8pHgSms39mc": {
       "id": "v8pHgSms39mc",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:58+00:00",
       "article": {
         "title": "'종교 이용해 착취'... 허경영 징역 18년 구형",
@@ -1680,12 +1690,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 405
+      "tg_msg_id": 405,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vD8SyATKj8wc": {
       "id": "vD8SyATKj8wc",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:59+00:00",
       "article": {
         "title": "구원파 기쁜소식선교회, 김천대 인수 의혹 수사 급물살…고발인만 10여차례 소환",
@@ -1696,12 +1708,14 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 406
+      "tg_msg_id": 406,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vPlLqsjNCaWk": {
       "id": "vPlLqsjNCaWk",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-11T11:32:59+00:00",
       "article": {
         "title": "[단독] 구원파, 김천대 인수 150억 불법모금 정황 녹취 입수",
@@ -1712,7 +1726,9 @@
       "due": "2026-12-11T11:32:55+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 407
+      "tg_msg_id": 407,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "6620712": {
       "id": "6620712",
