@@ -2048,7 +2048,7 @@
       "id": "m8c9ccc2994",
       "source": "manual",
       "manual_folder": "2026-12-13_6620683_v5",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T06:21:54+00:00",
       "article": {
         "title": "한국기독교교회협의회, \"세상 어두울수록 성탄의 빛 더욱 간절해져\"",
@@ -2062,7 +2062,9 @@
         "media/m8c9ccc2994/card_04.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 463
+      "tg_msg_id": 463,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
