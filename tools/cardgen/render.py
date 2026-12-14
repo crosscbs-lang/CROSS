@@ -80,6 +80,53 @@ y{color:#ffd23f}
 """
 
 
+PALETTES = {
+    # 성탄 시즌: 깊은 초록 + 금색, 밝은 카드는 크림색 + 와인색 강조
+    "christmas": """
+.dark{background:radial-gradient(120% 80% at 85% 0%,#1f5a43 0%,#123d2e 45%,#0b2a20 100%)!important}
+.light{background:#fbf6ec!important;color:#3a1218}
+.brand i{background:#e8b84a}
+.bars b.on{background:#e8b84a}
+.light .bars b.on{background:#9b1c2c}
+y{color:#f1c75b}.light y{color:#9b1c2c}
+hl{background:linear-gradient(transparent 58%,#f3d27a 58%,#f3d27a 92%,transparent 92%)}
+.num{color:#9b1c2c}.dark .num{color:#f1c75b}
+.body p{color:#4a2a2e}.body b{color:#7d1524}
+.stat{background:#123d2e}.stat .v{color:#f1c75b}
+""",
+}
+PALETTE = ""
+
+
+def christmas_art(width=1080, top=150):
+    """성탄 표지 그림: 베들레헴 별, 별빛, 언덕 위 마구간 실루엣, 눈송이."""
+    import random
+    rnd = random.Random(7)
+    flakes = "".join(
+        f'<circle cx="{rnd.randint(20, 1060)}" cy="{rnd.randint(10, 600)}" r="{rnd.choice([2, 2, 3, 4])}" fill="#fff" opacity="{rnd.choice([.25, .35, .5, .7])}"/>'
+        for _ in range(70))
+    rays = "".join(
+        f'<line x1="700" y1="190" x2="{700 + 420 * __import__("math").cos(a / 18 * 3.14159)}" y2="{190 + 420 * __import__("math").sin(a / 18 * 3.14159)}" stroke="url(#ray)" stroke-width="3"/>'
+        for a in range(0, 36))
+    return f"""<svg style="position:absolute;left:0;top:{top}px" width="{width}" height="640" viewBox="0 0 1080 640">
+<defs>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".25" stop-color="#f1c75b" stop-opacity=".45"/><stop offset="1" stop-color="#f1c75b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="#f1c75b" stop-opacity=".5"/><stop offset="1" stop-color="#f1c75b" stop-opacity="0"/></linearGradient>
+</defs>
+{flakes}
+<circle cx="700" cy="190" r="230" fill="url(#glow)"/>
+{rays}
+<path d="M700 112 L716 174 L778 190 L716 206 L700 268 L684 206 L622 190 L684 174 Z" fill="#fff8e1"/>
+<path d="M700 150 L708 182 L740 190 L708 198 L700 230 L692 198 L660 190 L692 182 Z" fill="#f1c75b"/>
+<path d="M0 560 Q260 470 520 520 T1080 500 L1080 640 L0 640 Z" fill="#0b2a20" opacity=".9"/>
+<g transform="translate(610 420)" fill="#071d16">
+ <path d="M0 110 L0 40 L90 -15 L180 40 L180 110 Z"/>
+ <rect x="70" y="55" width="40" height="55" fill="#f1c75b" opacity=".85"/>
+</g>
+<g fill="#071d16"><path d="M150 520 l40 -110 l40 110 z"/><path d="M215 515 l30 -80 l30 80 z"/><path d="M880 505 l36 -100 l36 100 z"/></g>
+</svg>"""
+
+
 def bars(n, total):
     return "".join(f'<b class="{"on" if i < n else ""}"></b>' for i in range(total))
 
@@ -95,7 +142,7 @@ def deco_html(sl, base):
 def page(n, total, theme, inner, foot=True):
     swipe = "<span>넘겨서 보기 →</span>" if n < total else ""
     f = f'<div class="foot"><span>christian.nocutnews.co.kr</span>{swipe}</div>' if foot else ""
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fontface()}{CSS}</style></head>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fontface()}{CSS}{PALETTE}</style></head>
 <body><div class="card {theme}">
 <div class="hdr"><div class="brand"><i></i>CBS 크리스천노컷뉴스</div>
 <div class="prog"><div class="bars">{bars(n, total)}</div><span>{n}/{total}</span></div></div>
@@ -116,7 +163,10 @@ def esc_path(p: Path) -> str:
 
 
 def slide_html(sl, n, total, base: Path):
-    return _slide_html(sl, n, total, base).replace("<!--DECO-->", deco_html(sl, base))
+    html = _slide_html(sl, n, total, base).replace("<!--DECO-->", deco_html(sl, base))
+    if PALETTE == PALETTES["christmas"]:  # 인라인 노랑·남색을 성탄 금색·초록으로
+        html = html.replace("#ffd23f", "#e8b84a").replace("#141c48", "#0b2a20").replace("rgba(17,24,66", "rgba(11,42,32")
+    return html
 
 
 def _slide_html(sl, n, total, base: Path):
@@ -128,6 +178,8 @@ def _slide_html(sl, n, total, base: Path):
             bg = f"""<div style="position:absolute;inset:0;background:url('{esc_path(base / photo)}') {sl.get('photo_pos', 'center 30%')}/cover"></div>
 <div style="position:absolute;inset:0;background:#1a2a8a;mix-blend-mode:color;opacity:.35"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,24,66,.85) 0%,rgba(17,24,66,.3) 18%,rgba(17,24,66,.5) 45%,#141c48 70%,#141c48 100%)"></div>"""
+        elif PALETTE == PALETTES["christmas"]:
+            bg = christmas_art()
         else:
             bg = """<svg style="position:absolute;left:0;top:190px" width="1080" height="560" viewBox="0 0 1080 560">
   <circle cx="420" cy="280" r="210" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/>
@@ -178,9 +230,10 @@ def _slide_html(sl, n, total, base: Path):
     if t == "end":
         photo = sl.get("photo")
         thumb = ""
+        art = christmas_art(top=720) if (not photo and PALETTE == PALETTES["christmas"]) else ""
         if photo and (base / photo).exists():
             thumb = f"""<div style="margin-top:56px;height:460px;border-radius:28px;overflow:hidden;background:url('{esc_path(base / photo)}') center/cover;box-shadow:0 30px 60px rgba(0,0,0,.35)"></div>"""
-        inner = f"""<div style="position:absolute;left:96px;right:96px;top:250px">
+        inner = f"""{art}<div style="position:absolute;left:96px;right:96px;top:250px">
   <h2 style="font-size:86px;line-height:1.18">{sl.get("title", "자세한 내용은<br><y>기사 원문</y>에서")}</h2>{thumb}
   <div style="margin-top:48px;display:inline-flex;align-items:center;gap:18px;background:#ffd23f;color:#141c48;border-radius:999px;padding:24px 44px;font-size:40px;font-weight:900">
     {sl.get("cta", "프로필 링크에서 기사 보기")} →</div>
@@ -215,6 +268,8 @@ def render(spec_path: Path, out_dir: Path):
     base = spec_path.parent
     slides = spec["slides"]
     total = len(slides)
+    global PALETTE
+    PALETTE = PALETTES.get(spec.get("palette", ""), "")
     k = 0
     for sl in slides:  # 번호는 text 슬라이드끼리만 01부터 (표지·발언·끝 페이지 제외)
         if sl.get("type") == "text":
