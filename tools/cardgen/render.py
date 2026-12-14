@@ -99,31 +99,22 @@ PALETTE = ""
 
 
 def christmas_art(width=1080, top=150):
-    """성탄 표지 그림: 베들레헴 별, 별빛, 언덕 위 마구간 실루엣, 눈송이."""
+    """성탄 표지 그림(담백한 평면 일러스트): 작은 별, 언덕 위 마구간과 나무 실루엣, 드문 눈송이."""
     import random
     rnd = random.Random(7)
     flakes = "".join(
-        f'<circle cx="{rnd.randint(20, 1060)}" cy="{rnd.randint(10, 600)}" r="{rnd.choice([2, 2, 3, 4])}" fill="#fff" opacity="{rnd.choice([.25, .35, .5, .7])}"/>'
-        for _ in range(70))
-    rays = "".join(
-        f'<line x1="700" y1="190" x2="{700 + 420 * __import__("math").cos(a / 18 * 3.14159)}" y2="{190 + 420 * __import__("math").sin(a / 18 * 3.14159)}" stroke="url(#ray)" stroke-width="3"/>'
-        for a in range(0, 36))
+        f'<circle cx="{rnd.randint(30, 1050)}" cy="{rnd.randint(20, 420)}" r="{rnd.choice([2, 3])}" fill="#fff" opacity=".35"/>'
+        for _ in range(22))
     return f"""<svg style="position:absolute;left:0;top:{top}px" width="{width}" height="640" viewBox="0 0 1080 640">
-<defs>
- <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".25" stop-color="#f1c75b" stop-opacity=".45"/><stop offset="1" stop-color="#f1c75b" stop-opacity="0"/></radialGradient>
- <linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="#f1c75b" stop-opacity=".5"/><stop offset="1" stop-color="#f1c75b" stop-opacity="0"/></linearGradient>
-</defs>
 {flakes}
-<circle cx="700" cy="190" r="230" fill="url(#glow)"/>
-{rays}
-<path d="M700 112 L716 174 L778 190 L716 206 L700 268 L684 206 L622 190 L684 174 Z" fill="#fff8e1"/>
-<path d="M700 150 L708 182 L740 190 L708 198 L700 230 L692 198 L660 190 L692 182 Z" fill="#f1c75b"/>
-<path d="M0 560 Q260 470 520 520 T1080 500 L1080 640 L0 640 Z" fill="#0b2a20" opacity=".9"/>
-<g transform="translate(610 420)" fill="#071d16">
- <path d="M0 110 L0 40 L90 -15 L180 40 L180 110 Z"/>
- <rect x="70" y="55" width="40" height="55" fill="#f1c75b" opacity=".85"/>
+<circle cx="700" cy="170" r="70" fill="#f1c75b" opacity=".10"/>
+<path d="M700 128 L710 160 L742 170 L710 180 L700 212 L690 180 L658 170 L690 160 Z" fill="#f1c75b"/>
+<path d="M0 540 C220 500 380 505 560 525 C760 548 900 520 1080 500 L1080 640 L0 640 Z" fill="#0e3326"/>
+<g transform="translate(615 425)" fill="#082219">
+ <path d="M0 110 L0 45 L85 0 L170 45 L170 110 Z"/>
+ <rect x="68" y="60" width="34" height="50" fill="#f1c75b" opacity=".75"/>
 </g>
-<g fill="#071d16"><path d="M150 520 l40 -110 l40 110 z"/><path d="M215 515 l30 -80 l30 80 z"/><path d="M880 505 l36 -100 l36 100 z"/></g>
+<g fill="#082219"><path d="M180 525 l34 -92 l34 92 z"/><path d="M236 522 l24 -64 l24 64 z"/><path d="M880 508 l30 -84 l30 84 z"/></g>
 </svg>"""
 
 
