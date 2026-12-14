@@ -2080,7 +2080,7 @@
     "vTuokplaSPuM": {
       "id": "vTuokplaSPuM",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:44+00:00",
       "article": {
         "title": "[새로 나온 책] 빨대나무 일기 외",
@@ -2091,12 +2091,14 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 465
+      "tg_msg_id": 465,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "v49C1Jt4DNWU": {
       "id": "v49C1Jt4DNWU",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:45+00:00",
       "article": {
         "title": "원크라이 기도회 12시간 연속 기도로 새해 맞이",
@@ -2107,12 +2109,14 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 466
+      "tg_msg_id": 466,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "v0pBbokJpZO4": {
       "id": "v0pBbokJpZO4",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:45+00:00",
       "article": {
         "title": "경기도 광주 왕성교회, 장학금 전달",
@@ -2123,12 +2127,14 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 467
+      "tg_msg_id": 467,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vcCMY_LymcoY": {
       "id": "vcCMY_LymcoY",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:46+00:00",
       "article": {
         "title": "한복협, 복음주의 단체 지도자 초청 컨퍼런스",
@@ -2139,12 +2145,14 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 468
+      "tg_msg_id": 468,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "v1l8XXUxby9Y": {
       "id": "v1l8XXUxby9Y",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:46+00:00",
       "article": {
         "title": "여의도순복음교회, 사랑나눔바자회 3억 원 모금",
@@ -2155,12 +2163,14 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 469
+      "tg_msg_id": 469,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vHsdJGo82XaI": {
       "id": "vHsdJGo82XaI",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:47+00:00",
       "article": {
         "title": "한교총 이기용 대표회장, \"사명 감당하는 한교총 될 것\"",
@@ -2171,12 +2181,14 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 470
+      "tg_msg_id": 470,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vdHK4eH2dfJc": {
       "id": "vdHK4eH2dfJc",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-14T11:32:48+00:00",
       "article": {
         "title": "[일치순례 ①] 갈라진 교회, 함께 걷다…독일에서 되새긴 교회 일치",
@@ -2187,7 +2199,9 @@
       "due": "2026-12-14T11:32:44+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 471
+      "tg_msg_id": 471,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "6621496": {
       "id": "6621496",
