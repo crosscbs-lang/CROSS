@@ -2345,6 +2345,29 @@
       ],
       "reel": null,
       "tg_msg_id": 488
+    },
+    "m8828f0f9b5": {
+      "id": "m8828f0f9b5",
+      "source": "manual",
+      "manual_folder": "2026-12-15_6621496_v2",
+      "status": "pending",
+      "created_at": "2026-12-15T00:44:58+00:00",
+      "article": {
+        "title": "[새로 나온 책] 빨대나무 일기 외",
+        "url": ""
+      },
+      "caption": "연말, 신앙과 삶을 돌아보게 하는 기독교 신간 4권 📚\n\n20대의 신앙 고민을 그린 웹툰 '빨대나무 일기', 가수 출신 이종용 목사의 삶을 담은 '바보 목사', 인생의 호랑이 앞에서 곁을 지켜 준 사람들의 이야기 '호랑이를 만나고 왔어', 비전을 다음세대를 향한 책임으로 풀어낸 '비전의 역습'을 소개합니다.\n\n👉 자세한 기사와 영상은 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 풀영상: https://youtu.be/TuokplaSPuM\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6621496\n\n#CBS #크리스천노컷뉴스 #새로나온책 #기독교신간 #빨대나무일기 #바보목사 #호랑이를만나고왔어 #비전의역습 #책추천",
+      "cards": [
+        "media/m8828f0f9b5/card_01.jpg",
+        "media/m8828f0f9b5/card_02.jpg",
+        "media/m8828f0f9b5/card_03.jpg",
+        "media/m8828f0f9b5/card_04.jpg",
+        "media/m8828f0f9b5/card_05.jpg",
+        "media/m8828f0f9b5/card_06.jpg",
+        "media/m8828f0f9b5/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 503
     }
   },
   "tg_offset": 296542041,
