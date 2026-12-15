@@ -2406,7 +2406,7 @@
     "vbBOeKD4Va7U": {
       "id": "vbBOeKD4Va7U",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-15T11:32:27+00:00",
       "article": {
         "title": "한교총, 성탄 메시지…\"인류 역사상 가장 위대한 희소식\"",
@@ -2417,12 +2417,14 @@
       "due": "2026-12-15T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 513
+      "tg_msg_id": 513,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "v7Yt5UpjFwVs": {
       "id": "v7Yt5UpjFwVs",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-15T11:32:27+00:00",
       "article": {
         "title": "\"하나님, 얼마나 힘드세요?\"…기독교 소설가 김성일 장로 아카이브전",
@@ -2433,12 +2435,14 @@
       "due": "2026-12-15T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 514
+      "tg_msg_id": 514,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "v5AvMDDJvBmo": {
       "id": "v5AvMDDJvBmo",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-15T11:32:28+00:00",
       "article": {
         "title": "[일치순례 ②] 루터 발자취 따라…종교개혁 정신, 오늘의 교회에 묻다",
@@ -2449,12 +2453,14 @@
       "due": "2026-12-15T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 515
+      "tg_msg_id": 515,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "vv7NA8q79TEk": {
       "id": "vv7NA8q79TEk",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-15T11:32:29+00:00",
       "article": {
         "title": "CBS 창사 72주년 생명존중 비전 선포…\"아무도 홀로 남겨지지 않아야\"",
@@ -2465,7 +2471,9 @@
       "due": "2026-12-15T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 516
+      "tg_msg_id": 516,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
