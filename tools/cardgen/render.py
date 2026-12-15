@@ -175,6 +175,10 @@ def _slide_html(sl, n, total, base: Path):
         if photo and sl.get("photo_box") and (base / photo).exists():
             # 사진을 위쪽 액자처럼 (신간 소개 등 가로 사진이 잘리면 안 될 때)
             bg = f"""<div style="position:absolute;left:96px;right:96px;top:190px;height:{sl.get('photo_h', 500)}px;border-radius:28px;background:url('{esc_path(base / photo)}') {sl.get('photo_pos', 'center')}/cover;box-shadow:0 30px 60px rgba(0,0,0,.4)"></div>"""
+        elif photo and (base / photo).exists() and sl.get("clear"):
+            # 푸른 필터 없이 원본 색감 그대로, 글씨 자리만 아래쪽을 검게
+            bg = f"""<div style="position:absolute;inset:0;background:url('{esc_path(base / photo)}') {sl.get('photo_pos', 'center 30%')}/cover"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.88) 78%,rgba(0,0,0,.92) 100%)"></div>"""
         elif photo and (base / photo).exists():
             bg = f"""<div style="position:absolute;inset:0;background:url('{esc_path(base / photo)}') {sl.get('photo_pos', 'center 30%')}/cover"></div>
 <div style="position:absolute;inset:0;background:#1a2a8a;mix-blend-mode:color;opacity:.35"></div>
