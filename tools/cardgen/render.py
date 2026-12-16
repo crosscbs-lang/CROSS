@@ -268,6 +268,27 @@ def _has_blank_patch(png: Path) -> bool:
     return any(im.getpixel(p) == (255, 255, 255) for p in pts)
 
 
+def tone_css(img_path: Path) -> str:
+    """표지 사진에서 어두운 중간 톤을 뽑아 남색 페이지 배경을 그 색으로 바꾼다."""
+    from PIL import Image
+    import colorsys
+    im = Image.open(img_path).convert("RGB")
+    im.thumbnail((200, 200))
+    px = [c for c in im.getdata() if 35 < (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) < 150]
+    px = px or list(im.getdata())
+    # 채도 있는 픽셀 위주로 평균 색상(hue)과 채도
+    sat = [c for c in px if colorsys.rgb_to_hsv(*(v / 255 for v in c))[1] > 0.18] or px
+    r = sum(c[0] for c in sat) / len(sat); g = sum(c[1] for c in sat) / len(sat); b = sum(c[2] for c in sat) / len(sat)
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    s = min(max(s, 0.35), 0.6)
+
+    def col(val, sat=s):
+        rr, gg, bb = colorsys.hsv_to_rgb(h, sat, val)
+        return "#%02x%02x%02x" % (round(rr * 255), round(gg * 255), round(bb * 255))
+    c0, c1, c2 = col(0.42), col(0.27), col(0.17)
+    return f".dark{{background:radial-gradient(120% 80% at 85% 0%,{c0} 0%,{c1} 40%,{c2} 100%)}}"
+
+
 def render(spec_path: Path, out_dir: Path):
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     base = spec_path.parent
@@ -275,6 +296,8 @@ def render(spec_path: Path, out_dir: Path):
     total = len(slides)
     global PALETTE
     PALETTE = PALETTES.get(spec.get("palette", ""), "")
+    if spec.get("tone_from") and (base / spec["tone_from"]).exists():  # 표지 사진에서 뽑은 색으로 남색 페이지 대체
+        PALETTE += tone_css(base / spec["tone_from"])
     k = 0
     for sl in slides:  # 번호는 text 슬라이드끼리만 01부터 (표지·발언·끝 페이지 제외)
         if sl.get("type") == "text":
