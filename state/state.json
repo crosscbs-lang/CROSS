@@ -2746,7 +2746,7 @@
       "id": "m4ac812d641",
       "source": "manual",
       "manual_folder": "2026-12-16_6622325_v4",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-16T00:08:54+00:00",
       "article": {
         "title": "\"하나님, 얼마나 힘드세요?\"…기독교 소설가 김성일 장로 아카이브전",
@@ -2766,7 +2766,16 @@
       "reel": null,
       "tg_msg_id": 589,
       "requested": "cards",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "cards": "https://www.instagram.com/p/Dg_SQCkD4rN/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1604389858377219"
+      },
+      "published_at": "2026-12-16T00:11:27+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/Dg_SQCkD4rN/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1604389858377219"
+      ]
     }
   },
   "tg_offset": 296542041,
