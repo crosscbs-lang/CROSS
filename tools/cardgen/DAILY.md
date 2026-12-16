@@ -13,6 +13,9 @@
    - 본문 사진이 없거나 부족하면(예: [새로 나온 책]) 내장 브라우저로 youtube.com/watch?v=<extra.youtube[0]> 를 열어
      광고가 끝난 뒤 video 를 canvas 에 그려 스크린샷으로 장면을 캡처한다(CBS NEWS 로고·자막 영역은 잘라낸다). text 슬라이드에 photo 사용 가능.
    - 사진은 반드시 눈으로 확인: 로고·그래픽뿐이면 cover 는 사진 없이, 그래픽은 end 썸네일로만.
+   - 표지는 영상 캡처 사진을 꽉 차게(cover 에 "clear": true, 푸른 필터 없음). 행사 참석자 사진 대신 건물·풍경·주인공 얼굴 장면.
+   - spec 최상위에 "tone_from": "<표지 사진>" 을 넣어 남색 페이지(발언·끝)를 표지 사진에서 뽑은 색으로.
+   - text 슬라이드 사진은 크게(photo_h 480 안팎, 화면 절반 느낌). 대신 본문은 짧게 2문장.
    - 기사에 없는 내용·과장 금지, 오탈자는 바로잡되 의미는 그대로.
 3. `python tools/cardgen/render.py spec.json out/` 로 렌더 → 결과 그리드를 직접 보고 넘침·잘림 확인.
 4. `manual/<YYYY-MM-DD>_<기사ID>/` 에 card_*.png, caption.txt, title.txt(기사 제목)만 넣는다.
