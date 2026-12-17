@@ -2830,7 +2830,7 @@
       "id": "md2ee5caf16",
       "source": "manual",
       "manual_folder": "2026-12-16_6622297_v4",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-16T02:37:13+00:00",
       "article": {
         "title": "[일치순례 ①] 갈라진 교회, 함께 걷다…독일에서 되새긴 교회 일치",
@@ -2849,7 +2849,16 @@
       "reel": null,
       "tg_msg_id": 614,
       "requested": "cards",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "cards": "https://www.instagram.com/p/DhB4HTDiUuv/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1605495928266612"
+      },
+      "published_at": "2026-12-17T00:20:45+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/DhB4HTDiUuv/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1605495928266612"
+      ]
     },
     "me1c227f97c": {
       "id": "me1c227f97c",
