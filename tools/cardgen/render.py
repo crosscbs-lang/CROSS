@@ -191,7 +191,7 @@ def _slide_html(sl, n, total, base: Path):
   <circle cx="660" cy="280" r="210" fill="none" stroke="rgba(255,210,63,.55)" stroke-width="2"/>
   <line x1="0" y1="280" x2="1080" y2="280" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-dasharray="14 12"/>
   <circle cx="540" cy="280" r="10" fill="#ffd23f"/></svg>"""
-        sub = f'<p style="margin-top:36px;font-size:38px;font-weight:500;color:rgba(255,255,255,.82);line-height:1.45">{sl["sub"]}</p>' if sl.get("sub") else ""
+        sub = f'<p style="margin-top:36px;font-size:{sl.get("sub_size", 38)}px;font-weight:{sl.get("sub_weight", 500)};color:rgba(255,255,255,.88);line-height:1.45">{sl["sub"]}</p>' if sl.get("sub") else ""
         kicker = f'<div style="display:inline-block;background:#ffd23f;color:#141c48;font-weight:900;font-size:30px;padding:10px 22px;border-radius:8px;margin-bottom:36px">{sl["kicker"]}</div>' if sl.get("kicker") else ""
         size = sl.get("title_size", 96)
         inner = f"""{bg}
