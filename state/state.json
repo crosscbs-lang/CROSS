@@ -3156,7 +3156,7 @@
       "id": "m72b5edfa2a",
       "source": "manual",
       "manual_folder": "2026-12-16_6622312_v6",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-17T00:13:27+00:00",
       "article": {
         "title": "[일치순례 ②] 루터 발자취 따라…종교개혁 정신, 오늘의 교회에 묻다",
@@ -3173,7 +3173,9 @@
         "media/m72b5edfa2a/card_07.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 673
+      "tg_msg_id": 673,
+      "requested": "cards",
+      "approved_by": "thread-request"
     },
     "m60d5de2cc2": {
       "id": "m60d5de2cc2",
