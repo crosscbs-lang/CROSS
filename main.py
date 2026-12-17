@@ -588,7 +588,8 @@ def _norm_title(t: str) -> str:
 
 
 def fbvideo_evening(st: dict, cfg: dict):
-    """오늘 유튜브 채널에 올라온 리포트 영상을 골라 페이스북 영상 공유 승인 요청을 보낸다 (저녁 8시 반, 승인 즉시 게시).
+    """오늘 유튜브 채널에 올라온 리포트 영상을 골라 페이스북 페이지에 바로 공유한다 (저녁 8시 반, 승인 절차 없음).
+    공유하는 링크는 그날 크리스천노컷뉴스 채널에 올라온 영상 링크뿐이다 (다른 채널·외부 링크 공유 금지).
     후보는 홈페이지 기사 목록이 아니라 유튜브 채널(RSS)에서 고른다: 홈페이지에 기사가 없는 리포트도 빠지지 않게.
     리포트 = 제목이 '[CBS 뉴스]' 로 시작하는 일반 영상 (쇼츠·'CBS뉴스 2612xx｜…외' 모음 영상 제외)."""
     if not facebook.enabled():
@@ -623,27 +624,46 @@ def fbvideo_evening(st: dict, cfg: dict):
                 or any(k in title for k in src["exclude_title_keywords"])):
             continue
         msg = f"{title}\n\n{FB_TAGS}\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!"
-        item = {"id": vid, "source": "fbvideo", "status": "pending", "created_at": NOW(),
+        # 사용자 지시(2026-12-17): 페이스북 영상 공유는 승인 없이 바로 게시
+        item = {"id": vid, "source": "fbvideo", "status": "queued", "created_at": NOW(),
                 "article": {"title": title, "url": ""}, "caption": msg,
                 "video": f"https://youtu.be/{yid}", "due": due.astimezone(timezone.utc).isoformat(timespec="seconds"),
-                "cards": [], "reel": None}
-        sent = tg.send_text(
-            f"🎬 오늘 리포트 페이스북 영상 공유 (승인 필요)\n\n{msg}\n\n{item['video']}"
-            "\n\n───\n✏️ 문구를 고치려면 이 메시지에 '답장'으로 새 문구 전체를 보내세요.",
-            reply_markup={"inline_keyboard": [[{"text": "✅ 페이스북에 게시", "callback_data": f"pub:{vid}:cards"}],
-                                              [{"text": "🗑 건너뛰기", "callback_data": f"skip:{vid}"}]]})
-        item["tg_msg_id"] = sent["message_id"]
+                "cards": [], "reel": None, "requested": "cards", "approved_by": "auto"}
         st["items"][vid] = item
         used_videos.add(yid)
         used_titles.add(_norm_title(title))
         save_state(st)
+        _publish_fbvideo(st, item)
         made += 1
-    log(f"페이스북 영상 공유 후보 {made}건 (유튜브 채널 기준)")
+    log(f"페이스북 영상 공유 {made}건 자동 게시 (유튜브 채널 기준)")
+
+
+def _yt_public_from_channel(url: str, cid: str) -> bool:
+    """영상이 지금 공개 상태이고 크리스천노컷뉴스 채널 영상인지 (비공개·삭제·다른 채널이면 공유하지 않는다)."""
+    from src import shorts
+    yid = re.sub(r".*/", "", url)
+    try:
+        r = requests.get("https://www.youtube.com/oembed", params={"url": f"https://youtu.be/{yid}", "format": "json"},
+                         headers=shorts.UA, timeout=20)
+        if r.status_code != 200:
+            return False
+        html = requests.get(f"https://www.youtube.com/watch?v={yid}", headers=shorts.UA, timeout=30).text
+        m = re.search(r'"channelId":"(UC[\w-]{22})"', html)
+        return bool(m) and m.group(1) == cid
+    except requests.RequestException:
+        return False
 
 
 def _publish_fbvideo(st: dict, item: dict):
     if datetime.fromisoformat(item["due"]) > datetime.now(timezone.utc):
         return  # 아직 밤 9시 전
+    cid = load_config().get("youtube_channel_id")
+    if cid and not _yt_public_from_channel(item["video"], cid):
+        item["status"] = "failed"
+        item["fail_reason"] = "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+        save_state(st)
+        tg.send_text(f"⚠️ 페이스북 영상 공유 건너뜀 ({item['fail_reason']})\n{item['article']['title']}\n{item['video']}")
+        return
     try:
         _, link = facebook.share_link(item["video"], item["caption"])
         item["status"] = "published"

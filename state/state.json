@@ -2875,7 +2875,7 @@
     "vxDcUj1Jkntw": {
       "id": "vxDcUj1Jkntw",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-16T11:32:27+00:00",
       "article": {
         "title": "기감 '농도 플랫폼 매칭 데이'…농촌·도시 교회 협력",
@@ -2886,12 +2886,14 @@
       "due": "2026-12-16T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 623
+      "tg_msg_id": 623,
+      "requested": "cards",
+      "approved_by": "auto"
     },
     "vudH1dn-_VLo": {
       "id": "vudH1dn-_VLo",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-16T11:32:28+00:00",
       "article": {
         "title": "[일치순례 ③] 촛불·기도로 무너진 장벽…통독 현장서 본 교회의 길",
@@ -2902,28 +2904,33 @@
       "due": "2026-12-16T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 624
+      "tg_msg_id": 624,
+      "requested": "cards",
+      "approved_by": "auto"
     },
     "vU91W84j8w9U": {
       "id": "vU91W84j8w9U",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-16T11:32:29+00:00",
       "article": {
         "title": "박진영 '첫열매들' 논란 확산…교계, '참여자제' 대응",
         "url": ""
       },
       "caption": "박진영 '첫열매들' 논란 확산…교계, '참여자제' 대응\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
-      "video": "https://youtu.be/U91W84j8w9U",
+      "video": "https://youtu.be/Zh9hxF2Pcl0",
       "due": "2026-12-16T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 625
+      "tg_msg_id": 625,
+      "requested": "cards",
+      "approved_by": "auto",
+      "note": "원본 U91W84j8w9U 비공개 전환 → 채널 재업로드본으로 교체"
     },
     "vwTNlGkbEXuk": {
       "id": "vwTNlGkbEXuk",
       "source": "fbvideo",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-16T11:32:29+00:00",
       "article": {
         "title": "사회적기업 물품이 소외이웃 성탄 선물로…나눔의 선순환 '몰래산타'",
@@ -2934,7 +2941,9 @@
       "due": "2026-12-16T11:32:26+00:00",
       "cards": [],
       "reel": null,
-      "tg_msg_id": 626
+      "tg_msg_id": 626,
+      "requested": "cards",
+      "approved_by": "auto"
     },
     "6623044": {
       "id": "6623044",
