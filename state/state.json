@@ -3062,7 +3062,7 @@
       "id": "m919bd71798",
       "source": "manual",
       "manual_folder": "2026-12-17_6622148",
-      "status": "pending",
+      "status": "skipped",
       "created_at": "2026-12-16T23:31:19+00:00",
       "article": {
         "title": "CBS 창사 72주년 생명존중 비전 선포…\"아무도 홀로 남겨지지 않아야\"",
@@ -3265,6 +3265,29 @@
         "인스타 카드뉴스: https://www.instagram.com/p/DhB4-Tfjzx5/",
         "페이스북: https://www.facebook.com/1595432592606279/posts/1605500944932777"
       ]
+    },
+    "m1eea586bfd": {
+      "id": "m1eea586bfd",
+      "source": "manual",
+      "manual_folder": "2026-12-17_6622148_v2",
+      "status": "pending",
+      "created_at": "2026-12-17T05:17:56.429193Z",
+      "article": {
+        "title": "CBS 창사 72주년 생명존중 비전 선포…\"아무도 홀로 남겨지지 않아야\"",
+        "url": ""
+      },
+      "caption": "\"아무도 홀로 남겨지지 않아야\" CBS 창사 72주년 생명존중 비전 선포 🕯️\n\n1954년 우리나라 최초 민영방송으로 설립된 CBS가 창사 72주년 감사예배에서 생명존중 비전 선포문을 발표했습니다. 뉴스와 제작 등 모든 프로그램에 생명의 소중한 가치를 담겠다고 다짐했습니다.\n\n한국기독교교회협의회와 국회자살예방포럼, 한국생명운동연대도 생명 안전망 구축에 함께하며, 생명존중 라운드테이블 등 열린 대화의 장을 마련할 계획입니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/v7NA8q79TEk\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6622148\n\n#CBS #크리스천노컷뉴스 #CBS창사72주년 #생명존중 #자살예방 #생명안전망 #방송선교 #에벤에셀",
+      "cards": [
+        "media/m919bd71798/card_01.jpg",
+        "media/m919bd71798/card_02.jpg",
+        "media/m919bd71798/card_03.jpg",
+        "media/m919bd71798/card_04.jpg",
+        "media/m919bd71798/card_05.jpg",
+        "media/m919bd71798/card_06.jpg",
+        "media/m919bd71798/card_07.jpg",
+        "media/m919bd71798/card_08.jpg"
+      ],
+      "reel": null
     }
   },
   "tg_offset": 296542041,
