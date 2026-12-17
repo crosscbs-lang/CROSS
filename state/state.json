@@ -3313,6 +3313,102 @@
       ],
       "reel": null,
       "tg_msg_id": 718
+    },
+    "vhNzlpReMmgY": {
+      "id": "vhNzlpReMmgY",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-17T11:32:32+00:00",
+      "article": {
+        "title": "[미션리포트] 90여 명 사망, 기독교 공동체 연쇄 습격…'나이지리아'",
+        "url": ""
+      },
+      "caption": "[미션리포트] 90여 명 사망, 기독교 공동체 연쇄 습격…'나이지리아'\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/hNzlpReMmgY",
+      "due": "2026-12-17T11:32:31+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-17T11:32:40+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1605983934884478"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1605983934884478"
+      ]
+    },
+    "vBQDiBNyJXlc": {
+      "id": "vBQDiBNyJXlc",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-17T11:32:41+00:00",
+      "article": {
+        "title": "기독교행정연구원 개원식",
+        "url": ""
+      },
+      "caption": "기독교행정연구원 개원식\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/BQDiBNyJXlc",
+      "due": "2026-12-17T11:32:31+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-17T11:32:48+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1605984051551133"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1605984051551133"
+      ]
+    },
+    "vrTydKIT7gbk": {
+      "id": "vrTydKIT7gbk",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-17T11:32:49+00:00",
+      "article": {
+        "title": "대한기독교서회, 이주민 문서선교 강화…\"이주민 삶 위로하며 복음 접하도록\"",
+        "url": ""
+      },
+      "caption": "대한기독교서회, 이주민 문서선교 강화…\"이주민 삶 위로하며 복음 접하도록\"\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/rTydKIT7gbk",
+      "due": "2026-12-17T11:32:31+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-17T11:32:56+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1605984188217786"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1605984188217786"
+      ]
+    },
+    "vgPHzFgbWh8M": {
+      "id": "vgPHzFgbWh8M",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-17T11:32:56+00:00",
+      "article": {
+        "title": "대법원장 탄핵 교계 입장 엇갈려…신학대도 시국선언",
+        "url": ""
+      },
+      "caption": "대법원장 탄핵 교계 입장 엇갈려…신학대도 시국선언\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/gPHzFgbWh8M",
+      "due": "2026-12-17T11:32:31+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-17T11:33:04+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1605984371551101"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1605984371551101"
+      ]
     }
   },
   "tg_offset": 296542041,
