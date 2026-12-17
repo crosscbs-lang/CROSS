@@ -3186,6 +3186,29 @@
       ],
       "reel": null,
       "tg_msg_id": 681
+    },
+    "m2a67334b43": {
+      "id": "m2a67334b43",
+      "source": "manual",
+      "manual_folder": "2026-12-17_6622881_v3",
+      "status": "pending",
+      "created_at": "2026-12-17T00:16:16+00:00",
+      "article": {
+        "title": "[일치순례 ③] 촛불·기도로 무너진 장벽…통독 현장서 본 교회의 길",
+        "url": ""
+      },
+      "caption": "촛불과 기도로 무너진 장벽, 통독 현장에서 본 교회의 길 🕯️\n\n1982년부터 매주 월요일 평화기도회를 이어온 라이프치히 니콜라이교회. 1989년 10월 9일 기도회를 마친 시민 약 7만 명이 촛불을 들고 비폭력을 외쳤고, 평화혁명은 베를린 장벽 개방과 독일 통일로 이어졌습니다.\n\n독일 일치순례 마지막 여정에서 순례단은 한반도의 평화와 교회 일치를 위해 함께 기도하며, 분단된 한국교회가 걸어가야 할 평화의 길을 되새겼습니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/udH1dn-_VLo\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6622881\n\n#CBS #크리스천노컷뉴스 #일치순례 #니콜라이교회 #라이프치히 #평화기도회 #독일통일 #한반도평화",
+      "cards": [
+        "media/m2a67334b43/card_01.jpg",
+        "media/m2a67334b43/card_02.jpg",
+        "media/m2a67334b43/card_03.jpg",
+        "media/m2a67334b43/card_04.jpg",
+        "media/m2a67334b43/card_05.jpg",
+        "media/m2a67334b43/card_06.jpg",
+        "media/m2a67334b43/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 689
     }
   },
   "tg_offset": 296542041,
