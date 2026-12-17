@@ -3409,6 +3409,23 @@
       "links": [
         "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1605984371551101"
       ]
+    },
+    "sMBX67Byg538": {
+      "id": "sMBX67Byg538",
+      "source": "short",
+      "status": "awaiting_video",
+      "created_at": "2026-12-17T12:31:19+00:00",
+      "article": {
+        "title": "대법원장 탄핵 교계 입장 엇갈려…신학대도 시국선언",
+        "url": "https://youtube.com/shorts/MBX67Byg538"
+      },
+      "caption": "대법원장 탄핵 교계 입장 엇갈려…신학대도 시국선언\n\n[CBS 뉴스] 대법원장 탄핵 교계 입장 엇갈려…신학대도 시국선언\n조희대 대법원장 탄핵소추를 둘러싸고\n한국교회 주요 교단과 목회자 단체 등\n교계에서 서로 다른 목소리가 나오고 있습니다.\n대학가에선 탄핵 반대 시국선언이 잇따르는 가운데,\n주요 교단 신학교 학생회들도\n비판의 목소리를 높이고 있습니다.\n\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회 #쇼츠",
+      "cards": [],
+      "reel": null,
+      "requested": "reel",
+      "ask_msg_id": 723,
+      "tg_msg_id": 724,
+      "auto_fail": "DownloadError('ERROR: [youtube] MBX67Byg538: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github."
     }
   },
   "tg_offset": 296542041,
@@ -3431,6 +3448,7 @@
     "m9NrShs2azo",
     "ky2OyVt0zCI",
     "Z1FV_A3jIAA",
-    "t7nTZ8Rz_bE"
+    "t7nTZ8Rz_bE",
+    "MBX67Byg538"
   ]
 }
