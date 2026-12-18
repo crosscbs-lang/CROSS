@@ -3527,6 +3527,32 @@
       ],
       "reel": null,
       "tg_msg_id": 744
+    },
+    "m5ca7066336": {
+      "id": "m5ca7066336",
+      "source": "manual",
+      "manual_folder": "2026-12-18_6623558_v2",
+      "status": "pending",
+      "created_at": "2026-12-18T05:43:22+00:00",
+      "article": {
+        "title": "대법원장 탄핵 교계 입장 엇갈려…신학대도 시국선언",
+        "url": ""
+      },
+      "caption": "대법원장 탄핵소추, 엇갈린 교계…신학대도 시국선언 ⚖️\n\n헌정사상 첫 대법원장 탄핵심판을 앞두고 교계의 시각이 엇갈리고 있습니다. 대한예수교장로회 합동총회는 탄핵에 단호히 반대한다며 탄핵소추 철회를 촉구한 반면, 한국기독교장로회와 전국목회자정의평화협의회는 사법부와 국회의 책임 규명을 요구했습니다.\n\n총신대·장로회신학대·감리교신학대·서울신학대 총학생회도 삼권분립과 사법부 독립을 우려하는 시국선언문을 발표했지만, 캠퍼스에서 만난 학생들의 생각에는 온도 차가 있었습니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/gPHzFgbWh8M\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6623558\n\n#CBS #크리스천노컷뉴스 #대법원장탄핵 #시국선언 #신학대 #한국기독교장로회 #예장합동 #삼권분립 #한국교회",
+      "cards": [
+        "media/m5ca7066336/card_01.jpg",
+        "media/m5ca7066336/card_02.jpg",
+        "media/m5ca7066336/card_03.jpg",
+        "media/m5ca7066336/card_04.jpg",
+        "media/m5ca7066336/card_05.jpg",
+        "media/m5ca7066336/card_06.jpg",
+        "media/m5ca7066336/card_07.jpg",
+        "media/m5ca7066336/card_08.jpg",
+        "media/m5ca7066336/card_09.jpg",
+        "media/m5ca7066336/card_10.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 755
     }
   },
   "tg_offset": 296542041,
