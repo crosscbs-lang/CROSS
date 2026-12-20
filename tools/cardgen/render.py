@@ -16,6 +16,7 @@ spec.json 예시:
      "photo": "photo.jpg"}
   ]
 }
+다른 디자인: 최상위에 "style": "magazine" | "poster" (styles.py 참고).
 태그: <y>노란 글자</y>, <hl>노란 밑줄 강조</hl>, <b>굵게</b>, <br> 줄바꿈.
 본문이 넘치면 글자 크기를 자동으로 줄인다. photo 경로는 spec.json 기준 상대경로.
 """
@@ -306,8 +307,13 @@ def render(spec_path: Path, out_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
     outs = []
+    style = spec.get("style")
+    if style:
+        sys.path.insert(0, str(HERE))
+        import styles
+        draw = styles.STYLES[style]
     for i, sl in enumerate(slides, 1):
-        html = slide_html(sl, i, total, base)
+        html = draw(sl, i, total, base) if style else slide_html(sl, i, total, base)
         hp = tmp / f"s{i:02d}.html"
         hp.write_text(html, encoding="utf-8")
         png = out_dir / f"card_{i:02d}.png"
