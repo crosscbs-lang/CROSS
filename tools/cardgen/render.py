@@ -16,7 +16,7 @@ spec.json 예시:
      "photo": "photo.jpg"}
   ]
 }
-다른 디자인: 최상위에 "style": "magazine" | "poster" (styles.py 참고).
+다른 디자인: 최상위에 "style": "magazine" | "poster" (styles.py 참고). "light_bg": "#eef2f8" 로 밝은 페이지 배경색 변경.
 태그: <y>노란 글자</y>, <hl>노란 밑줄 강조</hl>, <b>굵게</b>, <br> 줄바꿈.
 본문이 넘치면 글자 크기를 자동으로 줄인다. photo 경로는 spec.json 기준 상대경로.
 """
@@ -299,6 +299,8 @@ def render(spec_path: Path, out_dir: Path):
     PALETTE = PALETTES.get(spec.get("palette", ""), "")
     if spec.get("tone_from") and (base / spec["tone_from"]).exists():  # 표지 사진에서 뽑은 색으로 남색 페이지 대체
         PALETTE += tone_css(base / spec["tone_from"])
+    if spec.get("light_bg"):  # 밝은 페이지 배경색 (기본 베이지 대신)
+        PALETTE += ".light{background:%s}" % spec["light_bg"]
     k = 0
     for sl in slides:  # 번호는 text 슬라이드끼리만 01부터 (표지·발언·끝 페이지 제외)
         if sl.get("type") == "text":
