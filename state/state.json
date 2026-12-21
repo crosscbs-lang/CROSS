@@ -4347,7 +4347,7 @@
       "id": "m2e14da9944",
       "source": "manual",
       "manual_folder": "2026-12-21_6624264_v5",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-21T09:47:58+00:00",
       "article": {
         "title": "예장합동, 정동수 씨 상대 소송 1심 승소",
@@ -4362,7 +4362,9 @@
         "media/m2e14da9944/card_05.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 965
+      "tg_msg_id": 965,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
