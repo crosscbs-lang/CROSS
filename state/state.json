@@ -4518,6 +4518,23 @@
       "links": [
         "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1610139697802235"
       ]
+    },
+    "svvLu7zzoSxU": {
+      "id": "svvLu7zzoSxU",
+      "source": "short",
+      "status": "awaiting_video",
+      "created_at": "2026-12-21T12:08:53+00:00",
+      "article": {
+        "title": "쪽방촌에 전한 아기 예수의 사랑...'희망박스' 선물",
+        "url": "https://youtube.com/shorts/vvLu7zzoSxU"
+      },
+      "caption": "쪽방촌에 전한 아기 예수의 사랑...'희망박스' 선물\n\n[CBS 뉴스] 쪽방촌에 전한 아기 예수의 사랑...'희망박스' 선물\n성탄절을 앞두고\n여의도순복음교회와\n기독NGO 굿피플, 구세군 한국군국이\n쪽방촌 이웃들을 찾아\n평화의 왕으로 오신 아기 예수의 사랑을 전했습니다.\n온기 가득한 희망박스를 전달 받은 쪽방촌 주민들은\n해마다 잊지 않고 찾아와 준 이들에게\n감사의 마음을 전했습니다.\n\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회 #쇼츠",
+      "cards": [],
+      "reel": null,
+      "requested": "reel",
+      "ask_msg_id": 973,
+      "tg_msg_id": 974,
+      "auto_fail": "DownloadError('ERROR: [youtube] vvLu7zzoSxU: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github."
     }
   },
   "tg_offset": 296542041,
@@ -4541,6 +4558,7 @@
     "ky2OyVt0zCI",
     "Z1FV_A3jIAA",
     "t7nTZ8Rz_bE",
-    "MBX67Byg538"
+    "MBX67Byg538",
+    "vvLu7zzoSxU"
   ]
 }
