@@ -4241,6 +4241,30 @@
       ],
       "reel": null,
       "tg_msg_id": 928
+    },
+    "mc01267be7f": {
+      "id": "mc01267be7f",
+      "source": "manual",
+      "manual_folder": "2026-12-20_6624391_v4",
+      "status": "pending",
+      "created_at": "2026-12-21T07:19:10+00:00",
+      "article": {
+        "title": "성탄의 참 의미 전하다…생명나눔 산타·연탄은행 따뜻한 밥상",
+        "url": ""
+      },
+      "caption": "상의 벗은 산타들 명동에…연탄은행은 어르신들과 성탄 밥상 🎅\n\n서울 명동 거리에 장기기증을 알리는 산타 21명이 나타났습니다. 국내 장기이식 대기 환자는 5만 5천여 명이지만, 장기기증 희망등록자는 국민의 3.9%에 그칩니다.\n\n밥상공동체 연탄은행은 지역 어르신들과 성탄예배를 드리고 따뜻한 식사와 선물을 나눴습니다. 허기복 목사는 가진 것이 없다고 낙심하지 말고 감사와 기쁨을 잃지 말자고 권면했습니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/ywEIEQrDFJc\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6624391\n\n#CBS #크리스천노컷뉴스 #성탄절 #장기기증 #생명나눔 #나인퍼레이드 #연탄은행 #밥상공동체 #한국교회",
+      "cards": [
+        "media/mc01267be7f/card_01.jpg",
+        "media/mc01267be7f/card_02.jpg",
+        "media/mc01267be7f/card_03.jpg",
+        "media/mc01267be7f/card_04.jpg",
+        "media/mc01267be7f/card_05.jpg",
+        "media/mc01267be7f/card_06.jpg",
+        "media/mc01267be7f/card_07.jpg",
+        "media/mc01267be7f/card_08.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 937
     }
   },
   "tg_offset": 296542041,
