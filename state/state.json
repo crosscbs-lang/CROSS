@@ -4693,6 +4693,23 @@
       "ask_msg_id": 995,
       "tg_msg_id": 996,
       "auto_fail": "DownloadError('ERROR: [youtube] aHXptf2yZNY: Video unavailable. This content isn’t available.')"
+    },
+    "srcGdv4BAdFw": {
+      "id": "srcGdv4BAdFw",
+      "source": "short",
+      "status": "awaiting_video",
+      "created_at": "2026-12-22T11:49:39+00:00",
+      "article": {
+        "title": "예장 통합, 투명성 확대 '통합적 선교 재정' 플랫폼 구축",
+        "url": "https://youtube.com/shorts/rcGdv4BAdFw"
+      },
+      "caption": "예장 통합, 투명성 확대 '통합적 선교 재정' 플랫폼 구축\n\n[CBS 뉴스] 예장 통합, 투명성 확대 '통합적 선교 재정' 플랫폼 구축\n대한예수교장로회 통합총회가\n세법 시행령 개정에 발맞춰\n투명하고 지속가능한\n선교 재정 플랫폼 구축에 나섰습니다.\n선교지의 특수성으로 개별 후원만으로\n감당하기 어려운 부분은\n총회 차원의 공동기금으로 대응한다는 계획입니다.\n\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회 #쇼츠",
+      "cards": [],
+      "reel": null,
+      "requested": "reel",
+      "ask_msg_id": 997,
+      "tg_msg_id": 998,
+      "auto_fail": "DownloadError('ERROR: [youtube] rcGdv4BAdFw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github."
     }
   },
   "tg_offset": 296542041,
@@ -4718,6 +4735,7 @@
     "t7nTZ8Rz_bE",
     "MBX67Byg538",
     "vvLu7zzoSxU",
-    "aHXptf2yZNY"
+    "aHXptf2yZNY",
+    "rcGdv4BAdFw"
   ]
 }
