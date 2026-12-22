@@ -238,10 +238,10 @@ def _slide_html(sl, n, total, base: Path):
         thumb = ""
         art = christmas_art(top=720) if (not photo and PALETTE == PALETTES["christmas"]) else ""
         if photo and (base / photo).exists():
-            thumb = f"""<div style="margin-top:{44 if sl.get('sub') else 56}px;height:{380 if sl.get('sub') else 460}px;border-radius:28px;overflow:hidden;background:url('{esc_path(base / photo)}') center/cover;box-shadow:0 30px 60px rgba(0,0,0,.35)"></div>"""
-        sub = f'<div style="margin-top:30px;font-size:40px;line-height:1.5;font-weight:500;opacity:.88">{sl["sub"]}</div>' if sl.get("sub") else ""
+            thumb = f"""<div style="margin-top:{44 if sl.get('sub') else 56}px;height:{340 if sl.get('sub') else 460}px;border-radius:28px;overflow:hidden;background:url('{esc_path(base / photo)}') center/cover;box-shadow:0 30px 60px rgba(0,0,0,.35)"></div>"""
+        sub = f'<div style="margin-top:30px;font-size:{sl.get("sub_size", 40)}px;line-height:1.45;font-weight:700;color:rgba(255,255,255,.92)">{sl["sub"]}</div>' if sl.get("sub") else ""
         inner = f"""{art}<div style="position:absolute;left:96px;right:96px;top:250px">
-  <h2 style="font-size:86px;line-height:1.18">{sl.get("title", "자세한 내용은<br><y>기사 원문</y>에서")}</h2>{sub}{thumb}
+  <h2 style="font-size:{sl.get('title_size', 86)}px;line-height:1.2">{sl.get("title", "자세한 내용은<br><y>기사 원문</y>에서")}</h2>{sub}{thumb}
   <div style="margin-top:48px;display:inline-flex;align-items:center;gap:18px;background:#ffd23f;color:#141c48;border-radius:999px;padding:24px 44px;font-size:40px;font-weight:900">
     {sl.get("cta", "프로필 링크에서 기사 보기")} →</div>
 </div>"""
