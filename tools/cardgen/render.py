@@ -54,7 +54,7 @@ body{font-family:'Pretendard',sans-serif;letter-spacing:-0.02em;word-break:keep-
 .light{background:#f5f3ee;color:#141c48}
 .hdr{position:absolute;top:80px;left:96px;right:96px;display:flex;align-items:center;justify-content:space-between;z-index:5}
 .brand{display:flex;align-items:center;gap:14px;font-weight:900;font-size:30px;letter-spacing:-0.01em}
-.brand i{width:34px;height:34px;border-radius:50%;background:#ffd23f;display:block}
+.brand i{display:none}
 .prog{display:flex;align-items:center;gap:16px;font-weight:700;font-size:24px;opacity:.9}
 .bars{display:flex;gap:6px}
 .bars b{width:22px;height:6px;border-radius:3px;background:currentColor;opacity:.2}
