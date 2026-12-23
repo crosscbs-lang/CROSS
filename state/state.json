@@ -4858,7 +4858,7 @@
       "id": "m245db26787",
       "source": "manual",
       "manual_folder": "2026-12-22_6625049_v3",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-23T01:46:57+00:00",
       "article": {
         "title": "[새로 나온 책] 거룩한 밤과 작은 별: 크리스마스 이야기 외",
@@ -4875,7 +4875,16 @@
       "reel": null,
       "tg_msg_id": 1036,
       "requested": "cards",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "cards": "https://www.instagram.com/p/DhR6DWDDJLt/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1612040197612185"
+      },
+      "published_at": "2026-12-23T05:45:24+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/DhR6DWDDJLt/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1612040197612185"
+      ]
     },
     "mab2b98a345": {
       "id": "mab2b98a345",
