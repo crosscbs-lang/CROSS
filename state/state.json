@@ -5513,7 +5513,7 @@
       "id": "mdeeaa52f9e",
       "source": "manual",
       "manual_folder": "2026-12-23_6625826_v10",
-      "status": "pending",
+      "status": "queued",
       "created_at": "2026-12-23T10:16:10+00:00",
       "article": {
         "title": "칼빈대 채용·재단 자금 의혹…경찰 수사 착수",
@@ -5529,7 +5529,9 @@
         "media/mdeeaa52f9e/card_06.jpg"
       ],
       "reel": null,
-      "tg_msg_id": 1243
+      "tg_msg_id": 1243,
+      "requested": "cards",
+      "approved_by": "thread-request"
     }
   },
   "tg_offset": 296542041,
