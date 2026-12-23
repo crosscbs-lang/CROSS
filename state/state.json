@@ -5513,7 +5513,7 @@
       "id": "mdeeaa52f9e",
       "source": "manual",
       "manual_folder": "2026-12-23_6625826_v10",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-23T10:16:10+00:00",
       "article": {
         "title": "칼빈대 채용·재단 자금 의혹…경찰 수사 착수",
@@ -5531,7 +5531,16 @@
       "reel": null,
       "tg_msg_id": 1243,
       "requested": "cards",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "cards": "https://www.instagram.com/p/DhSaDMJkoEj/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1612243377591867"
+      },
+      "published_at": "2026-12-23T10:25:05+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/DhSaDMJkoEj/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1612243377591867"
+      ]
     }
   },
   "tg_offset": 296542041,
