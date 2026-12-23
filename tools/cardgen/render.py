@@ -72,8 +72,8 @@ y{color:#ffd23f}
 .body b{font-weight:900;color:#141c48}
 .dark .body p{color:rgba(255,255,255,.85)}
 .dark .body b{color:#fff}
-.content{position:absolute;left:96px;right:96px;top:220px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
-.foot{position:absolute;left:96px;right:96px;bottom:80px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:500;opacity:.55}
+.content{position:absolute;left:96px;right:96px;top:200px;bottom:220px;display:flex;flex-direction:column;justify-content:center}
+.foot{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:500;opacity:.55}
 .stats{display:flex;gap:20px;margin-top:44px}
 .stat{flex:1;background:#141c48;color:#fff;border-radius:20px;padding:26px 28px}
 .stat .v{font-size:48px;font-weight:900;color:#ffd23f;letter-spacing:-0.02em}
@@ -149,7 +149,7 @@ def page(n, total, theme, inner, foot=True):
 <script>
 // 본문이 영역을 넘치면 글자 크기를 줄인다
 (function(){{const c=document.querySelector('.content');if(!c)return;let fs=40;
- const over=()=>c.scrollHeight>c.clientHeight+2;
+ const over=()=>Math.max(c.scrollHeight,(c.firstElementChild||c).offsetHeight)>c.clientHeight+2;
  while(over()&&fs>30){{fs-=2;c.style.setProperty('--fs',fs+'px');}}
  let h=document.querySelector('.content h2');let hs=76;
  while(over()&&h&&hs>56){{hs-=4;h.style.fontSize=hs+'px';}}
