@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
-from PIL import Image
+from PIL import Image, ImageChops
 
 from src import facebook, instagram, telegram_bot as tg
 from src.common import MEDIA_DIR, ROOT, env, load_config, load_state, log, save_state
@@ -701,6 +701,27 @@ def fb_video_message(caption: str, title: str = "") -> str:
     return f"{head}\n\n" + (tags[-1] + "\n\n" if tags else "") + "👉 팔로우하고 더 많은 교계 소식 받아보세요!"
 
 
+def _manual_stale(item: dict) -> str:
+    """승인 요청 뒤 manual 폴더 이미지가 바뀌었으면(덮어쓰기 수정) 이전 복사본이 게시되지 않게 막는다."""
+    if item.get("source") != "manual" or not item.get("manual_folder"):
+        return ""
+    folder = MANUAL_DIR / item["manual_folder"]
+    if not folder.is_dir():
+        return ""
+    imgs = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMG_EXT)
+    if len(imgs) != len(item.get("cards") or []):
+        return "승인 요청 이후 카드 장수가 바뀌었습니다. 새 _vN 폴더로 다시 올려 주세요."
+    for src, snap in zip(imgs, item["cards"]):
+        a = Image.open(src).convert("RGB")
+        b = Image.open(ROOT / snap).convert("RGB")
+        if a.size != b.size:
+            return f"승인 요청 이후 {src.name} 가 바뀌었습니다. 새 _vN 폴더로 다시 올려 주세요."
+        diff = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 40 else 0)
+        if diff.getbbox() and sum(diff.histogram()[255:]) > a.size[0] * a.size[1] // 500:
+            return f"승인 요청 이후 {src.name} 가 수정됐습니다(게시 복사본과 다름). 새 _vN 폴더로 다시 올려 주세요."
+    return ""
+
+
 def publish_queued(st: dict):
     """게시 대상별로 완료 여부를 기록해, 일부만 실패해도 이미 올라간 곳에 중복 게시하지 않는다."""
     for item in st["items"].values():
@@ -710,6 +731,17 @@ def publish_queued(st: dict):
             _publish_fbvideo(st, item)
             continue
         what = item.get("requested", "cards")
+        stale = _manual_stale(item)
+        if stale:
+            item["status"] = "failed"
+            item["error"] = stale
+            log(f"{item['id']}: {stale}")
+            try:
+                tg.send_text(f"⚠️ {item.get('manual_folder')}: {stale}")
+            except Exception:  # noqa: BLE001
+                pass
+            save_state(st)
+            continue
         card_urls = [public_url(ROOT / p) for p in item["cards"]]
         reel_url = public_url(ROOT / item["reel"]) if item.get("reel") else None
         need = card_urls[:1] + ([reel_url] if what in ("reel", "both") and reel_url else [])
