@@ -97,6 +97,7 @@ hl{background:linear-gradient(transparent 58%,#f3d27a 58%,#f3d27a 92%,transparen
 """,
 }
 PALETTE = ""
+ACCENT = None  # spec "accent": {"main": 노랑 대체색, "deep": 밝은 페이지 글씨색, "soft": 밑줄 강조색, "on": 버튼 글씨색}
 
 
 def christmas_art(width=1080, top=150):
@@ -165,6 +166,12 @@ def slide_html(sl, n, total, base: Path):
     html = _slide_html(sl, n, total, base).replace("<!--DECO-->", deco_html(sl, base))
     if PALETTE == PALETTES["christmas"]:  # 인라인 노랑·남색을 성탄 금색·초록으로
         html = html.replace("#ffd23f", "#e8b84a").replace("#141c48", "#0b2a20").replace("rgba(17,24,66", "rgba(11,42,32")
+    if ACCENT:  # 노란 강조색 전체를 다른 색으로 (예: 성탄 버건디)
+        a = ACCENT
+        html = html.replace("#ffd23f 58%,#ffd23f 92%", f"{a['soft']} 58%,{a['soft']} 92%")
+        html = html.replace("background:#ffd23f;color:#141c48", f"background:{a['main']};color:{a.get('on', '#fff')}")
+        html = html.replace("#ffd23f", a["main"]).replace("#c9a100", a["deep"]).replace("#b88f00", a["deep"])
+        html = html.replace("rgba(255,210,63", "rgba(%d,%d,%d" % tuple(int(a["main"][i:i + 2], 16) for i in (1, 3, 5)))
     return html
 
 
@@ -314,8 +321,9 @@ def render(spec_path: Path, out_dir: Path):
     base = spec_path.parent
     slides = spec["slides"]
     total = len(slides)
-    global PALETTE
+    global PALETTE, ACCENT
     PALETTE = PALETTES.get(spec.get("palette", ""), "")
+    ACCENT = spec.get("accent")
     if spec.get("tone_from") and (base / spec["tone_from"]).exists():  # 표지 사진에서 뽑은 색으로 남색 페이지 대체
         PALETTE += tone_css(base / spec["tone_from"])
     if spec.get("light_bg"):  # 밝은 페이지 배경색 (기본 베이지 대신)
