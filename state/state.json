@@ -5390,7 +5390,7 @@
       "id": "ma5fe640d07",
       "source": "manual",
       "manual_folder": "2026-12-20_6624393_v8",
-      "status": "queued",
+      "status": "published",
       "created_at": "2026-12-23T09:45:27+00:00",
       "article": {
         "title": "사회적기업 물품이 소외이웃 성탄 선물로…나눔의 선순환 '몰래산타'",
@@ -5410,7 +5410,16 @@
       "reel": null,
       "tg_msg_id": 1207,
       "requested": "cards",
-      "approved_by": "thread-request"
+      "approved_by": "thread-request",
+      "done": {
+        "cards": "https://www.instagram.com/p/DhSWAtLmVpl/",
+        "facebook": "https://www.facebook.com/1595432592606279/posts/1612218407594364"
+      },
+      "published_at": "2026-12-23T09:49:49+00:00",
+      "links": [
+        "인스타 카드뉴스: https://www.instagram.com/p/DhSWAtLmVpl/",
+        "페이스북: https://www.facebook.com/1595432592606279/posts/1612218407594364"
+      ]
     }
   },
   "tg_offset": 296542041,
