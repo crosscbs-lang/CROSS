@@ -5737,6 +5737,53 @@
         }
       },
       "cards": []
+    },
+    "m94c3d3dd54": {
+      "id": "m94c3d3dd54",
+      "source": "manual",
+      "manual_folder": "2026-12-24_6626488",
+      "status": "pending",
+      "created_at": "2026-12-23T23:36:47+00:00",
+      "article": {
+        "title": "[2026 교계 결산] ① '정교유착' 법정에 선 신천지·통일교",
+        "url": ""
+      },
+      "caption": "⚖️ 2026 한국교회 결산 ① '정교유착' 법정에 선 신천지·통일교\n\n검경합동수사본부는 8개월 수사 끝에 국민의힘 당원 가입 강요 등의 혐의로 신천지 이만희 교주를, 불법 정치자금 살포 혐의로 통일교 한학자 총재를 재판에 넘겼습니다. 신천지 신도 최소 6만 명이 국민의힘 책임당원으로 가입한 사실도 드러났습니다.\n\n한 총재는 2심에서 징역 13년을 구형받았고, 이 교주는 불구속 상태로 재판을 받고 있습니다. 종교단체가 조직력으로 정당 의사결정에 영향을 미치려 한 '정교유착' 범죄의 실체가 확인된 첫 사례입니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/RHUVZzoMm2k\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6626488\n\n#CBS #크리스천노컷뉴스 #2026결산 #정교유착 #신천지 #통일교 #정교분리 #한국교회 #교계뉴스 #이단",
+      "cards": [
+        "media/m94c3d3dd54/card_01.jpg",
+        "media/m94c3d3dd54/card_02.jpg",
+        "media/m94c3d3dd54/card_03.jpg",
+        "media/m94c3d3dd54/card_04.jpg",
+        "media/m94c3d3dd54/card_05.jpg",
+        "media/m94c3d3dd54/card_06.jpg",
+        "media/m94c3d3dd54/card_07.jpg",
+        "media/m94c3d3dd54/card_08.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 1266
+    },
+    "m7f5c092784": {
+      "id": "m7f5c092784",
+      "source": "manual",
+      "manual_folder": "2026-12-24_6626524",
+      "status": "pending",
+      "created_at": "2026-12-23T23:36:51+00:00",
+      "article": {
+        "title": "[2026 한국교회 결산2] 글리온 40주년, 세계 교회가 되새긴 평화의 약속",
+        "url": ""
+      },
+      "caption": "🕊️ 2026 한국교회 결산 ② 글리온 40주년, 세계 교회가 되새긴 평화의 약속\n\n1986년 남북 교회가 스위스 글리온에서 처음 만난 지 40년. 지난 9월 열린 '2026 세계 에큐메니칼 평화대회'에서 세계 교회 지도자들은 구조까지 바꾸는 '정의로운 평화'를 강조하고, 서울 평화선언문을 통해 무력시위 중단과 남북 대화 재개, 평화협정 체결을 촉구했습니다.\n\n한국기독교교회협의회는 평화교육과 분쟁지역 연대 등 후속 실천 과제를 점검하고 있습니다. 88선언 40주년을 앞둔 한국교회가 선언을 넘어 실질적인 평화의 디딤돌을 놓을 수 있을지 주목됩니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/rTVazNd8HfI\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6626524\n\n#CBS #크리스천노컷뉴스 #2026결산 #글리온 #평화대회 #정의로운평화 #한반도평화 #NCCK #WCC #한국교회",
+      "cards": [
+        "media/m7f5c092784/card_01.jpg",
+        "media/m7f5c092784/card_02.jpg",
+        "media/m7f5c092784/card_03.jpg",
+        "media/m7f5c092784/card_04.jpg",
+        "media/m7f5c092784/card_05.jpg",
+        "media/m7f5c092784/card_06.jpg",
+        "media/m7f5c092784/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 1274
     }
   },
   "tg_offset": 296542041,
