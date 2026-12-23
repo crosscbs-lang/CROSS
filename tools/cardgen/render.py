@@ -235,14 +235,14 @@ def _slide_html(sl, n, total, base: Path):
 
     if t == "end":
         # 2026-12-23 사용자 확정: 마지막 장 = 인스타 소개 문구 + "가장 정확한 교계 뉴스", 사진 없음
-        sl = {"title": "소외된 이웃을 살피고<br>교회 개혁에 힘씁니다", "title_size": 68, "sub_size": 52,
+        sl = {"title": "소외 이웃을 살피고<br>교회 개혁에 힘씁니다", "title_size": 46, "sub_size": 72,
               "sub": "<y>가장 정확한 교계 뉴스</y>,<br>CBS 크리스천노컷뉴스", **sl}
         photo = sl.get("photo") if sl.get("keep_photo") else None
         thumb = ""
         art = christmas_art(top=720) if (not photo and PALETTE == PALETTES["christmas"]) else ""
         if photo and (base / photo).exists():
             thumb = f"""<div style="margin-top:{44 if sl.get('sub') else 56}px;height:{340 if sl.get('sub') else 460}px;border-radius:28px;overflow:hidden;background:url('{esc_path(base / photo)}') center/cover;box-shadow:0 30px 60px rgba(0,0,0,.35)"></div>"""
-        sub = f'<div style="margin-top:30px;font-size:{sl.get("sub_size", 40)}px;line-height:1.45;font-weight:700;color:rgba(255,255,255,.92)">{sl["sub"]}</div>' if sl.get("sub") else ""
+        sub = f'<div style="margin-top:30px;font-size:{sl.get("sub_size", 40)}px;line-height:1.2;font-weight:900;letter-spacing:-0.035em;color:#fff">{sl["sub"]}</div>' if sl.get("sub") else ""
         inner = f"""{art}<div style="position:absolute;left:96px;right:96px;top:250px">
   <h2 style="font-size:{sl.get('title_size', 86)}px;line-height:1.2">{sl.get("title", "자세한 내용은<br><y>기사 원문</y>에서")}</h2>{sub}{thumb}
   <div style="margin-top:48px;display:inline-flex;align-items:center;gap:18px;background:#ffd23f;color:#141c48;border-radius:999px;padding:24px 44px;font-size:40px;font-weight:900">
