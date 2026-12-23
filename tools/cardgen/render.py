@@ -234,9 +234,9 @@ def _slide_html(sl, n, total, base: Path):
         return page(n, total, "dark", inner, foot=False)
 
     if t == "end":
-        # 2026-12-21 사용자 확정: 마지막 장 기본 문구·사진 없음
-        sl = {"title": "한국교회의<br>오늘을 기록합니다", "title_size": 68, "sub_size": 52,
-              "sub": "<y>가장 정확한 교계 소식</y>,<br>CBS 크리스천노컷뉴스에서<br>받아보세요", **sl}
+        # 2026-12-23 사용자 확정: 마지막 장 = 인스타 소개 문구 + "가장 정확한 교계 뉴스", 사진 없음
+        sl = {"title": "소외된 이웃을 살피고<br>교회 개혁에 힘씁니다", "title_size": 68, "sub_size": 52,
+              "sub": "<y>가장 정확한 교계 뉴스</y>,<br>CBS 크리스천노컷뉴스", **sl}
         photo = sl.get("photo") if sl.get("keep_photo") else None
         thumb = ""
         art = christmas_art(top=720) if (not photo and PALETTE == PALETTES["christmas"]) else ""
