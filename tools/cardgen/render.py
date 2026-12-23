@@ -202,7 +202,14 @@ def _slide_html(sl, n, total, base: Path):
             rule_title = '<div style="width:120px;height:8px;background:#d4202c;border-radius:4px;margin-top:34px"></div>'
         elif isinstance(r, dict):
             x = "0" if r.get("full", True) else "96px"
-            rule = f'<div style="position:absolute;left:{x};right:{x};top:{r.get("top", 640)}px;height:{r.get("h", 8)}px;background:{r.get("color", "#d4202c")}"></div>'
+            top, h, col = r.get("top", 640), r.get("h", 8), r.get("color", "#d4202c")
+            st = r.get("style", "line")
+            if st == "ribbon":  # 붉은 리본 + 위아래 가는 금색선 (빈티지 성탄 카드)
+                rule = f'<div style="position:absolute;left:{x};right:{x};top:{top}px;height:{h}px;background:{col};box-shadow:0 -10px 0 -6px #d9b45a,0 10px 0 -6px #d9b45a"></div>'
+            elif st == "tri":  # 빨강-초록-빨강 성탄 스트라이프
+                rule = f'<div style="position:absolute;left:{x};right:{x};top:{top}px;height:{h}px;background:linear-gradient(180deg,{col} 0 38%,#1f6b3a 38% 62%,{col} 62% 100%)"></div>'
+            else:
+                rule = f'<div style="position:absolute;left:{x};right:{x};top:{top}px;height:{h}px;background:{col}"></div>'
         inner = f"""{bg}{rule}
 <div style="position:absolute;left:96px;right:96px;bottom:170px">{kicker}
   <h1 style="font-weight:900;font-size:{size}px;line-height:1.17;letter-spacing:-0.045em;text-shadow:0 4px 30px rgba(0,0,0,.3)">{sl["title"]}</h1>{rule_title}{sub}
