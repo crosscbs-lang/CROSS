@@ -195,9 +195,17 @@ def _slide_html(sl, n, total, base: Path):
         sub = f'<p style="margin-top:36px;font-size:{sl.get("sub_size", 38)}px;font-weight:{sl.get("sub_weight", 500)};color:rgba(255,255,255,.88);line-height:1.45">{sl["sub"]}</p>' if sl.get("sub") else ""
         kicker = f'<div style="display:inline-block;background:#ffd23f;color:#141c48;font-weight:900;font-size:30px;padding:10px 22px;border-radius:8px;margin-bottom:36px">{sl["kicker"]}</div>' if sl.get("kicker") else ""
         size = sl.get("title_size", 96)
-        inner = f"""{bg}
+        # 성탄 등 계절 포인트: 붉은 가로줄 (rule: {"top": px, "color":..., "h": px, "full": bool} 또는 "title")
+        rule, rule_title = "", ""
+        r = sl.get("rule")
+        if r == "title":
+            rule_title = '<div style="width:120px;height:8px;background:#d4202c;border-radius:4px;margin-top:34px"></div>'
+        elif isinstance(r, dict):
+            x = "0" if r.get("full", True) else "96px"
+            rule = f'<div style="position:absolute;left:{x};right:{x};top:{r.get("top", 640)}px;height:{r.get("h", 8)}px;background:{r.get("color", "#d4202c")}"></div>'
+        inner = f"""{bg}{rule}
 <div style="position:absolute;left:96px;right:96px;bottom:170px">{kicker}
-  <h1 style="font-weight:900;font-size:{size}px;line-height:1.17;letter-spacing:-0.045em;text-shadow:0 4px 30px rgba(0,0,0,.3)">{sl["title"]}</h1>{sub}
+  <h1 style="font-weight:900;font-size:{size}px;line-height:1.17;letter-spacing:-0.045em;text-shadow:0 4px 30px rgba(0,0,0,.3)">{sl["title"]}</h1>{rule_title}{sub}
 </div>
 <div class="foot" style="opacity:.7"><span></span><span>넘겨서 보기 →</span></div>"""
         return page(n, total, "dark", inner, foot=False)
