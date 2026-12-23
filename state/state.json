@@ -5545,7 +5545,7 @@
     "vMZK1CDs4hSE": {
       "id": "vMZK1CDs4hSE",
       "source": "fbvideo",
-      "status": "failed",
+      "status": "queued",
       "created_at": "2026-12-23T11:33:11+00:00",
       "article": {
         "title": "CBS, 제2회 숏폼 공모전 시상식…\"60초 영상으로 복음 전한다\"",
@@ -5557,13 +5557,12 @@
       "cards": [],
       "reel": null,
       "requested": "cards",
-      "approved_by": "auto",
-      "fail_reason": "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+      "approved_by": "auto"
     },
     "vIHt6alGblBc": {
       "id": "vIHt6alGblBc",
       "source": "fbvideo",
-      "status": "failed",
+      "status": "queued",
       "created_at": "2026-12-23T11:33:12+00:00",
       "article": {
         "title": "감리회 \"대법원장 탄핵소추, 국회 권한 남용 우려\"",
@@ -5575,13 +5574,12 @@
       "cards": [],
       "reel": null,
       "requested": "cards",
-      "approved_by": "auto",
-      "fail_reason": "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+      "approved_by": "auto"
     },
     "vRHUVZzoMm2k": {
       "id": "vRHUVZzoMm2k",
       "source": "fbvideo",
-      "status": "failed",
+      "status": "queued",
       "created_at": "2026-12-23T11:33:14+00:00",
       "article": {
         "title": "[2026 한국교회 결산1] '정교유착' 법정에 선 신천지·통일교",
@@ -5593,13 +5591,12 @@
       "cards": [],
       "reel": null,
       "requested": "cards",
-      "approved_by": "auto",
-      "fail_reason": "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+      "approved_by": "auto"
     },
     "vnrjLHLcaB_I": {
       "id": "vnrjLHLcaB_I",
       "source": "fbvideo",
-      "status": "failed",
+      "status": "queued",
       "created_at": "2026-12-23T11:33:15+00:00",
       "article": {
         "title": "성공회 김장환 주교-박주민 의원, '평등법' 공개 면담",
@@ -5611,13 +5608,12 @@
       "cards": [],
       "reel": null,
       "requested": "cards",
-      "approved_by": "auto",
-      "fail_reason": "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+      "approved_by": "auto"
     },
     "vrTVazNd8HfI": {
       "id": "vrTVazNd8HfI",
       "source": "fbvideo",
-      "status": "failed",
+      "status": "queued",
       "created_at": "2026-12-23T11:33:16+00:00",
       "article": {
         "title": "[2026 한국교회 결산2] 글리온 40주년, 세계 교회가 되새긴 평화의 약속",
@@ -5629,13 +5625,12 @@
       "cards": [],
       "reel": null,
       "requested": "cards",
-      "approved_by": "auto",
-      "fail_reason": "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+      "approved_by": "auto"
     },
     "vvLuQF8Y1Jm4": {
       "id": "vvLuQF8Y1Jm4",
       "source": "fbvideo",
-      "status": "failed",
+      "status": "queued",
       "created_at": "2026-12-23T11:33:17+00:00",
       "article": {
         "title": "교회 멀어진 청년들, '예수님 생일카페'에서 성탄의 주인공을 만나다",
@@ -5647,8 +5642,7 @@
       "cards": [],
       "reel": null,
       "requested": "cards",
-      "approved_by": "auto",
-      "fail_reason": "영상이 비공개·삭제됐거나 크리스천노컷뉴스 채널 영상이 아님"
+      "approved_by": "auto"
     }
   },
   "tg_offset": 296542041,

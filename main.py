@@ -647,6 +647,12 @@ def _yt_public_from_channel(url: str, cid: str) -> bool:
                          headers=shorts.UA, timeout=20)
         if r.status_code != 200:
             return False
+        # 채널 RSS 피드에 있으면 그 채널 영상 (영상 페이지는 GitHub 서버에서 접속 제한(google.com/sorry)에 자주 걸림)
+        try:
+            if any(yid in (it.get("id", "") + it.get("url", "")) for it in shorts.feed(cid, shorts_only=False)):
+                return True
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
         html = requests.get(f"https://www.youtube.com/watch?v={yid}", headers=shorts.UA, timeout=30).text
         m = re.search(r'"channelId":"(UC[\w-]{22})"', html)
         return bool(m) and m.group(1) == cid
