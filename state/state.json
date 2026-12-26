@@ -6329,6 +6329,51 @@
         }
       },
       "cards": []
+    },
+    "m10bc079c7f": {
+      "id": "m10bc079c7f",
+      "source": "manual",
+      "manual_folder": "2026-12-27_6626105",
+      "status": "pending",
+      "created_at": "2026-12-26T23:27:19+00:00",
+      "article": {
+        "title": "[CBS 크리스천칼럼] 매일 주님과",
+        "url": ""
+      },
+      "caption": "✝️ [CBS 크리스천칼럼] 매일 주님과 | 이장균 목사(순복음강남교회, CBS 자문위원)\n\n들국화의 노래 '매일 그대와'의 '그대'를 '주님'으로 바꿔 부르며, 매일 주님과 함께 아침을 맞고 하루를 살며 밤을 맞는 삶을 그려 봅니다.\n\n예수님의 탄생은 하나님께서 우리와 함께하시려 친히 찾아오신 임마누엘의 사건입니다. 더 많은 소유보다 먼저 구해야 할 분은 우리를 사랑하시는 주님입니다.\n\n👉 자세한 칼럼은 프로필 링크에서\n🔗 칼럼 원문: https://christian.nocutnews.co.kr/news/6626105\n\n#CBS #크리스천노컷뉴스 #크리스천칼럼 #매일주님과 #임마누엘 #성탄 #묵상 #신앙 #한국교회",
+      "cards": [
+        "media/m10bc079c7f/card_01.jpg",
+        "media/m10bc079c7f/card_02.jpg",
+        "media/m10bc079c7f/card_03.jpg",
+        "media/m10bc079c7f/card_04.jpg",
+        "media/m10bc079c7f/card_05.jpg",
+        "media/m10bc079c7f/card_06.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 1339
+    },
+    "m6458c0796a": {
+      "id": "m6458c0796a",
+      "source": "manual",
+      "manual_folder": "2026-12-27_6626427",
+      "status": "pending",
+      "created_at": "2026-12-26T23:27:22+00:00",
+      "article": {
+        "title": "CBS, 제2회 숏폼 공모전 시상식…\"60초 영상으로 복음 전한다\"",
+        "url": ""
+      },
+      "caption": "🎬 CBS 제2회 숏폼 공모전 시상식…\"60초 영상으로 복음 전한다\"\n\n'나는 크리스천'을 주제로 열린 CBS 제2회 숏폼 공모전에 약 320편이 출품됐습니다. 대상은 하나님을 우주의 크리에이터로 표현한 정지현 씨의 '크리에이터, 크리스천'이 차지했습니다.\n\nCBS 나이영 사장은 한 번도 교회 문턱을 넘어보지 못한 젊은이들에게 숏폼이 처음 만나는 복음일 수 있다고 강조했습니다. CBS는 펠로우십 프로그램 등으로 다음세대 크리에이터 지원을 이어갑니다.\n\n👉 자세한 기사는 프로필 링크에서\n▶ 풀영상은 유튜브 'CBS크리스천노컷뉴스' 채널에서 확인할 수 있어요\n🎬 영상: https://youtu.be/MZK1CDs4hSE\n🔗 기사 원문: https://christian.nocutnews.co.kr/news/6626427\n\n#CBS #크리스천노컷뉴스 #숏폼공모전 #나는크리스천 #숏폼 #크리스천크리에이터 #다음세대 #복음 #교계뉴스",
+      "cards": [
+        "media/m6458c0796a/card_01.jpg",
+        "media/m6458c0796a/card_02.jpg",
+        "media/m6458c0796a/card_03.jpg",
+        "media/m6458c0796a/card_04.jpg",
+        "media/m6458c0796a/card_05.jpg",
+        "media/m6458c0796a/card_06.jpg",
+        "media/m6458c0796a/card_07.jpg"
+      ],
+      "reel": null,
+      "tg_msg_id": 1347
     }
   },
   "tg_offset": 296542041,
