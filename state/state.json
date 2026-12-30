@@ -6850,6 +6850,78 @@
       ],
       "reel": null,
       "tg_msg_id": 1394
+    },
+    "v7YDJ3WXLj9w": {
+      "id": "v7YDJ3WXLj9w",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-30T11:33:24+00:00",
+      "article": {
+        "title": "초대형 필사부터 의수로 쓴 말씀까지…필사에 담긴 삶과 기도",
+        "url": ""
+      },
+      "caption": "초대형 필사부터 의수로 쓴 말씀까지…필사에 담긴 삶과 기도\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/7YDJ3WXLj9w",
+      "due": "2026-12-30T11:33:23+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-30T11:33:34+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1619830016833203"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1619830016833203"
+      ]
+    },
+    "v_UHGSLlGCqk": {
+      "id": "v_UHGSLlGCqk",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-30T11:33:39+00:00",
+      "article": {
+        "title": "아픔 속에서도 놓지 않은 말씀…필사로 이어간 희망",
+        "url": ""
+      },
+      "caption": "아픔 속에서도 놓지 않은 말씀…필사로 이어간 희망\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/_UHGSLlGCqk",
+      "due": "2026-12-30T11:33:23+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-30T11:33:46+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1619830206833184"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1619830206833184"
+      ]
+    },
+    "vN1Jhdhc9Wl4": {
+      "id": "vN1Jhdhc9Wl4",
+      "source": "fbvideo",
+      "status": "published",
+      "created_at": "2026-12-30T11:33:47+00:00",
+      "article": {
+        "title": "은혜와 감동 넘쳤던 성경 필사전 폐막",
+        "url": ""
+      },
+      "caption": "은혜와 감동 넘쳤던 성경 필사전 폐막\n\n#CBS #크리스천노컷뉴스 #CBS뉴스 #교계뉴스 #한국교회\n\n👉 팔로우하고 더 많은 교계 소식 받아보세요!",
+      "video": "https://youtu.be/N1Jhdhc9Wl4",
+      "due": "2026-12-30T11:33:23+00:00",
+      "cards": [],
+      "reel": null,
+      "requested": "cards",
+      "approved_by": "auto",
+      "published_at": "2026-12-30T11:33:54+00:00",
+      "done": {
+        "fb_video": "https://www.facebook.com/1595432592606279/posts/1619830286833176"
+      },
+      "links": [
+        "페이스북 영상 공유: https://www.facebook.com/1595432592606279/posts/1619830286833176"
+      ]
     }
   },
   "tg_offset": 296542041,
